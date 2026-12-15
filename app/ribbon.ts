@@ -14,12 +14,12 @@ function path(t: number): Vec {
   return [sin(t) + 2 * sin(2 * t), cos(t) - 2 * cos(2 * t), -1.05 * sin(3 * t)];
 }
 function bevel(x: number) {
-  return Math.sign(x) * pow(abs(x), 0.67);
+  return Math.sign(x) * pow(abs(x), 0.6);
 }
 const loops = 360,
   sides = 116,
   stride = 8;
-export const initialView: Vec = [0.12, -0.14, -0.67];
+export const initialView: Vec = [0.26, -0.19, -0.46];
 
 export function createRibbon() {
   const buffer = new Float32Array(loops * sides * stride);
@@ -36,8 +36,8 @@ export function createRibbon() {
     const twist = 0.46 + 2 * t + 0.38 * sin(3 * t + 0.56);
     for (let j = 0; j < sides; j++) {
       const v = ((j + 0.5) * turn) / sides;
-      const w = 0.91 * bevel(cos(v)),
-        h = 0.365 * bevel(sin(v));
+      const w = 0.98 * bevel(cos(v)),
+        h = 0.435 * bevel(sin(v));
       const p = w * cos(twist) - h * sin(twist),
         q = h * cos(twist) + w * sin(twist);
       const k = at(i, j);
@@ -106,11 +106,11 @@ export function studio() {
         band(rx + 0.32 * ry - 0.67, 48) * 0.88 +
         band(z - 0.11, 28) * 0.85;
       const pearl = band(v + 0.85, 5) * (0.24 + 0.76 * abs(rx)) + sky * 0.6;
-      const blue = band(v + 0.21, 3.8) * 0.8 + fill * 0.37 + sky * 0.62 + rim;
+      const blue = band(v + 0.21, 5.4) * 1.12 + fill * 0.28 + sky * 0.62 + rim;
       const p = (j * lights + i) * 4;
-      data[p] = 5 + blue * 11 + pearl * 96 + white * 272 + rim * 45;
-      data[p + 1] = 6 + blue * 38 + pearl * 152 + white * 256 + rim * 61;
-      data[p + 2] = 110 + blue * 218 + pearl * 94 + white * 330 + rim * 70;
+      data[p] = 3 + blue * 8 + pearl * 112 + white * 308 + rim * 46;
+      data[p + 1] = 3 + blue * 60 + pearl * 175 + white * 275 + rim * 75;
+      data[p + 2] = 8 + blue * 201 + pearl * 153 + white * 290 + rim * 82;
       data[p + 3] = 255;
     }
   return new Uint8Array(data.buffer);
@@ -160,6 +160,9 @@ const fragment = `
     float piping = 1. / (1. + pow(abs(abs(side)-.886)*170., 2.));
     vec3 silver = vec3(dot(color,vec3(.24,.37,.39)))*vec3(.94,1.,1.15)+vec3(.13,.14,.17);
     color=mix(color,silver,line*.94)+vec3(.41,.49,.68)*piping;
+    float groove = pow(.5+.5*cos(side*107.), 7.)*(1.-line);
+    color *= 1.-groove*.5;
+    color += vec3(.32,.45,.58)*pow(.5+.5*cos(abs(side)*107.+1.38), 6.)*(1.-line);
     gl_FragColor=vec4(color*light,1.);
   }`;
 
@@ -286,12 +289,19 @@ export function paintRibbon(size: number, view: Vec = initialView) {
           line = u * u * (3 - 2 * u) * 0.94;
         const silver = lightMap[pixel] * 0.24 + lightMap[pixel + 1] * 0.37 + lightMap[pixel + 2] * 0.39;
         const piping = band(side - 0.886, 170);
+        const etch = 1 - pow(0.5 + 0.5 * cos(side * 107), 7) * (1 - line) * 0.5;
+        const reflection = pow(0.5 + 0.5 * cos(side * 107 + 1.38), 6) * (1 - line);
         data[index * 4] =
-          luminance * (lightMap[pixel] * (1 - line) + (silver * 0.94 + 33) * line + 105 * piping);
+          luminance * (lightMap[pixel] * (1 - line) + (silver * 0.94 + 33) * line + 105 * piping) * etch +
+          luminance * 82 * reflection;
         data[index * 4 + 1] =
-          luminance * (lightMap[pixel + 1] * (1 - line) + (silver + 36) * line + 125 * piping);
+          luminance * (lightMap[pixel + 1] * (1 - line) + (silver + 36) * line + 125 * piping) * etch +
+          luminance * 115 * reflection;
         data[index * 4 + 2] =
-          luminance * (lightMap[pixel + 2] * (1 - line) + (silver * 1.15 + 43) * line + 174 * piping);
+          luminance *
+            (lightMap[pixel + 2] * (1 - line) + (silver * 1.15 + 43) * line + 174 * piping) *
+            etch +
+          luminance * 148 * reflection;
         data[index * 4 + 3] = 255;
       }
   }

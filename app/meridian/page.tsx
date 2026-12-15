@@ -7,7 +7,16 @@ import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import { linkedin } from "../shared";
 import { mark } from "./Watch";
 import { Blueprint, Gears, ProfileSketch } from "./Drawings";
-import { Collection, DialStudy, FitGuide, HeroWatch, Menu, Palette, Selection } from "./Collection";
+import {
+  CompareButton,
+  Collection,
+  DialStudy,
+  FitGuide,
+  HeroWatch,
+  Menu,
+  Palette,
+  Selection,
+} from "./Collection";
 import styles from "./meridian.module.css";
 
 export const metadata: Metadata = sharePage(
@@ -43,6 +52,7 @@ export default function MeridianPage() {
           Méridien
         </a>
         <Menu />
+        <span data-progress="" className={styles.progress} />
       </header>
       <main>
         <section id="solstice" className={styles.hero}>
@@ -56,9 +66,12 @@ export default function MeridianPage() {
             <p data-intro="" className={styles.copy}>
               A sunburst dial set in a 38 mm gold case. Three colours, each with a different play of light.
             </p>
-            <a className={styles.action} href="#design">
-              Explore the watch <ArrowDown size={16} />
-            </a>
+            <div className={styles.heroActions}>
+              <a className={styles.action} href="#design">
+                Explore the watch <ArrowDown size={16} />
+              </a>
+              <CompareButton />
+            </div>
           </div>
           <HeroWatch />
         </section>
@@ -70,9 +83,29 @@ export default function MeridianPage() {
                 A circle, <em>softly framed.</em>
               </h2>
               <p className={styles.copy}>
-                The rounded case spans 38 mm. Short, sloping lugs ease the transition from a circle to the
-                straight edges of the bracelet, keeping the full length to 42 mm.
+                Short, sloping lugs guide the eye from the curve of the case to the straight edges of the
+                bracelet.
               </p>
+              <dl className={styles.stats}>
+                <div>
+                  <dt>Diameter</dt>
+                  <dd>
+                    38 <small>mm</small>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Lug span</dt>
+                  <dd>
+                    42 <small>mm</small>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Height</dt>
+                  <dd>
+                    9 <small>mm</small>
+                  </dd>
+                </div>
+              </dl>
               <a className={styles.textLink} href="#fit">
                 See it on your wrist <ArrowDown size={15} />
               </a>
@@ -136,6 +169,9 @@ export default function MeridianPage() {
         <Selection />
       </main>
       <footer className={styles.footer}>
+        <a className={styles.logotype} href="#solstice" aria-label="Méridien, back to top">
+          <span>Méridien</span>
+        </a>
         <div>
           <p>Méridien is an original design concept. No watches are for sale.</p>
           <p>Website by Mohd Zaheer Uddin.</p>

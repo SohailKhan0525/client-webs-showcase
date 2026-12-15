@@ -157,7 +157,7 @@ export default function Knot() {
       ref={box}
       data-illustration="ribbon"
       role="img"
-      aria-label="A single polished blue and silver ribbon folds into three interlocking loops."
+      aria-label="A single polished metallic ribbon folds into three interlocking loops."
     >
       <div className={s.shadow} />
       <div className={s.knot} data-knot="">

@@ -7,7 +7,7 @@ export function sharePage(
   alt: string,
 ): Metadata {
   const url = slug === "home" ? "/" : "/" + slug;
-  const image = { url: "/social/" + slug + ".png", width: 1200, height: 630, alt };
+  const image = { url: "/social/" + slug + ".png?v=3", width: 1200, height: 630, alt };
   return {
     title,
     description,

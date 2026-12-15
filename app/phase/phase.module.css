@@ -1600,3 +1600,639 @@
     filter: hue-rotate(var(--hue)) contrast(1.5) brightness(1.4);
   }
 }
+
+/* One ribbon of sequenced light crosses the stage and reappears on the record. */
+.scoreLines,
+.silk,
+.exportLight,
+.constellation,
+.scopeTrace {
+  position: absolute;
+  pointer-events: none;
+}
+.scoreLines {
+  inset: -9% -12% 3% 17%;
+  mask-image: linear-gradient(95deg, transparent 2%, #0004 20%, black 47%);
+  filter: hue-rotate(var(--hue));
+}
+.hero {
+  background:
+    radial-gradient(ellipse 34% 50% at 72% 46%, #4239946e, transparent 92%),
+    radial-gradient(ellipse 53% 30% at 83% 58%, var(--halo), transparent 82%),
+    radial-gradient(ellipse 41% 40% at 93% 27%, #2931bc41, transparent),
+    linear-gradient(110deg, #080812 25%, #0f1023 68%, #100e26);
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 73%, var(--bg));
+}
+.sky {
+  opacity: 0.72;
+}
+.phase [data-packet] {
+  animation: shimmerLine 2.4s cubic-bezier(0.32, 0.35, 0.43, 0.94) both;
+}
+.phase [data-packet]:nth-child(odd) {
+  animation-delay: 0.33s;
+}
+.phase [data-packet]:nth-child(3n) {
+  animation-delay: 0.67s;
+}
+.phase[data-playing="true"] [data-packet] {
+  animation: playLine 4.8s linear infinite;
+}
+.phase[data-playing="true"] [data-packet]:nth-child(odd) {
+  animation-delay: -1.55s;
+}
+.phase[data-playing="true"] [data-packet]:nth-child(3n) {
+  animation-delay: -3.3s;
+}
+.phase[data-listening="true"] main [data-packet] {
+  animation-play-state: paused;
+}
+@keyframes shimmerLine {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes playLine {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.phase .header {
+  background: #080812db;
+}
+.phase h1 span {
+  background-size: 175% 100%;
+  background-image: linear-gradient(
+    118deg,
+    #ecfbff 0%,
+    var(--accent) 17%,
+    #d69eff 39%,
+    #ebebff 51%,
+    #98aaff 73%,
+    #cedcff
+  );
+  animation: refract 3.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+@keyframes refract {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+.pitch .primary,
+.save .primary {
+  position: relative;
+  overflow: hidden;
+}
+.pitch .primary:after,
+.save .primary:after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -70% auto -70% -55%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, #fff8, transparent);
+  transform: skewX(-12deg);
+}
+.pitch .primary:hover:after,
+.save .primary:hover:after,
+.save[data-save="done"] .primary:after {
+  animation: polish 0.8s ease-out;
+}
+@keyframes polish {
+  to {
+    left: 120%;
+  }
+}
+.player {
+  gap: clamp(18px, 2.6vw, 42px);
+}
+.player:after {
+  background: linear-gradient(to right, var(--accent), transparent);
+}
+.trackLine {
+  position: absolute;
+  top: -1px;
+  width: 100%;
+}
+.trackLine i {
+  display: block;
+  height: 1px;
+  transform-origin: left;
+  background: linear-gradient(to right, var(--accent), var(--lumen));
+  box-shadow: 0 0 6px var(--accent);
+  transition: transform 0.19s linear;
+}
+.phase .cycle .expand {
+  height: 48px;
+  width: auto;
+  padding-inline: 20px;
+  font-size: 14px;
+  gap: 9px;
+  white-space: nowrap;
+  color: var(--lumen);
+  border-color: var(--rim);
+  background: linear-gradient(110deg, #8184ff19, #9c9cde0a);
+}
+.phase .cycle .expand:hover {
+  background: var(--halo);
+}
+.cycle .expand svg {
+  transition: transform 0.2s;
+}
+.cycle .expand:hover svg {
+  transform: scale(1.1);
+}
+.cycle {
+  gap: 9px;
+}
+.cycle .expand {
+  margin-left: 9px;
+}
+.phase .preset[data-selected="true"] {
+  border-color: color-mix(in srgb, var(--ink) 58%, transparent);
+}
+.preset:before {
+  content: "";
+  inset: -1px;
+  padding: 1.5px;
+  position: absolute;
+  border-radius: inherit;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  background: linear-gradient(
+    105deg,
+    transparent 28%,
+    var(--ink) 38%,
+    white 48%,
+    var(--ink) 54%,
+    transparent 67%
+  );
+  background-size: 320% 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.preset[data-selected="true"]:before {
+  opacity: 1;
+  animation: illuminate 1.2s ease-out both;
+}
+@keyframes illuminate {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: 21% 0;
+  }
+}
+.preset {
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+@media (hover: hover) {
+  .preset:hover {
+    transform: translateY(-4px);
+  }
+}
+.keyDisplay {
+  background: linear-gradient(120deg, #222235, #141422 60%, #212038);
+}
+.keyDisplay span {
+  background: repeating-linear-gradient(to right, #c5c5ff3d 0 1px, transparent 1px 7px);
+  height: 6px;
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+.keys button strong {
+  font-weight: 600;
+}
+.keys button i {
+  width: 8px;
+  height: 3px;
+  background: #999bbe;
+  border-radius: 1.5px;
+}
+.keys button[data-active="true"] i {
+  background: #323452;
+  box-shadow: 0 1px 4px #85829a8c;
+}
+.column button:after {
+  transition: opacity 0.15s;
+}
+.column button[aria-pressed="true"] {
+  background: linear-gradient(
+    140deg,
+    var(--lumen),
+    var(--accent) 66%,
+    color-mix(in srgb, var(--accent) 70%, #6b67ff)
+  );
+}
+.column[data-current="true"] button:not([aria-pressed="true"]) {
+  background: var(--halo);
+  box-shadow: 0 0 0 1px var(--rim) inset;
+}
+.column[data-current="true"] button[aria-pressed="true"] {
+  box-shadow:
+    0 0 28px var(--rim),
+    0 0 0 2px #fff9 inset;
+}
+.mixer {
+  background: radial-gradient(ellipse at 50% 42%, #21214040, transparent 67%);
+}
+.diagram {
+  position: relative;
+}
+.diagram i {
+  position: absolute;
+  height: 100%;
+  width: 1px;
+  bottom: 0;
+  background: #f7faff;
+  box-shadow: 0 0 9px 2px var(--accent);
+  transition: left 0.16s linear;
+}
+.diagram i:before {
+  content: "";
+  height: 5px;
+  width: 5px;
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  border-radius: 50%;
+  background: white;
+}
+.range input:active::-webkit-slider-thumb {
+  border-color: white;
+  box-shadow:
+    0 0 0 7px var(--rim),
+    0 0 10px var(--accent);
+}
+.save {
+  background: radial-gradient(ellipse 52% 84% at 18% 70%, var(--halo), transparent 80%);
+  overflow: clip;
+}
+.exportLight {
+  inset: -37% 37% -32% -21%;
+  z-index: -1;
+  filter: hue-rotate(var(--hue));
+  opacity: 0.55;
+  mask-image: linear-gradient(90deg, #000 24%, transparent 75%);
+}
+.record .vinyl {
+  outline: 1px solid #fff1;
+  outline-offset: 7px;
+}
+.issue {
+  color: var(--accent);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.04em;
+}
+.question summary {
+  justify-content: flex-start;
+}
+.question summary svg {
+  margin-left: auto;
+}
+.question details[open] .issue {
+  color: var(--lumen);
+}
+.question details[open] summary {
+  color: var(--accent);
+}
+.question p {
+  padding-left: 36px;
+}
+.footer {
+  background: radial-gradient(ellipse 55% 140% at 20% 210%, var(--halo), transparent), #0a0a14;
+}
+
+/* Full-window playback. The transport remains outside the 3D artwork. */
+.room {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  inset: 0;
+  position: fixed;
+  box-sizing: border-box;
+  color: var(--text);
+  font-family: inherit;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 54% 60% at 50% 43%, var(--halo), transparent),
+    radial-gradient(ellipse 66% 36% at 49% 50%, #3019707a, transparent), #070711;
+}
+.room::backdrop {
+  background: #070711;
+}
+.room[open] {
+  display: grid;
+  grid-template-rows: auto minmax(210px, 1fr) auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.roomNav {
+  padding: 24px 4.6vw;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto 1fr;
+  position: relative;
+  z-index: 1;
+}
+.phase .roomNav h2 {
+  font: 500 12px/1.15 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--lumen);
+  margin: 0;
+}
+.roomNav .brand {
+  justify-self: start;
+}
+.room button {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  border: 1px solid #b8b6ff46;
+  color: var(--lumen);
+  background: #cbd7ff09;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+.room button:enabled:hover {
+  background: var(--halo);
+  border-color: var(--accent);
+}
+.roomClose {
+  justify-self: end;
+}
+.concert {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  overflow: clip;
+}
+.silk,
+.constellation,
+.scopeTrace {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.65;
+  filter: hue-rotate(var(--hue));
+}
+.constellation {
+  opacity: 0.5;
+}
+.scopeTrace {
+  height: clamp(125px, 26%, 230px);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  filter: hue-rotate(var(--hue)) drop-shadow(0 0 6px var(--rim));
+}
+.phase[data-playing="true"] .scopeTrace {
+  opacity: 0.82;
+}
+.roomDial {
+  position: absolute;
+  inset: 0;
+  color: var(--accent);
+}
+.chroma {
+  position: absolute;
+  inset: 9%;
+  filter: hue-rotate(var(--hue)) drop-shadow(0 0 25px #6057fc42);
+}
+.console {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  position: relative;
+  width: min(88%, 1100px);
+  padding-block: clamp(24px, 5.4vh, 58px);
+  margin: auto;
+  gap: 22px;
+}
+.console strong {
+  display: block;
+  color: white;
+  font: 550 clamp(28px, 2.7vw, 44px)/1 var(--display);
+  letter-spacing: -0.055em;
+  margin-top: 8px;
+}
+.console .small {
+  letter-spacing: 0.1em;
+  color: var(--lumen);
+}
+.transport,
+.roomTempo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.roomTempo {
+  justify-self: end;
+  gap: 14px;
+}
+.roomTempo button {
+  width: 38px;
+  height: 38px;
+}
+.roomTempo output {
+  font: 500 14px/1.3 var(--mono);
+  letter-spacing: 0.07em;
+  width: 7.5ch;
+  text-align: center;
+  white-space: nowrap;
+}
+.transport .roomPlay {
+  width: 72px;
+  height: 72px;
+  background: var(--accent);
+  color: #10101c;
+  box-shadow: 0 0 40px var(--halo);
+}
+.transport .roomPlay:enabled:hover {
+  background: #f4faff;
+}
+.room .roomMessage {
+  grid-column: 1/-1;
+  text-align: center;
+  margin: 0 auto;
+  max-width: 40ch;
+}
+@media (max-width: 1080px) {
+  .phase .cycle .expand {
+    width: 48px;
+    padding-inline: 0;
+    margin-left: 0;
+  }
+  .cycle .expand span {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .phase .cycle .expand {
+    width: 40px;
+    height: 40px;
+  }
+  .player {
+    gap: 12px;
+  }
+  .cycle {
+    gap: 6px;
+  }
+  .hero {
+    background:
+      radial-gradient(ellipse 77% 55% at 54% 65%, var(--halo), transparent 90%),
+      linear-gradient(180deg, #090913, #06060d);
+  }
+  .scoreLines {
+    inset: 40% -37% 10%;
+    mask-image: linear-gradient(transparent, black 16%, black 72%, transparent);
+  }
+  .trackLine {
+    width: 100%;
+  }
+  .issue {
+    display: none;
+  }
+  .question p {
+    padding-left: 0;
+  }
+  .roomNav {
+    padding: 16px 5%;
+    grid-template-columns: auto 1fr auto;
+    gap: 18px;
+  }
+  .roomNav .brand {
+    font-size: 23px;
+  }
+  .roomNav .brand svg {
+    width: 28px;
+  }
+  .phase .roomNav h2 {
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-align: center;
+  }
+  .room button {
+    height: 44px;
+    width: 44px;
+  }
+  .concert .silk {
+    width: 160%;
+    inset-inline-start: -30%;
+  }
+  .roomDial {
+    inset: 0 1%;
+  }
+  .chroma {
+    inset: 0 8%;
+  }
+  .console {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    text-align: center;
+    width: 92%;
+    padding-top: 0;
+    padding-bottom: max(30px, env(safe-area-inset-bottom));
+  }
+  .console .small {
+    font-size: 10px;
+  }
+  .console strong {
+    font-size: 36px;
+  }
+  .transport .roomPlay {
+    width: 64px;
+    height: 64px;
+  }
+  .roomTempo {
+    justify-self: center;
+  }
+  .roomTempo button {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 385px) {
+  .now strong {
+    font-size: 21px;
+  }
+  .now .small {
+    font-size: 8.5px;
+    letter-spacing: 0.07em;
+    gap: 4px;
+  }
+  .phase .cycle button {
+    height: 38px;
+    min-height: 38px;
+    width: 38px;
+  }
+  .console {
+    gap: 16px;
+  }
+  .roomNav {
+    gap: 10px;
+  }
+}
+@media (max-height: 550px) and (min-width: 520px) {
+  .roomNav {
+    padding: 12px 4.6vw;
+  }
+  .room[open] {
+    grid-template-rows: auto minmax(154px, 1fr) auto;
+  }
+  .console {
+    width: 92%;
+    grid-template-columns: 1fr auto 1fr;
+    padding-block: 12px;
+    gap: 6px;
+  }
+  .transport,
+  .roomTempo {
+    gap: 6px;
+  }
+  .console .small {
+    display: none;
+  }
+  .console strong {
+    font-size: 21px;
+    margin: 0;
+  }
+  .transport .roomPlay {
+    width: 48px;
+    height: 48px;
+  }
+  .roomTempo output {
+    font-size: 12px;
+  }
+}

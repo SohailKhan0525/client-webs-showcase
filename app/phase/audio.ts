@@ -120,7 +120,17 @@ export class Synth {
   private bus?: ReturnType<typeof master>;
   private current = patches[0];
   private analyser?: AnalyserNode;
+  waveform(samples: Float32Array<ArrayBuffer>) {
+    if (!this.getAnalyser()) return false;
+    this.analyser!.getFloatTimeDomainData(samples);
+    return true;
+  }
   read(data: Uint8Array<ArrayBuffer>) {
+    if (!this.getAnalyser()) return false;
+    this.analyser!.getByteFrequencyData(data);
+    return true;
+  }
+  private getAnalyser() {
     if (!this.context || !this.bus) return false;
     if (!this.analyser) {
       this.analyser = this.context.createAnalyser();
@@ -130,8 +140,7 @@ export class Synth {
       this.analyser.maxDecibels = -19;
       this.bus.gain.connect(this.analyser);
     }
-    this.analyser.getByteFrequencyData(data);
-    return true;
+    return this.analyser;
   }
   private interval?: number;
   private indicators = new Set<number>();

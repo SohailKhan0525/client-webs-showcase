@@ -259,13 +259,17 @@
 .paper .frame {
   padding-top: calc(var(--space) * 0.8);
 }
+.menuHint {
+  margin-bottom: 1.65rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+}
 .menuTop {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1.25rem;
   flex-wrap: wrap;
-  margin-bottom: 2rem;
+  margin-bottom: 0.9rem;
 }
 .options {
   display: flex;
@@ -294,7 +298,7 @@
 }
 .drinks > div {
   padding-block: 1.65rem;
-  border-bottom: 1px solid #301c164a;
+  border-bottom: 1px dashed #301c1677;
   display: grid;
   grid-template-columns: 1fr auto;
   position: relative;
@@ -349,9 +353,7 @@
 .match p {
   margin-bottom: 1.8rem;
 }
-.match .options + .options {
-  margin-top: 0.7rem;
-}
+
 .ticket {
   align-self: center;
   position: relative;
@@ -374,8 +376,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 1.45rem;
-  padding-top: 0.95rem;
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
   border-top: 2px dashed;
   font-weight: 750;
   letter-spacing: 0.06em;
@@ -466,7 +468,7 @@
   justify-self: center;
 }
 .art svg,
-.bakes svg {
+.bakes [data-bake] svg {
   display: block;
   overflow: visible;
 }
@@ -516,10 +518,7 @@
 .bakes [data-bake] svg {
   transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
 }
-.bakes article:hover svg {
-  transform: translateY(-6px) rotate(6deg);
-}
-.bakes svg {
+.bakes [data-bake] svg {
   margin: 0 auto;
   width: min(100%, 13rem);
   position: relative;
@@ -696,7 +695,8 @@
     gap: 1rem;
   }
   .header nav {
-    gap: 1.15rem;
+    gap: 1rem;
+    font-size: 0.94rem;
   }
 
   .footer .button {
@@ -730,7 +730,7 @@
   }
   .hero .frame {
     grid-template-columns: 100%;
-    padding: 2rem 0 1.3rem;
+    padding: 1.55rem 0 1.3rem;
     text-align: center;
   }
   .hero p {
@@ -815,8 +815,8 @@
     padding-inline: 0.7rem;
     font-size: 0.88rem;
   }
-  .ticket {
-    width: 96%;
+  .ticketStack {
+    width: 97%;
     justify-self: center;
   }
 
@@ -891,11 +891,491 @@
     font-size: 0.87rem;
   }
 }
+.morningLabel,
+.choiceLink,
+.notes,
+.notes li,
+.ticketActions,
+.ticketActions button,
+.drinks dd:last-child {
+  display: flex;
+  align-items: center;
+}
+.morningLabel {
+  gap: 0.7rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-size: 0.84rem;
+  font-weight: 900;
+  margin-bottom: 1.2rem;
+}
+.morningLabel svg:first-child {
+  transform: scaleX(-1);
+}
+.heroArt [data-beanstamp] {
+  position: absolute;
+  display: block;
+  width: 6.7%;
+  pointer-events: none;
+}
+.hopA {
+  bottom: 13%;
+  right: 3%;
+  rotate: 35deg;
+}
+.hopB {
+  top: -3%;
+  left: 9%;
+  rotate: -38deg;
+}
+.heroArt svg[data-illustration="daybreak-cup"],
+.art > svg:first-child,
+.bakes [data-bake] svg {
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--lift, 0));
+  transition: transform 0.28s ease-out;
+}
+.heroArt [data-illustration="daybreak-sunrise"] {
+  transform: translate(var(--offsetX, 0), var(--offsetY, 0));
+  transition: transform 0.3s ease-out;
+}
+.bakes article:hover [data-bake] svg {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(40px)
+    translateY(-6px);
+}
+.heroArt:before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  pointer-events: none;
+  z-index: -2;
+  background: radial-gradient(circle at center, #ee781d6b 1px, transparent 1.25px) 0 0 / 5px 5px;
+  mask-image: radial-gradient(closest-side, #0003 40%, #000a 48%, transparent 78%);
+}
+.hero .button,
+.ticketActions .button {
+  box-shadow: 0 4px 0 var(--red);
+}
+.hero .button:hover,
+.ticketActions .button:hover {
+  box-shadow: 0 6px 0 var(--ink);
+}
+.drinks > div {
+  animation: menuIn 0.42s var(--delay) cubic-bezier(0.3, 0.8, 0.4, 1) backwards;
+}
+@keyframes menuIn {
+  from {
+    opacity: 0.4;
+    translate: 0 9px;
+  }
+}
+.drinks dd:last-child {
+  gap: 0.2rem;
+  font-size: 1.02rem;
+}
+.drinks dd:last-child svg {
+  transition: transform 0.2s;
+}
+.drinks > div:is(:hover, :focus-within) dd:last-child svg {
+  transform: translateX(3px);
+}
+.drinks > div:is(:hover, :focus-within) a {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 0.2em;
+}
+.drinks a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.drinks div:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.drinks a:focus-visible {
+  outline: none;
+}
+.match {
+  position: relative;
+}
+.config h3 {
+  margin: 1.25rem 0 0.6rem;
+  font:
+    800 0.8rem/1.3 "DM Sans Variable",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+.match .options {
+  gap: 0.4rem;
+}
+.match .options button {
+  font-size: 1rem;
+  padding-inline: 1.05rem;
+}
+.options button:hover {
+  box-shadow: 0 2px var(--ink);
+  transform: translateY(-2px);
+}
+.options button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+.ticketStack {
+  width: 95%;
+  justify-self: center;
+}
+.ticket {
+  border-radius: 1.1rem;
+}
+.ticket::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background: radial-gradient(circle, var(--ink) 0.6px, transparent 0.8px) 0 0/4px 4px;
+}
+.items {
+  margin-top: 1.6rem;
+  min-height: 3.6em;
+  font-size: 1rem;
+}
+.items > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  justify-content: space-between;
+  animation: receipt 0.35s both;
+}
+.items > div::before {
+  content: "";
+  order: 1;
+  flex: 1;
+  border-bottom: 1.4px dotted var(--ink);
+}
+.items b {
+  order: 2;
+}
+.items > div + div {
+  animation-delay: 0.08s;
+  margin-top: 0.28em;
+}
+.receipt b {
+  font: 810 1.7rem/1.1 var(--display);
+  letter-spacing: 0;
+}
+.reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ticketActions {
+  justify-content: center;
+  gap: 1.4rem;
+  margin-top: 2.25rem;
+}
+.ticketActions .button {
+  font-size: 1rem;
+  min-height: 3.1rem;
+  padding: 0.8rem 1.22rem;
+  gap: 0.6rem;
+}
+.ticketActions .matchLink {
+  font-size: 1rem;
+  border: none;
+  background: transparent;
+  padding: 0;
+  gap: 0.45rem;
+}
+.fallback {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem auto 0;
+  width: 94%;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.fallback input {
+  font-weight: 400;
+  border: 2px solid;
+  padding: 0.5rem;
+  min-width: 0;
+  background: var(--paper);
+}
+.choiceLink {
+  white-space: nowrap;
+  gap: 0.55rem;
+  width: fit-content;
+  margin: 1.15rem auto 0;
+  border: 2px solid;
+  padding: 0.56rem 1rem;
+  border-radius: 2.5rem;
+  min-height: 2.8rem;
+  font-size: 0.9rem;
+  font-weight: 730;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    background-color 0.25s;
+}
+.choiceLink:hover {
+  background: var(--butter);
+  box-shadow: 0 4px var(--ink);
+  transform: translateY(-3px);
+}
+.choiceLink span {
+  padding-left: 0.65rem;
+  border-left: 1px solid #301c1666;
+  font-weight: 850;
+}
+.special .choiceLink {
+  margin-left: 0;
+  margin-top: 1.5rem;
+}
+.bakes article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.bakes p {
+  margin-bottom: auto;
+}
+.special .art:after {
+  content: "";
+  position: absolute;
+  inset: 2% 8%;
+  border-radius: 50%;
+  z-index: -1;
+  border: 1.5px dashed var(--ink);
+  opacity: 0.55;
+}
+.seal {
+  position: absolute;
+  width: 26%;
+  left: 0;
+  bottom: 11%;
+  rotate: -14deg;
+}
+.notes {
+  padding: 0;
+  list-style: none;
+  gap: 1.2rem;
+  font-size: 0.97rem;
+  margin-top: 1.33rem;
+  font-weight: 700;
+}
+.notes li {
+  gap: 0.42rem;
+}
+.notes svg {
+  width: 1.3rem;
+  rotate: 28deg;
+}
+.dripper {
+  width: min(14rem, 76%);
+  margin-top: 1.55rem;
+}
+.dripper svg {
+  display: block;
+}
+.servings {
+  margin-top: 1.15rem;
+}
+.questions details[open] p {
+  animation: receipt 0.35s ease-out;
+}
+.questions summary svg {
+  box-sizing: content-box;
+  border: 1.7px solid;
+  padding: 0.2rem;
+  border-radius: 50%;
+  transition:
+    transform 0.28s,
+    background 0.25s;
+}
+.questions details[open] summary svg,
+.questions summary:hover svg {
+  background: var(--paper);
+}
+@media (max-width: 68rem) {
+  .match .options button {
+    font-size: 0.93rem;
+    padding-inline: 0.8rem;
+  }
+  .ticket .label {
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+  }
+  .items {
+    font-size: 0.94rem;
+  }
+}
+@media (min-width: 48rem) and (max-width: 59rem) {
+  .match .options button {
+    font-size: 0.86rem;
+    padding-inline: 0.62rem;
+  }
+  .match .frame {
+    gap: 1.4rem;
+  }
+  .header nav {
+    gap: 0.93rem;
+  }
+  .ticketStack {
+    width: 99%;
+  }
+  .ticket .label {
+    font-size: 0.68rem;
+  }
+  .result {
+    gap: 0.5rem;
+  }
+  .notes {
+    gap: 0.8rem;
+  }
+  .notes li {
+    font-size: 0.88rem;
+  }
+  .ticketActions {
+    gap: 1rem;
+  }
+  .ticketActions .button {
+    padding-inline: 1rem;
+  }
+}
+@media (max-width: 47.999rem) {
+  .morningLabel {
+    justify-content: center;
+    margin-bottom: 0.75rem;
+    font-size: 0.73rem;
+  }
+  .morningLabel svg {
+    width: 1.5rem;
+  }
+  .heroArt {
+    margin-top: 1.95rem;
+  }
+  .config h3 {
+    margin-top: 1.05rem;
+  }
+  .match .options button {
+    font-size: 0.89rem;
+    padding-inline: 0.71rem;
+  }
+  .ticket .label {
+    font-size: 0.73rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.7rem;
+  }
+  .ticketActions {
+    gap: 1rem;
+  }
+  .ticketActions .button,
+  .ticketActions .matchLink {
+    font-size: 0.9rem;
+  }
+  .ticketActions .button {
+    padding-inline: 1rem;
+  }
+  .ticket .items {
+    margin-top: 0.75rem;
+  }
+  .menuHint {
+    font-size: 0.95rem;
+  }
+  .drinks dd:last-child {
+    font-size: 0.95rem;
+  }
+  .drinks dd:last-child svg {
+    width: 0.9rem;
+  }
+}
+@media (max-width: 23rem) {
+  .ticketActions .button {
+    padding-inline: 0.76rem;
+  }
+  .ticketActions {
+    gap: 0.8rem;
+  }
+  .ticketActions .button,
+  .ticketActions .matchLink {
+    font-size: 0.86rem;
+  }
+  .ticket [data-sun] {
+    width: 4.2rem;
+    right: -0.7rem;
+    top: -1.65rem;
+  }
+  .ticket .label {
+    font-size: 0.67rem;
+  }
+  .notes {
+    gap: 0.75rem;
+    font-size: 0.85rem;
+  }
+  .items > div {
+    gap: 0.45rem;
+  }
+}
+@media print {
+  .page {
+    background: white;
+  }
+  .page > :is(header, footer),
+  .page main > section:not(.match),
+  .match .frame > div:first-child,
+  .ticketActions,
+  .fallback {
+    display: none;
+  }
+  .match {
+    background: white;
+  }
+  .match .frame {
+    display: block;
+    width: 95%;
+    padding-top: 3rem;
+  }
+  .ticketStack {
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+  .page .ticket {
+    transform: none !important;
+    background: white;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .ticket * {
+    animation: none !important;
+  }
+  .receipt .reader {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+  }
+  .receipt [aria-hidden] {
+    display: none;
+  }
+}
 @media (scripting: none) {
   .matchLink,
+  .menuHint,
+  .drinks dd:last-child svg,
+  .choiceLink,
   .match,
   .options,
   .servings button {
     display: none;
+  }
+  .drinks a {
+    pointer-events: none;
   }
 }

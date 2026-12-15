@@ -35,3 +35,16 @@ Study the tactile sequencing and landmark controls in [Teenage Engineering’s f
 - Presets, keyboard and step editor. Give each sound an identifying color and a signal signature. Add physical key detail, illuminated step markers and a more precise grid. Keep shortcuts and labeled controls available at phone widths.
 - Mixer, export and guide. Add fine instrument graticules, tactile sliders, and a vinyl label printed with the current patch. Cue its entrance on scroll, then spin the vinyl only during playback. Retain the guide as an easy-to-scan booklet with keyboard-friendly disclosures.
 - Recheck the renderer, depth, frequency response, interactions and readability at 320, 390, 768 and 1440 pixels. Verify static art fallback, no sound on entry, loop output, keyboard shortcuts and clean shutdown.
+
+## Listening room
+
+Keep a single synth and an uninterrupted loop when the listener opens a larger view of the instrument. Use a native dialog for focus containment, Escape and return to the originating button. A real time-domain trace comes from the same Web Audio analyser as the spectrum. There is no microphone or media request. The dialog follows the chosen preset, tempo and edits. Entering the room does not start playback.
+
+| Reference reviewed | Original application |
+| --- | --- |
+| [Aceternity background beams](https://ui.aceternity.com/components/background-beams) | Draw a curving bundle of score lines. Short packets enter along the lines, then follow user-requested playback. |
+| [Magic UI shine border](https://magicui.design/docs/components/shine-border) | Travel once around the chosen preset and light the recording sleeve to show successful selection or export. |
+| [21st visualizer](https://21st.dev/%40ebnsina/components/visualizer/wave) | Sample the musical output at 30 Hz and trace its waveform across the listening room. |
+| [MotionSites](https://motionsites.ai/) | Separate the 3D listening experience from the editing controls, using a simple immersive view. |
+
+Retain the existing eight section timelines. Add entrance strokes over 2.4 seconds, playback progress through the sixteen-step pattern, illuminated playback on the mixer and a compact keyboard guide. Animate the dialog's dial and transport into position on entry. Test desktop, tablet and touch-size composition, Escape and focus return, silent entry, real waveform, shared playback, tempo edits and export. Keep real buttons outside the visualizations. Idle artwork settles without a repeating loop.

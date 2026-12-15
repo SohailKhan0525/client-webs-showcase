@@ -409,3 +409,91 @@ export function Hills() {
     </svg>
   );
 }
+
+export function Bean() {
+  return (
+    <svg
+      viewBox="0 0 52 64"
+      width="100%"
+      data-illustration=""
+      aria-hidden="true"
+      {...line}
+      strokeWidth="4"
+      fill={brown}
+    >
+      <ellipse cx="26" cy="32" rx="21" ry="29" />
+      <path d="M27 3C3 30 48 35 25 61" fill="none" />
+      <path d="M33 13Q38 16 39 23" fill="none" stroke={pale} strokeWidth="3" />
+    </svg>
+  );
+}
+
+export function Stars() {
+  return (
+    <svg viewBox="0 0 30 21" width="30" aria-hidden="true" data-illustration="" fill={red}>
+      <path d="M9 1Q9 10 18 11Q9 12 9 21Q8 12 0 11Q8 10 9 1ZM24 0Q24 5 30 6Q24 7 24 13Q23 7 18 6Q23 5 24 0Z" />
+    </svg>
+  );
+}
+
+export function CoffeeSeal() {
+  return (
+    <svg viewBox="0 0 130 130" width="100%" aria-hidden="true" data-illustration="daybreak-seal">
+      <defs>
+        <path id="db-stamp" d="M65,65 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
+      </defs>
+      <circle cx="65" cy="65" r="60" strokeWidth="4" stroke={ink} fill={cream} />
+      <circle cx="65" cy="65" r="34" strokeWidth="3" stroke={ink} fill={orange} />
+      <path d="M65 34V96M34 65H96M43 43L87 87M43 87L87 43" stroke={cream} strokeWidth="5" />
+      <text fontSize="13" fontWeight="900" letterSpacing="2.3px" fill={ink}>
+        <textPath href="#db-stamp" startOffset="1.6%">
+          CITRUS FIZZ ✦ CITRUS FIZZ ✦
+        </textPath>
+      </text>
+    </svg>
+  );
+}
+
+export function Dripper() {
+  return (
+    <svg
+      viewBox="0 0 306 160"
+      width="100%"
+      role="img"
+      aria-label="Water flowing through a paper filter into a glass coffee server"
+      data-illustration="daybreak-dripper"
+      {...line}
+      strokeWidth="3.8"
+      fill={cream}
+    >
+      <ellipse cx="154" cy="145" rx="82" ry="7" fill={ink} />
+      <path d="M194 97Q233 80 229 111Q224 131 192 124" fill="none" strokeWidth="10" />
+      <path d="M194 97Q233 80 229 111Q224 131 192 124" fill="none" strokeWidth="3.6" stroke={red} />
+      <path
+        d="M116 75H191Q186 96 199 121Q209 140 190 144H117Q94 144 105 121Q119 97 116 75Z"
+        fill="#ffe1be"
+      />
+      <g data-coffee="">
+        <path d="M114 115Q140 106 156 114T193 116Q206 142 188 142H119Q102 141 114 115Z" fill={brown} />
+        <path d="M118 115Q147 124 192 117" stroke={pale} strokeWidth="2.5" fill="none" />
+      </g>
+      <path d="M124 96L118 125M116 130V132" stroke={cream} strokeWidth="4" />
+      <path d="M93 74H211V83H93Z" fill={red} />
+      <path d="M196 31Q243 24 227 49Q215 65 179 53" fill="none" strokeWidth="10" />
+      <path d="M196 31Q243 24 227 49Q215 65 179 53" fill="none" strokeWidth="3.6" stroke={red} />
+      <path d="M93 23H211L173 74H132Z" fill={yellow} />
+      <path d="M105 22L110 10L118 14L132 8L140 12L154 6L163 12L172 8L181 14L193 9L198 22Z" />
+      <path d="M91 21H213V30H91Z" fill={orange} />
+      <path
+        d="M118 37L137 62M139 37L148 62M159 37L156 62M181 37L168 62"
+        stroke={ink}
+        fill="none"
+        strokeWidth="3"
+      />
+      <path data-drop="" d="M155 85Q140 105 155 105Q170 105 155 85Z" fill={brown} strokeWidth="2.6" />
+      <Shimmer x={49} y={77} size={0.6} />
+      <Shimmer x={256} y={68} size={0.5} />
+      <path d="M63 35L49 26M72 24L69 13M233 4L229 15M243 20L251 12" stroke={red} />
+    </svg>
+  );
+}

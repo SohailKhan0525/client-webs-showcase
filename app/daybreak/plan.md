@@ -4,7 +4,7 @@ A standalone concept for people deciding which drink to try and how to brew one 
 
 ## Design
 
-Bring a vintage diner’s paper sleeve to life. Use a field of sunny yellow, cream ink shadows, tomato accents and deep espresso outlines. The mascot steps in front of a printed sunrise above a gently rippling two-row check. A hand-drawn menu illustrates eight distinct drinks, with the chosen drink reappearing on a ticket. Cream and green grounds separate the espresso and pastry chapters, and the roast landscape echoes the printed bag. Fraunces gives the titles generous curves above DM Sans details. Use a twelve-column desktop frame, an asymmetrical hero and a single reading column at phone sizes.
+Bring a vintage diner’s paper sleeve to life. Use a field of sunny yellow, cream ink shadows, tomato accents and deep espresso outlines. The mascot steps in front of a printed sunrise above a gently rippling two-row check. A hand-drawn menu illustrates eight distinct drinks, with the chosen drink reappearing on a ticket. Cream and peach grounds separate the espresso and pastry chapters, and the roast landscape echoes the printed bag. Fraunces gives the titles generous curves above DM Sans details. Use a twelve-column desktop frame, an asymmetrical hero and a single reading column at phone sizes.
 
 Trade Coffee’s [personalized coffee guidance](https://www.drinktrade.com/) informed the quick matching flow. La Colombe’s [featured drinks and categories](https://www.lacolombe.com/) informed the transition from a browsable café menu to a single drink story. All art, wording, identity and motion are authored for this concept.
 
@@ -13,10 +13,10 @@ Trade Coffee’s [personalized coffee guidance](https://www.drinktrade.com/) inf
 | #morning • What’s brewing? | Cup in front of the sunrise, jump to drinks | M049 on mount, M007 on scroll | Print layers register, cup lands and blinks, then rays settle within 2s. Waving checks travel with scroll. |
 | #menu • What’s on the menu? | Filter eight illustrated drinks by temperature | M081 on entry | Rule extends, drinks land with a stagger in 1s |
 | #match • What would I like? | Choose flavor and temperature, read a menu ticket | M050 on entry | Ticket slips into place and stamp turns in 1s |
-| #special • What’s the house specialty? | Layered glass, spritz proportions and method | M010 on scroll | Ice, cream and coffee settle across half a viewport |
+| #special • What’s the house specialty? | Layered glass, spritz proportions and method | M010 on scroll | Soda, coffee and citrus settle across half a viewport |
 | #bakery • What goes well with it? | Three pastries with drink pairings | M082 on entry | Illustrated bakes settle one by one, 0.8s |
 | #roast • Which coffee should I use? | House blend bag, landscape and origin notes | M025 on scroll | Two beans rotate toward the bag over half a viewport |
-| #brew • How much coffee do I need? | Adjust a pour-over recipe and follow the steps | M006 on entry | Brewing sequence traces through numbered marks, 0.9s |
+| #brew • How much coffee do I need? | Adjust a pour-over recipe and follow the steps | M006 on entry | The dripper pours as step numbers settle, 1.32s |
 | #questions • How can I adapt a drink? | Preparation and substitutions in native disclosures | M081 on entry | Staggered rules extend across disclosure stack, 0.8s |
 
 The same finite and scroll-driven animations run on every device. Layout adapts to the available viewport. A ResizeObserver keeps ScrollTrigger measurements current after changes to the page’s height.
@@ -24,3 +24,11 @@ The same finite and scroll-driven animations run on every device. Layout adapts 
 ## Storyboard and checks
 
 Author geometric details in SVG, with bounded decorative paths and no interactive elements inside illustrations. The smiling cup moves into the sunrise, the edges of the paper bend into checks, and each menu notation becomes a personalized order ticket. The spritz and roast bag use layered artwork to explain ingredients and flavor. Verify rendering, keyboard navigation, full and reversed scrolling, drink matching, serving updates, no horizontal overflow, control-free art, hydration and axe results in Chromium.
+
+## Illustrated ticket edition
+
+Daybreak’s drink menu doubles as a way into the ticket builder. A visitor selects one of eight drinks and one of three pastries, or skips the pastry. The displayed total uses illustrative rupee prices, informed by [small café menu ranges](https://menudekho.co.in/blog/cafe-menu-list-with-prices/) and a [coffee chain sample](https://sutocafe.com/wp-content/uploads/2026/02/suto-smart-menu.pdf). A copyable URL restores this specific ticket without an account, and the printed layout fits just the receipt on a sheet. Everything runs locally. No orders, payment or messages are submitted.
+
+On top of the existing scroll choreography, shift the original cup, sun and pastries by pointer position, drawing on [Aceternity’s 3D card](https://ui.aceternity.com/components/3d-card-effect). Apply the sequencing principle behind [Magic UI’s animated list](https://magicui.design/docs/components/animated-list) to the filtered menu. Roll the total toward its next value with a 380 ms tween, inspired by [the number ticker](https://magicui.design/docs/components/number-ticker). Preserve an immediate accessible number. Rotate the plus marks on softly opening native disclosures in the spirit of [21st’s accordion examples](https://21st.dev/community/components). Keep the little responsive lifts supplementary so every feature is still directly usable by touch and keyboard.
+
+Display a café ribbon above the headline, align paper checks and registration marks, and let a handful of hand-drawn beans float into place. Extend the print palette below the fold with a round illustrated fruit label, stylized tasting notes and a new dripper diagram. Test all pairings, fallback copy, print isolation, URL restoration, rapid filtering, mobile access and desktop movement.

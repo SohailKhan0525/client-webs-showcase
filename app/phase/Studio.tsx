@@ -10,6 +10,7 @@ import {
   ArrowUpRight,
   Check,
   Download,
+  Expand,
   Menu,
   Play,
   Plus,
@@ -19,6 +20,8 @@ import {
 } from "lucide-react";
 import { linkedin } from "../shared";
 import { Synth, notes, patches, renderLoop, type Patch } from "./audio";
+import { Beams } from "./Beams";
+import { ListeningRoom } from "./ListeningRoom";
 import { LiveChrome, LiveSpectrum } from "./Visualizer";
 import { Clock, Mark, Orbit, Oscillator, Spectrum, Tape, Dial } from "./Signals";
 import { useStudioMotion } from "./Motion";
@@ -35,6 +38,10 @@ const faq = [
   [
     "How does the sequencer work?",
     "Time moves from left to right, one eighth note per column. Select a pitch in any column or switch it off to leave a rest. With keyboard focus in the grid, use the arrow keys to move and Space or Enter to toggle a note.",
+  ],
+  [
+    "What happens in the listening room?",
+    "Expand the player to watch the sound sculpture and waveform react to your music. The preset and tempo are shared with the studio. Close the room or press Escape to return without stopping the loop.",
   ],
   [
     "Why can’t I hear my loop?",
@@ -86,10 +93,12 @@ export default function Studio() {
   const engine = useRef<Synth | null>(null);
   const menu = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const [listening, setListening] = useState(false);
   const [sounds, setSounds] = useState(patches);
   const [selected, setSelected] = useState(0);
   const [step, setStep] = useState(-1);
   const [playing, setPlaying] = useState(false);
+  const playHere = playing && !listening;
   const [pressed, setPressed] = useState(-1);
   const [cell, setCell] = useState([0, 0]);
   const [download, setDownload] = useState<"idle" | "rendering" | "done" | "error">("idle");
@@ -228,6 +237,7 @@ export default function Studio() {
     <div
       className={s.phase}
       data-playing={playing}
+      data-listening={listening}
       ref={scope}
       style={
         { "--accent": colors[selected], "--hue": ["0deg", "-42deg", "42deg"][selected] } as CSSProperties
@@ -288,6 +298,9 @@ export default function Studio() {
           <div className={s.sky}>
             <Orbit />
           </div>
+          <div className={s.scoreLines}>
+            <Beams />
+          </div>
           <div className={s.heroBox}>
             <div className={s.heroContent}>
               <div className={s.pitch}>
@@ -341,12 +354,15 @@ export default function Studio() {
                       transform: "scale(" + (step < 0 ? 1 : 1 + 0.003 * (patch.steps[step] + 1)) + ")",
                     }}
                   >
-                    <LiveChrome variant={selected} engine={engine} playing={playing} />
+                    <LiveChrome variant={selected} engine={engine} playing={playHere} />
                   </div>
                 </div>
               </div>
             </div>
             <div className={s.player}>
+              <div className={s.trackLine} aria-hidden="true">
+                <i style={{ transform: "scaleX(" + (step < 0 ? 0 : (step + 1) / 16) + ")" }} />
+              </div>
               <div className={s.now}>
                 <span className={s.small}>{playing ? "Live spectrum" : "Selected sound"}</span>
                 <strong>
@@ -356,7 +372,7 @@ export default function Studio() {
               </div>
               <div className={s.tape}>
                 <Tape steps={patch.steps} index={step} />
-                <LiveSpectrum engine={engine} playing={playing} />
+                <LiveSpectrum engine={engine} playing={playHere} />
               </div>
               <span className={s.bpm}>{patch.bpm} BPM</span>
               <div className={s.cycle}>
@@ -373,6 +389,17 @@ export default function Studio() {
                   onClick={() => setSelected((selected + 1) % 3)}
                 >
                   <ArrowRight size={20} />
+                </button>
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-label="Open listening room"
+                  title="Open listening room"
+                  className={s.expand}
+                  onClick={() => setListening(true)}
+                >
+                  <Expand size={18} />
+                  <span>Listening room</span>
                 </button>
               </div>
             </div>
@@ -468,7 +495,7 @@ export default function Studio() {
                 >
                   <span>{shortcuts[i]}</span>
                   <i aria-hidden="true" />
-                  {name}
+                  <strong>{name}</strong>
                 </button>
               ))}
             </div>
@@ -582,6 +609,9 @@ export default function Studio() {
               <span className={s.kicker}>05 / Timing</span>
               <h2>Set the pace.</h2>
               <div className={s.diagram}>
+                {playing && step >= 0 && (
+                  <i aria-hidden="true" style={{ left: ((step + 0.5) / 16) * 100 + "%" }} />
+                )}
                 <Clock swing={patch.swing} />
               </div>
               <Range
@@ -614,7 +644,10 @@ export default function Studio() {
             </section>
           </div>
 
-          <section id="export" className={s.save}>
+          <section id="export" className={s.save} data-save={download}>
+            <div className={s.exportLight}>
+              <Beams />
+            </div>
             <div data-rule="" className={s.rule} />
             <div className={s.record} data-sleeve="" data-illustration="record" aria-hidden="true">
               <div className={s.vinyl}>
@@ -674,11 +707,14 @@ export default function Studio() {
               </div>
             </div>
             <div>
-              {faq.map(([q, a]) => (
+              {faq.map(([q, a], i) => (
                 <div key={q} className={s.question}>
                   <div className={s.rule} data-line="" />
                   <details>
                     <summary>
+                      <span className={s.issue} aria-hidden="true">
+                        0{i + 1}
+                      </span>
                       {q}
                       <Plus size={21} />
                     </summary>
@@ -691,6 +727,20 @@ export default function Studio() {
         </div>
       </main>
 
+      {listening && (
+        <ListeningRoom
+          selected={selected}
+          patch={patch}
+          playing={playing}
+          engine={engine}
+          index={step}
+          error={audioError}
+          select={setSelected}
+          toggle={toggle}
+          tempo={(bpm) => change({ bpm })}
+          exit={() => setListening(false)}
+        />
+      )}
       <footer className={s.footer}>
         <div className={s.bar}>
           <a className={s.brand} href="#intro">

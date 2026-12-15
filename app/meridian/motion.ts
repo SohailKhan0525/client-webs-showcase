@@ -32,30 +32,48 @@ export function useCollectionMotion(root: RefObject<HTMLDivElement | null>) {
             .from(get("[data-ecliptic]"), { rotation: -17, opacity: 0.12, duration: 1.7 }, 0)
             .from(get("[data-titles]"), { opacity: 0.2, y: 9, duration: 0.8 }, 0.12)
             .fromTo(
-              get("[data-second]"),
+              get("[data-watch] [data-second]"),
               { rotation: -24, svgOrigin: "0 0" },
               { rotation: 0, duration: 4, ease: "none" },
               0,
             )
             .fromTo(
-              get("[data-minute]"),
+              get("[data-watch] [data-minute]"),
               { rotation: -0.4, svgOrigin: "0 0" },
               { rotation: 0, duration: 4, ease: "none" },
               0,
             )
             .fromTo(
-              get("[data-hour]"),
+              get("[data-watch] [data-hour]"),
               { rotation: -1 / 30, svgOrigin: "0 0" },
               { rotation: 0, duration: 4, ease: "none" },
               0,
             )
             .fromTo(
-              get("[data-reflection]"),
+              get("[data-watch] [data-reflection]"),
               { x: -480, opacity: 0.64 },
               { x: 530, opacity: 0, duration: 2, ease: "power2.inOut" },
               0.15,
             );
 
+          gsap.from(get("[data-progress]"), {
+            scaleX: 0,
+            transformOrigin: "left center",
+            ease: "none",
+            scrollTrigger: {
+              trigger: root.current,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: true,
+              id: "meridian-reading",
+            },
+          });
+          gsap.from(get("[data-light]"), {
+            opacity: 0,
+            scale: 0.84,
+            duration: 1.7,
+            ease: "power2.out",
+          });
           gsap.fromTo(
             get("[data-draft] path"),
             { strokeDasharray: 1, strokeDashoffset: 1 },
@@ -73,16 +91,8 @@ export function useCollectionMotion(root: RefObject<HTMLDivElement | null>) {
           const angle = small ? 30 : 60;
           gsap
             .timeline({ scrollTrigger: { ...observe("movement"), scrub: true, end: "bottom 25%" } })
-            .to(
-              get('[data-gear="large"]'),
-              { rotation: angle, svgOrigin: "0 0", ease: "none" },
-              0,
-            )
-            .to(
-              get('[data-gear="small"]'),
-              { rotation: -1.5 * angle, svgOrigin: "0 0", ease: "none" },
-              0,
-            );
+            .to(get('[data-gear="large"]'), { rotation: angle, svgOrigin: "0 0", ease: "none" }, 0)
+            .to(get('[data-gear="small"]'), { rotation: -1.5 * angle, svgOrigin: "0 0", ease: "none" }, 0);
           gsap.from(get("[data-rule]"), {
             scaleX: 0.05,
             transformOrigin: "0 50%",
@@ -104,6 +114,18 @@ export function useCollectionMotion(root: RefObject<HTMLDivElement | null>) {
             stagger: 0.08,
             ease: "power2.out",
             scrollTrigger: observe("specifications", "top 86%"),
+          });
+          gsap.from(get("footer a span"), {
+            yPercent: 22,
+            opacity: 0.35,
+            ease: "none",
+            scrollTrigger: {
+              trigger: get("footer")[0],
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: true,
+              id: "meridian-signature",
+            },
           });
           gsap.from(get("[data-border]"), {
             scaleX: 0.05,

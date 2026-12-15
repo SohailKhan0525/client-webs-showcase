@@ -4,14 +4,14 @@ A Next.js portfolio with three independent, interactive concept websites. Each U
 
 | Path | Experience |
 | --- | --- |
-| / | Interactive 3D ribbon, grid and list views, pricing and an editable LinkedIn draft |
-| /daybreak | Animated café mascot, illustrated menu, pairing ticket and brew calculator |
-| /meridian | Animated watch, loupe, shareable finishes and a fit guide |
-| /phase | Audio-reactive sculpture, playable synth, loop editor and WAV export |
+| / | Three 3D finishes, grid and list views, pricing from ₹999 and an editable LinkedIn draft |
+| /daybreak | Animated café mascot, illustrated menu, shareable and printable ticket and brew calculator |
+| /meridian | Animated watch, loupe, draggable dial comparison, shareable finishes and fit guide |
+| /phase | Audio-reactive sculpture, playable synth, loop editor, full-screen listening room and WAV export |
 
 ## Development
 
-Use Node 24 and npm. Run `npm ci` followed by `npm run dev` and open http://localhost:3000. Run `npm run check` for TypeScript, then `npm run build` and `npm start` to test the production bundle. The dev and build commands generate four PNGs from the artwork and typefaces before starting Next.js. There are no API keys or external media downloads at runtime.
+Use Node 24 and npm. Run `npm ci` followed by `npm run dev` and open http://localhost:3000. Run `npm run check` for TypeScript, then `npm run build` and `npm start` to test the production bundle. The dev and build commands generate four 1200 × 630 link previews and a 1200 × 1500 [LinkedIn showcase](https://zaheer-websites.vercel.app/social/zaheer-showcase.png) from the artwork and typefaces before starting Next.js. There are no API keys or external media downloads at runtime.
 
 For Vercel use the Next.js preset, repository root, npm and the package build script. The metadata uses Vercel's production host. Set VERCEL_PROJECT_PRODUCTION_URL to your own host without the protocol if deploying elsewhere.
 

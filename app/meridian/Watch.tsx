@@ -331,6 +331,15 @@ export default function Watch({
         <circle r="264.5" fill={shine} stroke={rim} strokeWidth="2.7" />
         <circle r="260" fill={metal} stroke="#48230a" strokeWidth="1.2" />
         <circle r="257" fill="none" stroke={rim} strokeWidth="1.3" />
+        <circle r="252" stroke="#492505" strokeWidth="8" strokeDasharray="1.6 3.9" opacity=".58" />
+        <circle
+          r="252"
+          stroke="#fff7c2"
+          strokeWidth="8"
+          strokeDasharray="1.5 4"
+          strokeDashoffset="-1.7"
+          opacity=".66"
+        />
         <circle r="245" fill={rim} stroke={shine} strokeWidth="2" />
         <circle r="240" fill={paint("black")} stroke={metal} strokeWidth="2.6" />
         <circle r="235" fill={metal} stroke="#301903" strokeWidth="1.8" />

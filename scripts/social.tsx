@@ -12,6 +12,8 @@ import Cup from "../app/daybreak/Cup";
 import { Morning } from "../app/daybreak/Art";
 import { Mark, Orbit } from "../app/phase/Signals";
 import Watch, { mark } from "../app/meridian/Watch";
+import { Current } from "../app/Current";
+import { projects } from "../app/projects";
 import { paintRibbon } from "../app/ribbon";
 import { renderMetal } from "../app/phase/metal";
 
@@ -56,8 +58,8 @@ function text(font: Font, value: string, size: number, tracking: number, color: 
   return { width, at };
 }
 
-const blue = "#304ffe";
-const ink = "#111219";
+const blue = "#6895ff";
+const ink = "#f9faff";
 const coffee = "#301c16";
 const butter = "#ffdc65";
 const red = "#e43f21";
@@ -79,14 +81,14 @@ function Spotlight({ green = false }: { green?: boolean }) {
 }
 
 function Home() {
-  const headline = text(dm, "Websites that", 94, -5.1, ink);
-  const flourish = text(italic, "stand out.", 126, -3, blue);
+  const headline = text(dm, "Websites with", 90, -4.68, ink);
+  const flourish = text(italic, "character.", 131, -3, "#bbd9ff");
   return (
     <>
       <defs>
-        <radialGradient id="tint" cx=".77" cy=".5" r=".52">
-          <stop stopColor="#d0dfff" />
-          <stop offset="1" stopColor="#f8faff" />
+        <radialGradient id="tint" cx=".78" cy=".45" r=".48">
+          <stop stopColor="#193783" />
+          <stop offset="1" stopColor="#080a11" />
         </radialGradient>
         <radialGradient id="globe" cx=".32" cy=".23" r=".75">
           <stop stopColor="white" />
@@ -106,6 +108,7 @@ function Home() {
         </linearGradient>
       </defs>
       <rect width="1200" height="630" fill="url(#tint)" />
+      <Current id="track" />
       <g transform="translate(68 66)" fill={blue}>
         <path d="M9 2h33l-7.5 7.6h-29zM2 38l27-26h11L21 30.4h18.5L36 38z" />
         <path d="M3 28.4 19.8 12h5L1 35.3z" />
@@ -123,7 +126,17 @@ function Home() {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {text(label, "WEB DESIGN & DEVELOPMENT", 19, 2.6, ink).at(72, 548)}
+      {text(label, "Web design & development", 29, -0.9, ink).at(72, 517)}
+      {text(dm, "From", 30, -0.6, "#aecfff").at(72, 563)}
+      <path
+        d="M157 542h16m-16 5h16m-15-5h3c10 0 10 10 0 10h-3l10 10"
+        stroke="#aecfff"
+        fill="none"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {text(dm, projects[0].price.slice(1), 30, -0.6, "#aecfff").at(176, 563)}
       <circle cx="1099" cy="102" r="28" fill="url(#globe)" />
       <circle cx="1105" cy="514" r="41" fill="url(#chrome)" />
       <circle cx="654" cy="466" r="16" fill="url(#globe)" />
@@ -230,9 +243,113 @@ function Phase() {
   );
 }
 
-function render(scene: React.ReactNode) {
+// Portrait companion for posting the portfolio as a single social image.
+// It uses the same original art and the live starting price as the website.
+function Showcase() {
+  return (
+    <>
+      <defs>
+        <radialGradient id="night" cx=".79" cy=".34" r=".5">
+          <stop stopColor="#203f98" />
+          <stop offset="1" stopColor="#080a11" />
+        </radialGradient>
+        <radialGradient id="green" cx=".68" cy=".5" r=".8">
+          <stop stopColor="#295942" />
+          <stop offset="1" stopColor="#061b16" />
+        </radialGradient>
+        <radialGradient id="sound" cx=".75" cy=".65" r=".72">
+          <stop stopColor="#343679" />
+          <stop offset="1" stopColor="#101025" />
+        </radialGradient>
+        <clipPath id="window">
+          <rect width="1080" height="264" rx="32" />
+        </clipPath>
+      </defs>
+      <rect width="1200" height="1500" fill="#080a11" />
+      <rect width="1200" height="660" fill="url(#night)" />
+      <g transform="scale(1 .8)">
+        <Current id="flow" />
+      </g>
+      <g transform="translate(65 63) scale(1.14)" fill={blue}>
+        <path d="M9 2h33l-7.5 7.6h-29zM2 38l27-26h11L21 30.4h18.5L36 38zM3 28.4 19.8 12h5L1 35.3z" />
+      </g>
+      {text(dm, "Zaheer.", 46, -2.6, ink).at(127, 102)}
+      {text(dm, "Websites with", 101, -5.3, ink).at(62, 261)}
+      {text(italic, "character.", 143, -4, "#bcd4ff").at(60, 388)}
+      <path
+        d="M73 423Q243 395 518 402Q358 402 181 427"
+        stroke={blue}
+        strokeWidth="5"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path d="M687 84q2 25 25 25-23 2-25 25-2-23-25-25 23-2 25-25" fill="#adc8ff" />
+      <g transform="translate(60 496)" clipPath="url(#window)">
+        <rect width="1080" height="264" fill={butter} />
+        <g transform="translate(819 173)" fill="#ffba42">
+          {Array.from({ length: 15 }, (_, i) => (
+            <path d="M0 0L-31 -280H31Z" key={i} transform={"rotate(" + i * 24 + ")"} />
+          ))}
+        </g>
+        <svg x="585" y="8" width="480" height="251">
+          <Cup />
+        </svg>
+        <g color={coffee} transform="translate(55 79) scale(1.4)">
+          <Morning />
+        </g>
+        {text(playful, "Daybreak", 78, -3, coffee).at(145, 135)}
+        {text(label, "Build a café ticket.", 37, -1.15, coffee).at(60, 193)}
+      </g>
+      <g transform="translate(60 784)" clipPath="url(#window)">
+        <rect width="1080" height="264" fill="url(#green)" />
+        <g fill="none" stroke={gold} strokeOpacity=".5" transform="translate(820 132)">
+          <circle r="245" />
+          {Array.from({ length: 90 }, (_, i) => (
+            <path key={i} d={i % 5 ? "M0 235v5" : "M0 224v16"} transform={"rotate(" + i * 4 + ")"} />
+          ))}
+        </g>
+        <svg x="568" y="-152" width="504" height="588">
+          <Watch secondaryReflection={false} />
+        </svg>
+        <path d={mark} transform="translate(95 102) scale(1.5)" stroke={gold} strokeWidth="2" fill="none" />
+        {text(classic, "MÉRIDIEN", 77, 3, gold).at(152, 133)}
+        {text(label, "Compare watch dials.", 37, -1.15, "#fff7df").at(60, 193)}
+      </g>
+      <g transform="translate(60 1072)" clipPath="url(#window)">
+        <rect width="1080" height="264" fill="url(#sound)" />
+        <svg x="484" y="-114" width="670" height="530">
+          <Orbit />
+        </svg>
+        <g transform="translate(819 132) rotate(-18)" fill="none" stroke="#acbaff" opacity=".48">
+          <ellipse rx="256" ry="142" />
+          <ellipse rx="277" ry="158" strokeDasharray="2 5" />
+        </g>
+        <g transform="translate(60 76) scale(1.76)" color="#a9aaff">
+          <Mark />
+        </g>
+        {text(geometric, "Phase", 89, -5, "white").at(150, 135)}
+        {text(label, "Make a beat in your browser.", 37, -1.15, "#dbdeff").at(60, 193)}
+      </g>
+      {text(dm, "Sites from", 50, -2.1, ink).at(62, 1434)}
+      <g transform="translate(317 1398) scale(1.75)">
+        <path
+          d="M0 0h16M0 5h16M1 0h3c10 0 10 10 0 10H1l10 10"
+          stroke="#bcd4ff"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          fill="none"
+        />
+      </g>
+      {text(dm, projects[0].price.slice(1), 51, -1.7, "#bcd4ff").at(353, 1434)}
+      {text(label, "Message Mohd Zaheer Uddin on LinkedIn", 32, -0.96, ink).at(544, 1427)}
+    </>
+  );
+}
+
+function render(scene: React.ReactNode, height = 630) {
   const svg = renderToStaticMarkup(
-    <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+    <svg xmlns="http://www.w3.org/2000/svg" width="1200" height={height}>
       {scene}
     </svg>,
   ).replace(/<text [^>]*>(MÉRIDIEN|Solstice|AUTOMATIQUE)<\/text>/g, (_, value: string) => {
@@ -274,6 +391,16 @@ async function build() {
     }
     await preview.png().toFile(`public/social/${name}.png`);
   }
+  const poster = render(<Showcase />, 1500);
+  const layer = (art: typeof ribbon, pixels: number) => art.clone().resize(pixels).png().toBuffer();
+  await sharp(poster.pixels, { raw: { width: poster.width, height: poster.height, channels: 4 } })
+    .resize(1200, 1500)
+    .composite([
+      { input: await layer(ribbon, 454), left: 692, top: 16 },
+      { input: await layer(metal, 280), left: 740, top: 1065 },
+    ])
+    .png()
+    .toFile("public/social/zaheer-showcase.png");
 }
 
 build().catch((error) => {

@@ -29,6 +29,13 @@ export function useStudioMotion(scope: RefObject<HTMLDivElement | null>) {
               { rotation: compact ? -4 : -11, scale: 0.91, duration: 1.3, ease: "power3.out" },
               0,
             );
+          gsap.from("#intro [data-illustration=score]", {
+            scaleY: 0.5,
+            opacity: 0.15,
+            transformOrigin: "65% 46%",
+            duration: 1.85,
+            ease: "power2.out",
+          });
           gsap.from("[data-orbit]", {
             rotate: -24,
             opacity: 0.05,

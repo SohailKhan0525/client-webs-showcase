@@ -4,8 +4,9 @@ import { ArrowUp, ArrowUpRight, ArrowDown, Plus, ArrowDownRight } from "lucide-r
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/instrument-sans";
 import Knot from "./Knot";
+import { Current } from "./Current";
 import { DesignSketch, BuildSketch, LaunchSketch, Flight } from "./StudioArt";
-import { Budget, Choreography, Header, Gallery } from "./Portfolio";
+import { Budget, Choreography, Header, Gallery, FinishPicker } from "./Portfolio";
 import Cup from "./daybreak/Cup";
 import Watch from "./meridian/Watch";
 import Sculpture from "./phase/Sculpture";
@@ -17,25 +18,25 @@ import s from "./home.module.css";
 export const metadata = sharePage(
   "home",
   "Zaheer — Web Designer & Developer",
-  "Try three live concept sites by Mohd Zaheer Uddin, compare starting prices and plan a website for your business.",
-  "Websites that stand out. A three-loop cobalt ribbon by Mohd Zaheer Uddin, web designer and developer.",
+  `Websites from ${projects[0].price}. Try three live concepts by Mohd Zaheer Uddin and plan your site by LinkedIn message.`,
+  `Websites with character. Web design by Mohd Zaheer Uddin from ${projects[0].price}.`,
 );
 
 const services = [
   [
     DesignSketch,
-    "Custom design",
-    "A look that feels like your brand, right down to the type, colour palette and original illustrations.",
+    "Design for your brand",
+    "I match the type, colours and layout to your business using your logo, photos and copy.",
   ],
   [
     BuildSketch,
     "Responsive development",
-    "A fast Next.js website with layouts for every screen, smooth transitions and keyboard-friendly controls.",
+    "I build in Next.js and test your pages on phones, tablets and desktops, with a keyboard and by touch.",
   ],
   [
     LaunchSketch,
     "Launch & handover",
-    "A live website, custom link previews and a copy of your source code so you can build on it.",
+    "I publish the site and set up its social preview. You get the source files and a link you can share.",
   ],
 ] as const;
 
@@ -46,6 +47,10 @@ const steps = [
   ["Go live", "After your approval, I’ll publish the site and hand over the project files."],
 ];
 const faqs = [
+  [
+    `What do I get for ${projects[0].price}?`,
+    "You supply the text, logo and any photos. I design, build and launch a mobile-friendly page with up to four sections, such as an introduction, about, services and contact. Features like the café’s interactive order builder are quoted separately.",
+  ],
   [
     "Are these websites client projects?",
     "These are original concepts you can try for yourself. Explore a coffee menu, change a watch dial or compose a loop. Your site will have its own design and content.",
@@ -77,6 +82,11 @@ export default function Home() {
       <Header />
       <main>
         <section id="intro" className={s.intro}>
+          <div className={s.atmosphere} aria-hidden="true">
+            <svg viewBox="0 0 1200 630" preserveAspectRatio="none" data-wind="">
+              <Current id="wind" />
+            </svg>
+          </div>
           <div className={s.frame}>
             <div className={s.introCopy}>
               <p className={s.availability} data-enter="">
@@ -84,33 +94,39 @@ export default function Home() {
                 Available for projects
               </p>
               <h1>
-                <span data-enter="">Websites that</span>{" "}
+                <span data-enter="">Websites with</span>{" "}
                 <em data-enter="">
-                  stand out.
+                  character.
                   <Ink />
                 </em>
               </h1>
               <p className={s.bio} data-enter="">
-                I’m <strong>Mohd Zaheer Uddin</strong>, a web designer and developer building custom
-                websites for founders and small businesses.
+                I’m <strong>Mohd Zaheer Uddin</strong>. I design and build websites for founders, small
+                businesses and independent brands.
               </p>
               <div className={s.heroActions} data-enter="">
                 <a href="#work" className={s.button}>
                   Explore work <ArrowDown size={18} />
                 </a>
                 <a href="#pricing" className={s.smallLink}>
-                  View pricing <ArrowDownRight size={17} />
+                  <span>
+                    Sites from <b>{projects[0].price}</b>
+                  </span>{" "}
+                  <ArrowDownRight size={17} />
                 </a>
               </div>
             </div>
-            <Knot />
+            <div className={s.showpiece}>
+              <Knot />
+              <FinishPicker />
+            </div>
           </div>
         </section>
         <Gallery>
           {projects.map((p, i) => (
             <article key={p.slug}>
               <Link href={"/" + p.slug} prefetch={false} className={s.card} aria-description={p.action}>
-                <div className={s.poster + " " + s[p.slug]}>
+                <div className={s.poster + " " + s[p.slug]} data-poster="" data-light="">
                   <div className={s.picture} aria-hidden="true" data-illustration={p.slug + "-cover"}>
                     {i === 0 ? <Cup /> : i === 1 ? <Watch /> : <Sculpture />}
                   </div>
@@ -132,11 +148,15 @@ export default function Home() {
                       {p.name}
                       <ArrowUpRight size={17} aria-hidden="true" />
                     </h3>
-                    <p>{p.kind}</p>
+                    <p>
+                      {p.kind} <span>·</span> Concept
+                    </p>
                     <span className={s.projectNote}>{p.action}.</span>
                   </div>
                   <span>
-                    From <b>{p.price}</b>
+                    <span className={s.openSite}>
+                      Open demo <ArrowUpRight size={16} />
+                    </span>
                   </span>
                 </div>
               </Link>
@@ -205,6 +225,9 @@ export default function Home() {
           </div>
         </section>
         <section id="contact" className={s.contact}>
+          <svg viewBox="0 0 1200 630" preserveAspectRatio="none" className={s.signOff} aria-hidden="true">
+            <Current id="current-footer" />
+          </svg>
           <h2>
             Have a project{" "}
             <em>

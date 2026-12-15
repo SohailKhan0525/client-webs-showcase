@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useRef, useState, type ReactNode, type PointerEvent } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,6 +12,36 @@ import s from "./home.module.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 const nav = ["Work", "Services", "Process", "Pricing", "FAQ"];
+
+const finishes = ["Sapphire", "Jade", "Rose gold"] as const;
+const Studio = createContext({ finish: 0, change: (_: number) => {} });
+
+export function FinishPicker() {
+  const { finish, change } = useContext(Studio);
+  return (
+    <div className={s.finishes} role="group" aria-label="Choose a colour finish">
+      {finishes.map((name, i) => (
+        <button
+          type="button"
+          key={name}
+          aria-label={name}
+          title={name}
+          aria-pressed={i === finish}
+          onClick={() => change(i)}
+        >
+          <span />
+        </button>
+      ))}
+      <span aria-live="polite">{finishes[finish]}</span>
+    </div>
+  );
+}
+
+function slideTo(link: HTMLElement) {
+  const menu = link.parentElement!;
+  menu.style.setProperty("--left", link.offsetLeft + "px");
+  menu.style.setProperty("--width", link.offsetWidth + "px");
+}
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -43,7 +73,13 @@ export function Header() {
         </button>
         <nav id="main-nav" aria-label="Main" className={open ? s.open : ""}>
           {nav.map((label) => (
-            <a href={"#" + label.toLowerCase()} key={label} onClick={() => setOpen(false)}>
+            <a
+              href={"#" + label.toLowerCase()}
+              key={label}
+              onPointerEnter={(e) => slideTo(e.currentTarget)}
+              onFocus={(e) => slideTo(e.currentTarget)}
+              onClick={() => setOpen(false)}
+            >
               {label}
             </a>
           ))}
@@ -88,7 +124,7 @@ export function Gallery({ children }: { children: ReactNode }) {
         <h2 id="work-title">
           Selected work<sup>03</sup>
         </h2>
-        <div className={s.views} role="group" aria-label="Project layout">
+        <div className={s.views} data-list={list} role="group" aria-label="Project layout">
           <button
             aria-pressed={!list}
             onClick={() => switchTo(false)}
@@ -125,7 +161,7 @@ export function Budget() {
     "Hi Zaheer, I’m interested in " +
       projects[index].idea +
       (topic.trim() ? " for " + topic.trim().replace(/[.?!]+$/, "") : "") +
-      ". Could we discuss the scope, cost and timeline here on LinkedIn?";
+      `. I saw your ${projects[index].tier} package starts at ${projects[index].price}. Could we discuss what’s included and the timeline here on LinkedIn?`;
   function change(i: number) {
     setIndex(i);
     setStatus("");
@@ -147,42 +183,55 @@ export function Budget() {
         <div className={s.frame}>
           <div className={s.sectionTop}>
             <h2>
-              Project <em>pricing.</em>
+              Website <em>pricing.</em>
             </h2>
             <p>
-              Starting prices in Indian rupees. I’ll confirm the scope and total in writing before we start.
+              One-time website prices in Indian rupees. We’ll agree on the full cost and scope by text
+              before I start.
             </p>
           </div>
           <div className={s.rates}>
             {projects.map((p, i) => (
-              <div className={s.rate} key={p.slug}>
+              <div className={s.rate} data-light="" key={p.slug}>
                 <div className={s.rule} data-line="" />
-                <div>
-                  <h3>{p.tier}</h3>
-                  <a className={s.smallLink} href={`/${p.slug}`}>
-                    See {p.name}
-                    <ArrowUpRight size={15} />
-                  </a>
-                </div>
-                <p>{p.scope}</p>
-                <div className={s.amount}>
+                <h3>
+                  <span className={s.level} aria-hidden="true">
+                    {[0, 1, 2].map((n) => (
+                      <i key={n} style={{ opacity: n <= i ? 1 : 0.28 }} />
+                    ))}
+                  </span>
+                  {p.tier}
+                </h3>
+                <div className={s.amount} data-price="">
                   <small>From </small>
                   {p.price}
                 </div>
+                <p>{p.scope}</p>
+                <ul>
+                  {p.includes.map((feature) => (
+                    <li key={feature}>
+                      <Check size={17} strokeWidth={2.3} />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
                 <a
                   href="#brief"
                   onClick={() => change(i)}
                   className={s.pick}
                   aria-label={"Start a brief for the " + p.tier + " website"}
                 >
-                  <span>Start a brief</span>
-                  <ArrowDownRight size={18} />
+                  Start a brief <ArrowDownRight size={18} />
+                </a>
+                <a className={s.smallLink} href={`/${p.slug}`}>
+                  See {p.name} concept <ArrowUpRight size={15} />
                 </a>
               </div>
             ))}
           </div>
           <p className={s.note}>
-            Domain registration, hosting, and paid third-party services are separate.
+            The demos show design possibilities. I quote extra features separately. Domain names, hosting
+            and paid services cost extra.
           </p>
         </div>
       </section>
@@ -193,14 +242,14 @@ export function Budget() {
               Start a <em>project.</em>
             </h2>
             <p>
-              Choose a style, add your business and copy the draft. Paste it into a LinkedIn message to
-              start the conversation.
+              Choose a package and tell me about your business. Copy your draft and paste it into a LinkedIn
+              message.
             </p>
-            <label htmlFor="level">Website style</label>
+            <label htmlFor="level">Website package</label>
             <select id="level" value={index} onChange={(e) => change(+e.target.value)}>
               {projects.map((p, i) => (
                 <option key={p.slug} value={i}>
-                  {p.tier} · {p.name}
+                  {p.tier} · From {p.price}
                 </option>
               ))}
             </select>
@@ -268,7 +317,23 @@ export function Budget() {
   );
 }
 
+function reflect(e: PointerEvent<HTMLDivElement>) {
+  if (e.pointerType === "touch") return;
+  const surface = (e.target as Element).closest<HTMLElement>("[data-light]");
+  if (!surface) return;
+  const rect = surface.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width;
+  const y = (e.clientY - rect.top) / rect.height;
+  surface.style.setProperty("--px", 100 * x + "%");
+  surface.style.setProperty("--py", 100 * y + "%");
+  if (surface.hasAttribute("data-poster")) {
+    surface.style.setProperty("--rx", (0.5 - y) * 10 + "deg");
+    surface.style.setProperty("--ry", (x - 0.5) * 11 + "deg");
+  }
+}
+
 export function Choreography({ children }: { children: ReactNode }) {
+  const [finish, change] = useState(0);
   const scope = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
@@ -283,8 +348,9 @@ export function Choreography({ children }: { children: ReactNode }) {
         const scrub = (trigger: string, end: string) => ({ trigger, start: "top 90%", end, scrub: true });
         gsap
           .timeline({ defaults: { ease: "power3.out" } })
-          .from("#intro [data-enter]", { y: small ? 14 : 26, opacity: 0.3, duration: 0.82, stagger: 0.08 })
-          .from("#intro [data-stroke]", { strokeDasharray: 1, strokeDashoffset: 1, duration: 0.84 }, 0.32);
+          .from("#intro [data-enter]", { y: small ? 14 : 26, opacity: 0.85, duration: 0.82, stagger: 0.08 })
+          .from("#intro [data-stroke]", { strokeDasharray: 1, strokeDashoffset: 1, duration: 0.84 }, 0.32)
+          .from("#intro [data-wind]", { xPercent: 7, opacity: 0.1, duration: 1.6 }, 0);
         gsap.from("#work article", {
           y: 28,
           rotation: 1.6,
@@ -328,13 +394,16 @@ export function Choreography({ children }: { children: ReactNode }) {
             { [small ? "scaleY" : "scaleX"]: 0, transformOrigin: "top left", ease: "none", duration: 0.85 },
             0.15,
           );
-        gsap.from("#pricing [data-line]", {
-          scaleX: 0,
-          transformOrigin: "left",
-          duration: 0.62,
-          stagger: 0.1,
-          scrollTrigger: enter("#pricing"),
-        });
+        gsap
+          .timeline({ scrollTrigger: enter("#pricing") })
+          .from("#pricing [data-line]", {
+            scaleX: 0,
+            transformOrigin: "left",
+            duration: 0.62,
+            stagger: 0.1,
+            ease: "power2.out",
+          })
+          .from("#pricing [data-price]", { y: 14, duration: 0.65, stagger: 0.1, ease: "power3.out" }, 0.12);
         gsap.from("#brief [data-line]", {
           scaleX: 0,
           transformOrigin: "left",
@@ -364,8 +433,10 @@ export function Choreography({ children }: { children: ReactNode }) {
     { scope },
   );
   return (
-    <div className={s.site} id="top" ref={scope}>
-      {children}
-    </div>
+    <Studio.Provider value={{ finish, change }}>
+      <div className={s.site} id="top" ref={scope} data-finish={finish} onPointerMove={reflect}>
+        {children}
+      </div>
+    </Studio.Provider>
   );
 }

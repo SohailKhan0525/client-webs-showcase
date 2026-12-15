@@ -2,6 +2,14 @@
 
 Tested 15 December 2026 in Chromium 158 through Python Playwright against the Next.js development server at /phase. Temporary browser screenshots were inspected during QA. These notes record the measured states.
 
+## Listening room verification
+
+- Opening the room created zero audio contexts. Play created one, and the oscilloscope measured a nonzero peak of 0.0956 from the active signal. Selecting Cascade and increasing tempo to 129 BPM persisted in the studio after Escape. Playback continued through the transition.
+- The dialog had no horizontal or vertical overflow at 320 × 650, 390 × 844, 768 × 900, 844 × 390 or 1366 × 768. The studio had no horizontal overflow at 320, 390, 768 or 1366 pixels. Axe reported zero violations for the dialog at 390 and 1366 and for the studio at 320, 390 and 1366.
+- The first test found that unmounting the dialog before closing it lost keyboard focus. Closing during layout cleanup fixed it. In three follow-up runs with WebGL disabled, the close control received focus on opening and the launch control regained it after Escape or the close button. Body scrolling was restored each time.
+- With SwiftShader the hero draw count settled at 24, rose to 26 on pointer motion, and reached 30 during playback. The frequency analyser measured a peak of 139. The keyboard shortcut K activated and released C5. Arrow navigation, note edit, clear, reset, preset selection and export worked. The Cascade WAV contained 164,093 stereo frames at 44.1 kHz and 16 bits per channel. Leaving the site closed the audio context.
+- These checks use browser emulation and sampled output. Physical device playback and sound quality were not tested.
+
 ## Second edition
 
 On 15 December 2026 the second edition was tested locally in Playwright Chromium 158 on /phase with SwiftShader WebGL2 and a separate software fallback run.

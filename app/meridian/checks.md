@@ -24,3 +24,11 @@ During a desktop run, the script sampled computed matrices through a complete ve
 | Fit guide | Measuring ticks moved from −12 px to zero. |
 | Specifications | Rows moved from 12 px to zero. |
 | Selection | The final framing line reached ten sampled widths from 5% to 100%. |
+
+## Collector's edition verification
+
+- Tested the updated route and its comparison dialog in Chromium at 1440 × 900, 768 × 910, 390 × 844 and 320 × 690. Document widths matched each viewport. Axe-core reported zero violations on these runs. After a dialog style adjustment, repeated the desktop and both phone dialog scans with the same result.
+- ArrowRight moved the split from 50% to 51%. Home and End reached the two limits. A mouse drag reached 64% and simulated touch drags reached 84% on both phone widths. Escape returned focus to the opening Compare dials button.
+- Choosing Bordeaux in the dialog set the query to `?dial=wine`. The second loupe control showed The crown. Reopening the comparison from Finishes kept Bordeaux on the left.
+- Reviewed the new desktop cover, aligned split dials, small-screen control spacing, brushed gold details and final signature. Local inspection images include /tmp/m3-final.png, /tmp/m3-dialog-final.png, /tmp/m3-dialog390-final.png and /tmp/m3-foot.png. No inspection images are bundled with the application.
+- Choosing the opposite finish swapped the pair without duplication. Copying the confirmed choice produced the local URL ending in `?dial=wine`. Reloading restored Solstice Bordeaux. At 1330 × 820 the Finishes navigation item acquired the location marker and its target aligned 90 px from the top below the header. The refined hero watch had 332 SVG descendants. See /tmp/m3-mobile.png and /tmp/m3-bordeaux.png.

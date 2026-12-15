@@ -9,19 +9,21 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { ArrowLeft, ArrowRight, Check, Link2, Menu as MenuIcon, X } from "lucide-react";
+import Comparison from "./Comparison";
+import { Columns2, ArrowLeft, ArrowRight, Check, Link2, Menu as MenuIcon, X } from "lucide-react";
 import Watch, { finishes } from "./Watch";
 import { Detail, Wrist, Ephemeris } from "./Drawings";
 import { useCollectionMotion } from "./motion";
 import styles from "./meridian.module.css";
 
-type FinishContext = { index: number; choose: (index: number) => void };
-const SelectionContext = createContext<FinishContext>({ index: 0, choose: () => {} });
+type FinishContext = { index: number; choose: (index: number) => void; compare: () => void };
+const SelectionContext = createContext<FinishContext>({ index: 0, choose: () => {}, compare: () => {} });
 
 export function Collection({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const selected = finishes[index];
+  const [comparing, setComparing] = useState(false);
   useCollectionMotion(root);
 
   useEffect(() => {
@@ -53,11 +55,22 @@ export function Collection({ children }: { children: ReactNode }) {
   } as CSSProperties;
 
   return (
-    <SelectionContext.Provider value={{ index, choose }}>
+    <SelectionContext.Provider value={{ index, choose, compare: () => setComparing(true) }}>
       <div ref={root} className={styles.route} style={colors}>
         {children}
+        {comparing && <Comparison initial={index} choose={choose} close={() => setComparing(false)} />}
       </div>
     </SelectionContext.Provider>
+  );
+}
+
+export function CompareButton() {
+  const { compare } = useContext(SelectionContext);
+  return (
+    <button type="button" className={styles.compare} onClick={compare} aria-haspopup="dialog">
+      <Columns2 size={18} />
+      Compare dials
+    </button>
   );
 }
 
@@ -71,6 +84,22 @@ const menuItems = [
 export function Menu() {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            setActive(id === "movement" || id === "dial" ? "design" : id);
+          }
+      },
+      { rootMargin: "-21% 0px -72% 0px" },
+    );
+    const parent = trigger.current?.closest("header")?.parentElement;
+    parent?.querySelectorAll("main > section").forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
   return (
     <nav
       className={styles.navigation}
@@ -97,7 +126,12 @@ export function Menu() {
       </button>
       <div className={styles.menuLinks} id="meridian-menu" data-open={open}>
         {menuItems.map(([title, id]) => (
-          <a href={"#" + id} key={id} onClick={() => setOpen(false)}>
+          <a
+            href={"#" + id}
+            key={id}
+            aria-current={active === id ? "location" : undefined}
+            onClick={() => setOpen(false)}
+          >
             {title}
           </a>
         ))}
@@ -112,6 +146,7 @@ export function HeroWatch() {
   return (
     <>
       <div className={styles.portrait}>
+        <span data-light="" className={styles.dust} aria-hidden="true" />
         <Ephemeris />
         <div data-watch="">
           <Watch finish={index} objectId="meridian-object" />
@@ -184,6 +219,13 @@ export function DialStudy() {
           </h2>
           <p className={styles.copy}>{detail.note}</p>
         </div>
+        <div className={styles.detailTabs} role="group" aria-label="Inspect a detail">
+          {details.map(({ title }, i) => (
+            <button key={title} aria-pressed={i === index} onClick={() => setIndex(i)}>
+              {title.replace("The ", "")}
+            </button>
+          ))}
+        </div>
         <div className={styles.arrows}>
           <button
             aria-label="Previous detail"
@@ -227,6 +269,7 @@ export function Palette() {
               </button>
             ))}
           </div>
+          <CompareButton />
         </div>
         <figure className={styles.profile}>
           <Detail label={finishes[index].name + " watch face"} crop="-317 -298 634 596" fit="meet" />

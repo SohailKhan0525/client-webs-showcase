@@ -4,8 +4,8 @@ import Link from "next/link";
 import { ArrowDown, ArrowUp, ArrowUpRight, Plus } from "lucide-react";
 import "@fontsource-variable/fraunces/full.css";
 import Cup from "./Cup";
-import { Morning, Soda, Baked, RoastBag, Sunrise, Checks, Hills } from "./Art";
-import { Menu, Match, Recipe } from "./Choices";
+import { Morning, Soda, RoastBag, Sunrise, Checks, Hills, CoffeeSeal, Bean, Stars } from "./Art";
+import { Menu, Match, Recipe, Pastries, TicketProvider, HousePick } from "./Choices";
 import Choreography from "./Choreography";
 import { linkedin } from "../shared";
 import style from "./daybreak.module.css";
@@ -16,24 +16,6 @@ export const metadata: Metadata = sharePage(
   "Explore a sunny café menu, find a drink that fits your taste, and make a pour-over at home. An interactive concept by Mohd Zaheer Uddin.",
   "Daybreak Coffee and a walking takeaway cup in red sneakers",
 );
-
-const bakes = [
-  {
-    name: "Butter croissant",
-    kind: "butter",
-    text: "Try it with a flat white. The silky milk catches every flaky, buttery crumb.",
-  },
-  {
-    name: "Cinnamon bun",
-    kind: "bun",
-    text: "Go for a cold brew. The coffee cuts through the sweet vanilla glaze.",
-  },
-  {
-    name: "Choc chip cookie",
-    kind: "cookie",
-    text: "A double espresso brings out the dark chocolate and flakes of sea salt.",
-  },
-] as const;
 
 const questions = [
   [
@@ -71,6 +53,7 @@ export default function Daybreak() {
         <nav aria-label="Daybreak">
           <a href="#menu">Menu</a>
           <a href="#special">House special</a>
+          <a href="#bakery">Bakery</a>
           <a href="#brew">Brew guide</a>
         </nav>
         <Link href="/" className={style.back}>
@@ -81,6 +64,9 @@ export default function Daybreak() {
         <section className={style.hero} id="morning" aria-labelledby="morning-title">
           <div className={style.frame}>
             <div className={style.heroContent}>
+              <div className={style.morningLabel} data-label="">
+                <Stars /> Coffee &amp; bakes <Stars />
+              </div>
               <h1 id="morning-title">
                 <span data-headline="">Good days</span>
                 <span data-headline="">
@@ -112,66 +98,68 @@ export default function Daybreak() {
                 </a>
               </div>
             </div>
-            <div className={style.heroArt}>
+            <div className={style.heroArt} data-depth="">
               <Sunrise />
               <Cup />
+              <span data-beanstamp="" className={style.hopA}>
+                <Bean />
+              </span>
+              <span data-beanstamp="" className={style.hopB}>
+                <Bean />
+              </span>
             </div>
           </div>
           <div className={style.checks}>
             <Checks />
           </div>
         </section>
-        <Menu />
-        <Match />
-        <section className={style.special} id="special" aria-labelledby="special-title">
-          <div className={style.frame}>
-            <div className={style.art}>
-              <Soda />
+        <TicketProvider>
+          <Menu />
+          <Match />
+          <section className={style.special} id="special" aria-labelledby="special-title">
+            <div className={style.frame}>
+              <div className={style.art} data-depth="">
+                <Soda />
+                <span data-seal="" className={style.seal}>
+                  <CoffeeSeal />
+                </span>
+              </div>
+              <div>
+                <span className={style.label}>House special</span>
+                <h2 id="special-title">
+                  Sunrise spritz<span>.</span>
+                </h2>
+                <p>
+                  A bright, bubbly twist on your morning espresso. Fill a tall glass with ice, add orange
+                  soda, then pour a double shot over the back of a spoon for that sunset swirl.
+                </p>
+                <p>Finish with a wheel of fresh orange.</p>
+                <dl className={style.ingredients}>
+                  {[
+                    ["2 shots", "Espresso"],
+                    ["120 ml", "Orange soda"],
+                    ["1 slice", "Orange"],
+                  ].map(([amount, ingredient]) => (
+                    <div key={ingredient}>
+                      <dt>{ingredient}</dt>
+                      <dd>{amount}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <HousePick />
+              </div>
             </div>
-            <div>
-              <span className={style.label}>House special</span>
-              <h2 id="special-title">
-                Sunrise spritz<span>.</span>
+          </section>
+          <section className={style.bakery} id="bakery" aria-labelledby="bakery-title">
+            <div className={style.frame}>
+              <span className={style.label}>From the bakery</span>
+              <h2 id="bakery-title">
+                Something on the side<span>?</span>
               </h2>
-              <p>
-                A bright, bubbly twist on your morning espresso. Fill a tall glass with ice, add orange
-                soda, then pour a double shot over the back of a spoon for that sunset swirl.
-              </p>
-              <p>Finish with a wheel of fresh orange.</p>
-              <dl className={style.ingredients}>
-                {[
-                  ["2 shots", "Espresso"],
-                  ["120 ml", "Orange soda"],
-                  ["1 slice", "Orange"],
-                ].map(([amount, ingredient]) => (
-                  <div key={ingredient}>
-                    <dt>{ingredient}</dt>
-                    <dd>{amount}</dd>
-                  </div>
-                ))}
-              </dl>
+              <Pastries />
             </div>
-          </div>
-        </section>
-        <section className={style.bakery} id="bakery" aria-labelledby="bakery-title">
-          <div className={style.frame}>
-            <span className={style.label}>From the bakery</span>
-            <h2 id="bakery-title">
-              Something on the side<span>?</span>
-            </h2>
-            <div className={style.bakes}>
-              {bakes.map(({ name, kind, text }) => (
-                <article key={name}>
-                  <div data-bake={kind}>
-                    <Baked kind={kind} />
-                  </div>
-                  <h3>{name}</h3>
-                  <p>{text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+          </section>
+        </TicketProvider>
         <section className={style.roast} id="roast" aria-labelledby="roast-title">
           <div className={style.hills}>
             <Hills />
@@ -184,11 +172,21 @@ export default function Daybreak() {
                 Brazilian beans give this medium roast a toasted hazelnut base. A splash of Colombian coffee
                 brings the sweetness of ripe red apples.
               </p>
+              <ul className={style.notes} aria-label="Tasting notes">
+                <li>
+                  <Bean />
+                  Toasted hazelnut
+                </li>
+                <li>
+                  <Bean />
+                  Red apple
+                </li>
+              </ul>
               <a className={style.button} href="#brew">
                 Brew it at home <ArrowDown size={19} aria-hidden />
               </a>
             </div>
-            <div className={style.art}>
+            <div className={style.art} data-depth="">
               <RoastBag />
             </div>
           </div>
@@ -203,7 +201,7 @@ export default function Daybreak() {
               {questions.map(([q, a]) => (
                 <div key={q}>
                   <div data-faq-rule="" className={style.rule} />
-                  <details>
+                  <details name="coffee-questions">
                     <summary>
                       {q}
                       <Plus size={23} aria-hidden />

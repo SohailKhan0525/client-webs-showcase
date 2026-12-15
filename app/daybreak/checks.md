@@ -26,3 +26,11 @@ A requestAnimationFrame sampler captured changes in computed transforms. All her
 | Questions | Rule | 34 from 10% to full width |
 
 The same first-load motion ran when the browser's system animation preference changed. The development run sampled 60 frames during the first second of hero animation and reported a cumulative layout shift of 0.010. These measurements include development tooling.
+
+## Illustrated takeaway ticket
+
+Rechecked on the local development server with Playwright in headless Chromium. The desktop mascot responded to pointer movement with a three-dimensional transform. The temperature filters returned four hot drinks, four iced drinks and all eight drinks. Clicking Double espresso moved to the builder with a sample price of ₹89. Adding a cookie increased the sample total to ₹148. Copy link produced `/daybreak?cup=espresso&side=cookie#match`, which restored both choices on a fresh page. Print emulation isolated the ticket with both prices and the correct total. The bakery’s croissant pairing produced ₹198. Switching to the spritz kept the croissant for ₹248. With clipboard access unavailable the page showed a selectable link.
+
+The browser reported zero horizontal overflow at 768, 390 and 320 pixels, including the longest drink name. Axe reported zero violations at 1440 and 390 pixels. The two-serving calculator showed 480 g of water. Enter opened a disclosure, and opening the last one closed the first. Physical device and printer tests are outside this browser run.
+
+A loop over two temperatures, four flavors and four bakery choices yielded 32 unique combinations. Each accessible total matched the sum of the displayed prices, including drink-only tickets. Review screenshots were saved outside the repository under /tmp/cafe3.
