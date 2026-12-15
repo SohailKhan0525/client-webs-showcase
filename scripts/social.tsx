@@ -12,6 +12,7 @@ import Cup from "../app/daybreak/Cup";
 import { Morning } from "../app/daybreak/Art";
 import { Mark, Orbit } from "../app/phase/Signals";
 import Watch, { mark } from "../app/meridian/Watch";
+import { paintRibbon } from "../app/ribbon";
 import { renderMetal } from "../app/phase/metal";
 
 const face = (moduleName: string) => create(readFileSync(require.resolve(moduleName))) as Font;
@@ -78,25 +79,43 @@ function Spotlight({ green = false }: { green?: boolean }) {
 }
 
 function Home() {
-  const intro = text(dm, "Websites that", 101, -6.4, ink);
-  const flourish = text(italic, "stand out.", 113, -3.1, blue);
-  const left = (1200 - intro.width - 26 - flourish.width) / 2;
-  const right = left + intro.width + 26;
-  const caption = text(label, "WEB DESIGN & DEVELOPMENT", 17, 2, ink);
+  const headline = text(dm, "Websites that", 94, -5.1, ink);
+  const flourish = text(italic, "stand out.", 126, -3, blue);
   return (
     <>
-      <rect width="1200" height="630" fill="#fff" />
-      <g transform="translate(57 36)" fill={blue}>
+      <defs>
+        <radialGradient id="tint" cx=".77" cy=".5" r=".52">
+          <stop stopColor="#d0dfff" />
+          <stop offset="1" stopColor="#f8faff" />
+        </radialGradient>
+        <radialGradient id="globe" cx=".32" cy=".23" r=".75">
+          <stop stopColor="white" />
+          <stop offset=".27" stopColor="#628aff" />
+          <stop offset=".64" stopColor="#1536fb" />
+          <stop offset=".9" stopColor="#102282" />
+          <stop offset="1" stopColor="#8a9fff" />
+        </radialGradient>
+        <linearGradient id="chrome" x1=".4" y1=".2" x2=".75" y2=".86">
+          <stop stopColor="#fff" />
+          <stop offset=".3" stopColor="#91a6dc" />
+          <stop offset=".46" stopColor="#0d1648" />
+          <stop offset=".5" stopColor="#364dbc" />
+          <stop offset=".6" stopColor="#b7d4ff" />
+          <stop offset=".75" stopColor="#fff" />
+          <stop offset="1" stopColor="#617aff" />
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="630" fill="url(#tint)" />
+      <g transform="translate(68 66)" fill={blue}>
         <path d="M9 2h33l-7.5 7.6h-29zM2 38l27-26h11L21 30.4h18.5L36 38z" />
         <path d="M3 28.4 19.8 12h5L1 35.3z" />
       </g>
-      {text(dm, "Zaheer", 36, -2, ink).at(110, 70)}
-      <circle cx="226" cy="67" r="3.5" fill={blue} />
-      {caption.at(1143 - caption.width, 65)}
-      {intro.at(left, 210)}
-      {flourish.at(right, 210)}
+      {text(dm, "Zaheer", 37, -2, ink).at(122, 99)}
+      <circle cx="242" cy="96" r="3.5" fill={blue} />
+      {headline.at(66, 271)}
+      {flourish.at(66, 386)}
       <path
-        transform={`translate(${right} 215) scale(${flourish.width / 340} 1)`}
+        transform={`translate(78 403) scale(${flourish.width / 340} 1)`}
         d="M4 19Q143 -4 334 8Q224 4 96 20"
         stroke={blue}
         fill="none"
@@ -104,34 +123,11 @@ function Home() {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {[56, 426, 796].map((x, i) => (
-        <g key={x}>
-          <clipPath id={`frame${i}`}>
-            <rect x={x} y="271" width="348" height="315" rx="20" />
-          </clipPath>
-          <g clipPath={`url(#frame${i})`}>
-            <svg x={x} y="271" width="348" height="315">
-              {i === 0 ? (
-                <>
-                  <rect width="348" height="315" fill={butter} />
-                  <svg x="1" y="5" width="346" height="304">
-                    <Cup />
-                  </svg>
-                </>
-              ) : i === 1 ? (
-                <>
-                  <Spotlight green />
-                  <svg x="4" y="-41" width="340" height="397">
-                    <Watch />
-                  </svg>
-                </>
-              ) : (
-                <Spotlight />
-              )}
-            </svg>
-          </g>
-        </g>
-      ))}
+      {text(label, "WEB DESIGN & DEVELOPMENT", 19, 2.6, ink).at(72, 548)}
+      <circle cx="1099" cy="102" r="28" fill="url(#globe)" />
+      <circle cx="1105" cy="514" r="41" fill="url(#chrome)" />
+      <circle cx="654" cy="466" r="16" fill="url(#globe)" />
+      <path fill={blue} d="M676 129q1 17 18 18-17 1-18 18-1-17-18-18 17-1 18-18" />
     </>
   );
 }
@@ -147,6 +143,21 @@ function Daybreak() {
       {text(playful, "Good days", 101, -2.7, coffee).at(63, 299)}
       {text(playful, "start here.", 101, -2.7, red).at(63, 404)}
       {text(label, "COFFEE  /  BAKERY  /  BREW GUIDE", 19, 2, coffee).at(72, 559)}
+      <g transform="translate(879 312)" fill="#ffbd43">
+        {Array.from({ length: 18 }, (_, i) => (
+          <path key={i} transform={"rotate(" + 20 * i + ")"} d="M0 0L-19 -239Q0 -241 19 -239Z" />
+        ))}
+      </g>
+      <g transform="translate(0 597)">
+        {Array.from({ length: 36 }, (_, i) => (
+          <path
+            key={i}
+            d="M0 0H17V17H0zM17 17h17v17H17z"
+            fill={coffee}
+            transform={"translate(" + i * 34 + " 0)"}
+          />
+        ))}
+      </g>
       <svg x="549" y="34" width="640" height="562">
         <Cup />
       </svg>
@@ -169,8 +180,19 @@ function Meridian() {
       {text(classic, "Solstice", 156, -7, "#fff7e8").at(308, 369, true)}
       {text(label, "AUTOMATIC", 18, 7, gold).at(308, 430, true)}
       <path d="M226 503h68m28 0h68m-82-6 6 6-6 6-6-6z" stroke={gold} fill="none" />
+      <g transform="translate(879 315)" fill="none" stroke={gold} strokeOpacity=".5">
+        <circle r="351" />
+        {Array.from({ length: 120 }, (_, i) => (
+          <path
+            key={i}
+            d={i % 5 ? "M0 341l0.01 8" : "M0 330l0.01 19"}
+            transform={"rotate(" + i * 3 + ")"}
+          />
+        ))}
+      </g>
       <svg x="516" y="-105" width="720" height="840">
-        <Watch />
+        {/* Omit the rotated reflection for the offline SVG renderer. */}
+        <Watch secondaryReflection={false} />
       </svg>
     </>
   );
@@ -189,6 +211,10 @@ function Phase() {
         </linearGradient>
         <rect width="100%" height="100%" fill="url(#shadow)" />
       </svg>
+      <g transform="translate(865 315) rotate(-23)" fill="none" stroke="#acbaff" opacity=".38">
+        <ellipse rx="331" ry="234" />
+        <ellipse rx="349" ry="246" strokeDasharray="2 6" />
+      </g>
       <g transform="translate(70 66) scale(1.1)" color="#a9aaff">
         <Mark />
       </g>
@@ -229,18 +255,22 @@ async function build() {
   const surface = { getContext: () => ({ createImageData: () => ({ data }), putImageData: () => {} }) };
   renderMetal(surface as unknown as OffscreenCanvas, size);
   const metal = sharp(Buffer.from(data.buffer), { raw: { width: size, height: size, channels: 4 } });
+  const ribbon = sharp(Buffer.from(paintRibbon(size).buffer), {
+    raw: { width: size, height: size, channels: 4 },
+  });
   const scenes = { home: <Home />, daybreak: <Daybreak />, meridian: <Meridian />, phase: <Phase /> };
   for (const [name, scene] of Object.entries(scenes)) {
+    console.log("Rendering", name);
     const { pixels, width, height } = render(scene);
     const preview = sharp(pixels, { raw: { width, height, channels: 4 } }).resize(1200, 630);
     if (name === "home" || name === "phase") {
       const home = name === "home";
-      const input = await metal
+      const input = await (home ? ribbon : metal)
         .clone()
-        .resize(home ? 282 : 554)
+        .resize(home ? 532 : 538)
         .png()
         .toBuffer();
-      preview.composite([{ input, left: home ? 829 : 588, top: home ? 288 : 38 }]);
+      preview.composite([{ input, left: home ? 610 : 596, top: home ? 58 : 46 }]);
     }
     await preview.png().toFile(`public/social/${name}.png`);
   }

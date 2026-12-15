@@ -20,7 +20,7 @@ export default function Cup() {
       data-illustration="daybreak-cup"
       style={{ display: "block" }}
     >
-      <ellipse cx="300" cy="482" rx="163" ry="10" fill={ink} stroke="none" />
+      <ellipse data-shadow="" cx="300" cy="482" rx="163" ry="10" fill={ink} stroke="none" />
       <g data-stride="">
         {/* Springy legs, shoes and ribbed socks */}
         <path d="M258 304Q234 368 161 379M310 314Q386 269 376 402" fill="none" strokeWidth="30" />
@@ -70,14 +70,15 @@ export default function Cup() {
         />
 
         {/* Raised glove */}
-        <path d="M437 178Q431 168 446 162L495 174Q506 194 484 196L451 190Q442 189 437 178Z" />
-        <path d="M450 168C436 161 431 141 440 129Q412 81 428 71Q445 60 467 118C481 97 498 53 515 66C529 77 493 120 493 128C524 132 515 161 491 178Q474 180 450 168Z" />
-        <path
-          d="M493 128Q468 111 463 133Q463 138 470 142C485 150 472 157 460 151M442 128Q459 108 467 128M493 143C485 129 475 137 477 149C478 160 489 161 496 151M446 149Q445 139 457 136"
-          fill="none"
-          strokeWidth="4.6"
-        />
-
+        <g data-peace="">
+          <path d="M437 178Q431 168 446 162L495 174Q506 194 484 196L451 190Q442 189 437 178Z" />
+          <path d="M450 168C436 161 431 141 440 129Q412 81 428 71Q445 60 467 118C481 97 498 53 515 66C529 77 493 120 493 128C524 132 515 161 491 178Q474 180 450 168Z" />
+          <path
+            d="M493 128Q468 111 463 133Q463 138 470 142C485 150 472 157 460 151M442 128Q459 108 467 128M493 143C485 129 475 137 477 149C478 160 489 161 496 151M446 149Q445 139 457 136"
+            fill="none"
+            strokeWidth="4.6"
+          />
+        </g>
         {/* Cup and snap lid */}
         <g transform="rotate(-10 270 216)">
           <path d="M154 106H387L356 309C354 326 327 336 270 336C213 336 186 326 184 309Z" fill={cream} />

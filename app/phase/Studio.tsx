@@ -19,8 +19,8 @@ import {
 } from "lucide-react";
 import { linkedin } from "../shared";
 import { Synth, notes, patches, renderLoop, type Patch } from "./audio";
-import Sculpture from "./Sculpture";
-import { Clock, Mark, Orbit, Oscillator, Spectrum, Tape } from "./Signals";
+import { LiveChrome, LiveSpectrum } from "./Visualizer";
+import { Clock, Mark, Orbit, Oscillator, Spectrum, Tape, Dial } from "./Signals";
 import { useStudioMotion } from "./Motion";
 import s from "./phase.module.css";
 
@@ -136,6 +136,13 @@ export default function Studio() {
     setDownload((prev) => (prev === "rendering" ? prev : "idle"));
   }, [patch]);
 
+  // Stop the local session immediately even if the portfolio is still loading.
+  function leaveStudio() {
+    engine.current?.dispose();
+    setStep(-1);
+    setPlaying(false);
+  }
+
   function change(delta: Partial<Patch>) {
     setSounds((prev) => prev.map((sound, i) => (i === selected ? { ...sound, ...delta } : sound)));
   }
@@ -220,6 +227,7 @@ export default function Studio() {
   return (
     <div
       className={s.phase}
+      data-playing={playing}
       ref={scope}
       style={
         { "--accent": colors[selected], "--hue": ["0deg", "-42deg", "42deg"][selected] } as CSSProperties
@@ -252,7 +260,7 @@ export default function Studio() {
                 {playIcon}Stop
               </button>
             )}
-            <Link className={s.home} href="/">
+            <Link className={s.home} href="/" onNavigate={leaveStudio}>
               All sites <ArrowUpRight size={16} />
             </Link>
             <button
@@ -323,6 +331,9 @@ export default function Studio() {
                 </div>
               </div>
               <div className={s.stage}>
+                <div className={s.orbit} data-orbit="">
+                  <Dial step={step} />
+                </div>
                 <div className={s.art} data-metal="">
                   <div
                     className={s.ring}
@@ -330,14 +341,14 @@ export default function Studio() {
                       transform: "scale(" + (step < 0 ? 1 : 1 + 0.003 * (patch.steps[step] + 1)) + ")",
                     }}
                   >
-                    <Sculpture variant={selected} />
+                    <LiveChrome variant={selected} engine={engine} playing={playing} />
                   </div>
                 </div>
               </div>
             </div>
             <div className={s.player}>
               <div className={s.now}>
-                <span className={s.small}>{playing ? "Now playing" : "Selected sound"}</span>
+                <span className={s.small}>{playing ? "Live spectrum" : "Selected sound"}</span>
                 <strong>
                   {patch.name}
                   <small>0{selected + 1} / 03</small>
@@ -345,6 +356,7 @@ export default function Studio() {
               </div>
               <div className={s.tape}>
                 <Tape steps={patch.steps} index={step} />
+                <LiveSpectrum engine={engine} playing={playing} />
               </div>
               <span className={s.bpm}>{patch.bpm} BPM</span>
               <div className={s.cycle}>
@@ -387,8 +399,23 @@ export default function Studio() {
                   style={{ "--ink": colors[i] } as CSSProperties}
                   data-selected={i === selected}
                 >
+                  <div className={s.presetHead} aria-hidden="true">
+                    <span>0{i + 1}</span>
+                    <i />
+                    {sound.wave}
+                  </div>
                   <div className={s.spectrum} data-spectrum="">
-                    <Spectrum variant={i} />
+                    <div
+                      className={s.spectrumWave}
+                      style={{
+                        transform:
+                          i === selected && playing
+                            ? "scaleY(" + (1 + (patch.steps[step] ?? 0) * 0.036) + ")"
+                            : undefined,
+                      }}
+                    >
+                      <Spectrum variant={i} />
+                    </div>
                   </div>
                   <button type="button" aria-pressed={i === selected} onClick={() => setSelected(i)}>
                     <span>
@@ -412,6 +439,12 @@ export default function Studio() {
               </div>
               <p>Tap the keys to play. With a key in focus, use A through K on your keyboard.</p>
             </div>
+            <div className={s.keyDisplay}>
+              <i />
+              {patch.name}
+              <span />
+              {pressed !== -1 ? notes[pressed] : (notes[patch.steps[step]] ?? "C major")}
+            </div>
             <div
               className={s.keys}
               data-keyboard=""
@@ -434,6 +467,7 @@ export default function Studio() {
                   onClick={() => note(i)}
                 >
                   <span>{shortcuts[i]}</span>
+                  <i aria-hidden="true" />
                   {name}
                 </button>
               ))}
@@ -582,6 +616,15 @@ export default function Studio() {
 
           <section id="export" className={s.save}>
             <div data-rule="" className={s.rule} />
+            <div className={s.record} data-sleeve="" data-illustration="record" aria-hidden="true">
+              <div className={s.vinyl}>
+                <i>
+                  <b>{patch.name}</b>
+                  <span>◦</span>
+                  <Mark />
+                </i>
+              </div>
+            </div>
             <div className={s.sectionTop}>
               <div>
                 <span className={s.kicker}>06 / Export</span>
@@ -626,6 +669,9 @@ export default function Studio() {
             <div>
               <span className={s.kicker}>07 / Guide</span>
               <h2>Quick notes.</h2>
+              <div data-dial="" className={s.guideSignal} aria-hidden="true">
+                <Spectrum variant={selected} />
+              </div>
             </div>
             <div>
               {faq.map(([q, a]) => (

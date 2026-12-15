@@ -8,21 +8,30 @@ A near-black mixing desk with narrow rules, a cool periwinkle active color, and 
 
 ## Motion and visitor path on /phase
 
-Each section has its own scoped GSAP treatment. On small screens, keep natural flow and reduce travel. Reduced motion presents complete static geometry and preserves user-requested audio, controls, and playback indicators. Check via Chromium time-separated observations, reverse scroll, and resize.
+Each section has its own scoped GSAP treatment. On small screens keep natural flow and fit motion to the available space. Check via Chromium time-separated observations, reverse scroll, and resize.
 
 |Section|Visitor job, layout and next step|Recipe and timing|
 |---|---|---|
-|#intro|Hear a demo beside a chrome sound sculpture, or jump to the studio|M049 / M025 load, title settles upward 20px over .75s and sculpture settles from a slight tilt over 1.3s|
+|#intro|Hear a demo beside a chrome sound sculpture, or jump to the studio|M049 / M025 load, title settles upward 20px over .75s and sculpture settles from a slight tilt over 1.3s. The 16-step dial swings into place over 1.65s|
 |#sounds|Choose a musical starting point in the preset bank|M063 SVG spectrum swells from a narrow band to full height as top passes 95%–40% of viewport|
 |#keys|Audition notes on an octave of keys|M010 octave assembles from staggered 9px offsets in .7s on entry|
 |#steps|Write a loop by switching pitches in a step editor|M031 columns expand to full height over .55s on entry|
 |#tone|Change the timbre with synthesis controls beside an oscillator plot|M016 plot lines draw over 95%–45% viewport scroll|
 |#time|Adjust playback speed and pulse using the transport|M017 timing marks extend in .6s on entry|
-|#export|Save a loop as a rendered WAV file|M081 rule draws across the file summary over .8s on entry|
-|#guide|Find keyboard, audio, and data help|M002 stagger underline reveals under the disclosure rows over .8s on entry|
+|#export|Save a loop as a rendered WAV file|M081 rule draws across the file summary over .8s on entry, vinyl turns 36 degrees into place over 1.25s|
+|#guide|Find keyboard, audio, and data help|M002 stagger underline reveals under the disclosure rows over .8s on entry, signal expands to full size over .84s|
 
 ## Art and technical checks
 
-An original procedural mesh bends a ring into a traveling wave. View-space normals sample a mathematical environment of pearl, blue and lavender light. A compact CPU rasterizer projects the surface to a transparent Canvas, with an inline SVG fallback and bounded resolution. The displayed surface settles into its final shape, and changes color/tone when the listener chooses a new preset. No continuous render loop. The waveform plot explains the selected oscillator and a spectrum marks each sound. Controls live outside artwork.
+An original procedural mesh bends a ring into a traveling wave. View-space normals sample a mathematical environment of pearl, blue and lavender light. A compact CPU rasterizer projects the surface to a transparent Canvas, with an inline SVG fallback and bounded resolution. The displayed surface settles into its final shape, and changes color/tone when the listener chooses a new preset. Idle scenes stop drawing after the entrance. The waveform plot explains the selected oscillator and a spectrum marks each sound. Controls live outside artwork.
 
-Build the sculpture first, then the Web Audio scheduler and offline export, editor controls, responsive styling, and scroll timelines. Verify the demo, preset changes, keyboard, step editing, controls, export, navigation, reduced motion, responsive widths, and cleanup before release.
+Build the sculpture first, then the Web Audio scheduler and offline export, editor controls, responsive styling, and scroll timelines. Verify the demo, preset changes, keyboard, step editing, controls, export, navigation, responsive widths, and cleanup before release.
+
+## Second edition
+
+Study the tactile sequencing and landmark controls in [Teenage Engineering’s field system](https://teenage.engineering/products/field-system), and the mapping between music frequencies and geometry in [Codrops’ audio study](https://tympanus.net/codrops/2023/12/19/creating-audio-reactive-visuals-with-dynamic-particles-in-three-js/). Apply these principles to the existing instrument, with custom geometry and no copied assets.
+
+- Arrival and playback. A radial instrument scale, glowing spectrum and flowing chrome form occupy the hero. The physical mesh ripples with measured frequency energy during playback. The spectrum reads actual audio, while the preset preview shows the sequence at rest. The reflective material responds to pointer travel. Keep the software renderer as an offline and low-capability fallback, and use the existing static sculpture for sharing and the homepage. Rendering stops off screen or when idle.
+- Presets, keyboard and step editor. Give each sound an identifying color and a signal signature. Add physical key detail, illuminated step markers and a more precise grid. Keep shortcuts and labeled controls available at phone widths.
+- Mixer, export and guide. Add fine instrument graticules, tactile sliders, and a vinyl label printed with the current patch. Cue its entrance on scroll, then spin the vinyl only during playback. Retain the guide as an easy-to-scan booklet with keyboard-friendly disclosures.
+- Recheck the renderer, depth, frequency response, interactions and readability at 320, 390, 768 and 1440 pixels. Verify static art fallback, no sound on entry, loop output, keyboard shortcuts and clean shutdown.

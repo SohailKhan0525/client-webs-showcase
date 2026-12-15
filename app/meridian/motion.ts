@@ -14,10 +14,9 @@ export function useCollectionMotion(root: RefObject<HTMLDivElement | null>) {
         {
           compact: "(max-width: 760px)",
           wide: "(min-width: 761px)",
-          reduced: "(prefers-reduced-motion: reduce)",
         },
         (ctx) => {
-          if (!root.current || ctx.conditions?.reduced) return;
+          if (!root.current) return;
           const small = ctx.conditions?.compact;
           const get = gsap.utils.selector(root.current);
           const observe = (id: string, start = "top 85%") => ({
@@ -29,7 +28,33 @@ export function useCollectionMotion(root: RefObject<HTMLDivElement | null>) {
           gsap
             .timeline({ defaults: { ease: "power3.out" } })
             .from(get("[data-intro]"), { y: small ? 9 : 20, stagger: 0.09, duration: 0.85 })
-            .from(get("[data-watch]"), { scale: small ? 1.03 : 1.07, duration: 1.25 }, 0);
+            .from(get("[data-watch]"), { scale: small ? 1.05 : 1.1, rotation: -6, duration: 1.5 }, 0)
+            .from(get("[data-ecliptic]"), { rotation: -17, opacity: 0.12, duration: 1.7 }, 0)
+            .from(get("[data-titles]"), { opacity: 0.2, y: 9, duration: 0.8 }, 0.12)
+            .fromTo(
+              get("[data-second]"),
+              { rotation: -24, svgOrigin: "0 0" },
+              { rotation: 0, duration: 4, ease: "none" },
+              0,
+            )
+            .fromTo(
+              get("[data-minute]"),
+              { rotation: -0.4, svgOrigin: "0 0" },
+              { rotation: 0, duration: 4, ease: "none" },
+              0,
+            )
+            .fromTo(
+              get("[data-hour]"),
+              { rotation: -1 / 30, svgOrigin: "0 0" },
+              { rotation: 0, duration: 4, ease: "none" },
+              0,
+            )
+            .fromTo(
+              get("[data-reflection]"),
+              { x: -480, opacity: 0.64 },
+              { x: 530, opacity: 0, duration: 2, ease: "power2.inOut" },
+              0.15,
+            );
 
           gsap.fromTo(
             get("[data-draft] path"),
@@ -50,12 +75,12 @@ export function useCollectionMotion(root: RefObject<HTMLDivElement | null>) {
             .timeline({ scrollTrigger: { ...observe("movement"), scrub: true, end: "bottom 25%" } })
             .to(
               get('[data-gear="large"]'),
-              { rotation: angle, transformOrigin: "50% 50%", ease: "none" },
+              { rotation: angle, svgOrigin: "0 0", ease: "none" },
               0,
             )
             .to(
               get('[data-gear="small"]'),
-              { rotation: -1.5 * angle, transformOrigin: "50% 50%", ease: "none" },
+              { rotation: -1.5 * angle, svgOrigin: "0 0", ease: "none" },
               0,
             );
           gsap.from(get("[data-rule]"), {

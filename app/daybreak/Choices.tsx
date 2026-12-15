@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
-import { Sunny } from "./Art";
+import { Sunny, Drink } from "./Art";
 import style from "./daybreak.module.css";
 
 const menu = [
@@ -111,8 +111,13 @@ export function Menu() {
         <div className={style.rule} data-menu-line="" />
         <dl className={style.drinks} aria-live="polite">
           {drinks.map((drink) => (
-            <div key={drink.name}>
-              <dt>{drink.name}</dt>
+            <div key={filter + drink.name}>
+              <dt>
+                <span className={style.thumb} data-drink="">
+                  <Drink note={drink.note} temp={drink.temp} />
+                </span>
+                {drink.name}
+              </dt>
               <dd>{drink.description}</dd>
               <dd>{drink.size}</dd>
             </div>
@@ -141,14 +146,27 @@ export function Match() {
             onSelect={setNote}
           />
         </div>
-        <div className={style.ticket}>
+        <div className={style.ticket} data-ticket="">
           <div data-sun="">
             <Sunny />
           </div>
           <span className={style.label}>Your match</span>
           <div role="status" aria-atomic="true">
-            <h3>{selected.name}</h3>
-            <p>{selected.description}</p>
+            <div className={style.result} key={selected.name}>
+              <div>
+                <h3>{selected.name}</h3>
+                <p>{selected.description}</p>
+              </div>
+              <span className={style.matchDrink}>
+                <Drink note={selected.note} temp={selected.temp} />
+              </span>
+            </div>
+            <div className={style.receipt}>
+              <span>
+                {temp} • {note}
+              </span>
+              <span>{selected.size}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -178,6 +196,10 @@ export function Recipe() {
             <button aria-label="More servings" disabled={cups === 4} onClick={() => setCups(cups + 1)}>
               <Plus aria-hidden size={19} />
             </button>
+          </div>
+          <div className={style.measure} key={cups}>
+            <b>{15 * cups} g</b> coffee<span>+</span>
+            <b>{240 * cups} g</b> water
           </div>
         </div>
         <ol className={style.steps} aria-live="polite" aria-atomic="true">

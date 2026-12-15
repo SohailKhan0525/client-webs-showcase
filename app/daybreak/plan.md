@@ -1,26 +1,26 @@
-# Daybreak coffee concept • /daybreak
+# Daybreak café • /daybreak
 
-A one-page café concept for guests deciding what to drink, and for independent businesses exploring a simple site with a distinctive identity. Explore a fictional seasonal menu, get a drink suggestion, and learn to brew it at home. No physical shop, online orders, or fabricated reviews. Return to the portfolio via All sites, or use the designer's LinkedIn profile for text messages.
+A standalone concept for people deciding which drink to try and how to brew one at home. Visitors can move between the menu and a personal match without an account. All sites returns to the designer’s portfolio, and the sole inquiry link opens Mohd Zaheer Uddin’s LinkedIn profile.
 
-## Look and feel
+## Design
 
-A vintage diner paper sleeve comes to life. A scooting cup in red high-tops gets the first laugh, and the same ink and cream shapes recur in illustrated drinks, a breakfast pastry, and a bag of beans. High-weight Fraunces lends generous curves to the wordmark and short headlines, with readable DM Sans for the menu. Deep espresso ink anchors a sunny yellow field and tomato accents. The desktop composition uses a shared 12-column frame, asymmetric splits, broad horizontal bands and breathing room between strong focal points. Below tablet width it folds into short single-column chapters. Adapt the art-first hierarchy of Apple and the playful graphic continuity of Figma to a diner menu.
+Bring a vintage diner’s paper sleeve to life. Use a field of sunny yellow, cream ink shadows, tomato accents and deep espresso outlines. The mascot steps in front of a printed sunrise above a gently rippling two-row check. A hand-drawn menu illustrates eight distinct drinks, with the chosen drink reappearing on a ticket. Cream and green grounds separate the espresso and pastry chapters, and the roast landscape echoes the printed bag. Fraunces gives the titles generous curves above DM Sans details. Use a twelve-column desktop frame, an asymmetrical hero and a single reading column at phone sizes.
 
-## Sections and motion
+Trade Coffee’s [personalized coffee guidance](https://www.drinktrade.com/) informed the quick matching flow. La Colombe’s [featured drinks and categories](https://www.lacolombe.com/) informed the transition from a browsable café menu to a single drink story. All art, wording, identity and motion are authored for this concept.
 
-| Section and visitor question | Content, composition and action | GSAP recipe and trigger | From → to, duration or distance |
+| Section and visitor question | Content and action | GSAP recipe and trigger | From → to, duration or distance |
 |---|---|---|---|
-| #morning • What's brewing? | Hero with walking cup, jump to drinks | M049 on mount | Cup lands from a slight counter tilt and action marks pop into place, 1.1s |
-| #menu • What's on the menu? | Filter a ruled list of coffee, coolers and non-coffee drinks | M081 on entry | Rule extends left to right, 0.65s |
-| #match • What would I like? | Choose flavor and temperature, read a menu suggestion | M050 on entry | Sunny stamp scales and turns into place, 0.8s |
-| #special • What's the house specialty? | Large illustrated glass beside an ingredient breakdown | M010 on scroll | Layers drop together across half a viewport |
-| #bakery • What goes well with it? | Pastry and drink pairings in a short row | M082 on entry | Illustrated bakes settle one by one, 0.8s |
-| #roast • Which coffee should I use? | House blend bag and two origin notes | M025 on scroll | Beans rotate and slide toward bag over half a viewport |
+| #morning • What’s brewing? | Cup in front of the sunrise, jump to drinks | M049 on mount, M007 on scroll | Print layers register, cup lands and blinks, then rays settle within 2s. Waving checks travel with scroll. |
+| #menu • What’s on the menu? | Filter eight illustrated drinks by temperature | M081 on entry | Rule extends, drinks land with a stagger in 1s |
+| #match • What would I like? | Choose flavor and temperature, read a menu ticket | M050 on entry | Ticket slips into place and stamp turns in 1s |
+| #special • What’s the house specialty? | Layered glass, spritz proportions and method | M010 on scroll | Ice, cream and coffee settle across half a viewport |
+| #bakery • What goes well with it? | Three pastries with drink pairings | M082 on entry | Illustrated bakes settle one by one, 0.8s |
+| #roast • Which coffee should I use? | House blend bag, landscape and origin notes | M025 on scroll | Two beans rotate toward the bag over half a viewport |
 | #brew • How much coffee do I need? | Adjust a pour-over recipe and follow the steps | M006 on entry | Brewing sequence traces through numbered marks, 0.9s |
-| #questions • How can I adapt a drink? | Common substitutions and tips in native disclosures | M081 on entry | Staggered rules extend across disclosure stack, 0.8s |
+| #questions • How can I adapt a drink? | Preparation and substitutions in native disclosures | M081 on entry | Staggered rules extend across disclosure stack, 0.8s |
 
-Mobile reduces travel and preserves natural scrolling. Reduced motion uses the same final poses and no autoplay. Each treatment will be checked with timed transform samples and full-page scroll through desktop and phone viewports. No prop blocks navigation, selection, or a focus target. A ResizeObserver keeps ScrollTrigger measurements current when content changes.
+The same finite and scroll-driven animations run on every device. Layout adapts to the available viewport. A ResizeObserver keeps ScrollTrigger measurements current after changes to the page’s height.
 
 ## Storyboard and checks
 
-All the art is original inline SVG using a shared rounded ink outline, solid fills, no external textures, and fewer than 140 primitives per scene. The smiling cup takes a confident step, its gloved hand making the peace sign. Cream and coffee layers ease into one glass. A pair of beans move toward their finished blend. Text captions or accessible names describe each scene. Build the illustrations, semantic sections, menu and recipe interactions, then add scoped motion. Verify keyboard navigation, full and reversed scrolling, mobile and desktop layouts, reduced motion, re-entry, control-free art, hydration, and code quality in Chromium.
+Author geometric details in SVG, with bounded decorative paths and no interactive elements inside illustrations. The smiling cup moves into the sunrise, the edges of the paper bend into checks, and each menu notation becomes a personalized order ticket. The spritz and roast bag use layered artwork to explain ingredients and flavor. Verify rendering, keyboard navigation, full and reversed scrolling, drink matching, serving updates, no horizontal overflow, control-free art, hydration and axe results in Chromium.

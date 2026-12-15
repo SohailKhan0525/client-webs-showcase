@@ -1,32 +1,30 @@
-# Verification, 15 December 2026
+# Second edition verification, 15 December 2026
 
-The Next.js production build and TypeScript check ran locally with Node 24. Python Playwright drove headless Chromium 158 against the local production server. The browser tests used emulated viewport sizes, not physical devices. See the individual checks in [Daybreak](app/daybreak/checks.md), [Méridien](app/meridian/checks.md) and [Phase](app/phase/checks.md). Temporary screenshots and diagnostic scripts are outside the repository.
+The Next.js production build, share card generation and TypeScript check ran on Node 24. Python Playwright drove headless Chromium 158 against the local production server. See [Daybreak](app/daybreak/checks.md), [Méridien](app/meridian/checks.md) and [Phase](app/phase/checks.md) for the concept tests.
 
-## Portfolio checks
+## Portfolio
 
-- Opened / at 1440 × 950, scrolled through all eight chapters, went back up, then resized to 1280, 1024, 768, 761, 600, 430, 390, 360 and 320 CSS pixels. No horizontal page overflow or broken fragment targets were found. Inspected the full desktop and narrow layouts, including the price baseline, illustration clearance and collapsed navigation.
-- The first Tab reached the skip link. The mobile menu opened, closed with Escape and linked to Pricing. Enter expanded a question. The premium arrow selected Méridien in the brief. The clipboard contained the corresponding draft and the entered business name. The unavailable-clipboard test selected the draft and showed manual instructions. These checks never sent a message.
-- Opened each concept from the gallery and used All sites to return. Each route had one h1, its own title and image metadata, and zero interactive descendants of artwork. With JavaScript disabled each page still exposed its headline and LinkedIn link. Interactive parts such as the synth and copy helper need JavaScript. Production browser checks logged no page errors or hydration warnings.
-- An instrumented temporary dev build tracked the actual ScrollTrigger registry across all three round trips. The homepage had the same six distinct triggers every time, and the reduced-motion setting left zero. Reduced-motion checks also ran with a 390 × 844 production viewport on all four routes. The static homepage had no inline transforms on the timeline or posters.
-- Verified share art generation for all four 1200 × 630 PNGs. A social platform can cache previews and require authentication. No LinkedIn post or live message was attempted.
+- Inspected the 1440 × 950 desktop view, 768 px tablet layout and 390 and 320 px phone captures. The production page had no horizontal overflow at those widths or at 1280, 1024, 761, 600, 430 and 360 px. Tested both gallery layouts and their buttons. Mobile navigation opened, closed with Escape and reached Pricing.
+- The keyboard skip link received the first Tab. Enter expanded an FAQ. The premium action selected Méridien, and the copied text included the entered business name. A manual message survived a business-name change. Use suggestion generated a new message with the updated business. A separate dev check disabled the clipboard API and verified the text selection fallback.
+- Opened the three demos by client navigation and returned from each. Each route had one main heading, a distinct title and share image URL. No broken same-page links or controls inside the illustrations were found. With JavaScript off all four pages still displayed their heading and LinkedIn contact link.
+- A temporary instrumented copy of the development build exposed the ScrollTrigger registry. All three round trips returned to the same eight distinct homepage triggers. Animation ran with either OS animation preference. With WebGL disabled the alternative renderer drew the knot at 1366, 768, 390 and 320 px.
+- Inspected all four generated 1200 × 630 social cards. No message or LinkedIn post was sent. The platform can cache cards.
 
-## Timed observations
+## Motion observations
 
-Computed CSS was sampled at multiple instants during the local production run, with a separate slower scroll in the instrumented dev copy for the entries that had already completed during production sampling.
-
-| Chapter | Sampled change |
+| Chapter | Browser observation |
 | --- | --- |
-| Intro | Underline stroke offset 1 → 0. |
-| Work | Poster translation 8.28 px → 0, scale 0.989 → 1. |
-| Services | Symbols started at 65% size and −32°, passed through a smaller tilt, and returned to the identity matrix. |
-| Process | The line reached 24%, then 100%, and shortened to 34% on reverse scroll. |
+| Intro | The mesh drew 10 frames, held the same count over a 550 ms idle sample and reached 21 after pointer movement. The light and silhouette changed with the turn. |
+| Work | Phone posters started 28 px low and at a slight angle. The settled gallery had an identity transform. Switching views rearranged all three projects. |
+| Services | The symbols started at 55% scale and −23° rotation and reached their full upright pose. |
+| Process | The line passed 5%, reached 100%, then returned to 15% during reverse scroll. |
 | Pricing | The first rule passed through 12 sampled scales from 0 to 1. |
-| Brief | The divider grew from 4% to 37% to 100% and returned to zero on reverse. |
-| FAQ | The plus rotated from −90° to 0 through ten sampled poses. |
-| Contact | The final stroke offset went from 1 to 0. |
+| Brief | The divider grew from 0 to 37% to 100% and returned to zero. |
+| FAQ | The plus rotated a quarter turn through ten sampled poses. |
+| Contact | The ink stroke offset went from 1 to 0. |
 
-The assets are vector geometry and a bounded CPU render. The share image renderer and font parser are build-only dependencies. The UI does not load a third-party font service, tracking pixel or remote media. Production browser checks cover Chromium. Safari, Firefox and physical audio output were not tested.
+The last three entry effects were sampled during a separate slower dev scroll where the production run had already passed the animation trigger. No runtime exceptions or hydration errors were observed. The headless GPU reported readback stalls while capturing frames. Frame rate depends on the device.
 
-## Accessibility scan
+## Accessibility and limits
 
-Axe-core initially flagged accessible names that differed from the visible labels on the three gallery links and the eight instrument keys. Both now use their rendered text for their name. A repeat scan of the production build at 1366 × 768 and 390 × 768 reported zero violations on all four initial pages. Automated checks do not certify full accessibility.
+Axe-core reported zero violations on all four initial production pages at 1366 × 768 and 390 × 768. A separate dev scan of the list layout also found zero violations at the four software-renderer widths. Automated scans do not establish full accessibility. These are emulated browser viewports. Physical devices, Safari, Firefox, physical sound output and LinkedIn's preview cache were not verified.

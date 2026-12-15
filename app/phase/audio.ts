@@ -119,6 +119,20 @@ export class Synth {
   private context?: AudioContext;
   private bus?: ReturnType<typeof master>;
   private current = patches[0];
+  private analyser?: AnalyserNode;
+  read(data: Uint8Array<ArrayBuffer>) {
+    if (!this.context || !this.bus) return false;
+    if (!this.analyser) {
+      this.analyser = this.context.createAnalyser();
+      this.analyser.fftSize = 2048;
+      this.analyser.smoothingTimeConstant = 0.68;
+      this.analyser.minDecibels = -82;
+      this.analyser.maxDecibels = -19;
+      this.bus.gain.connect(this.analyser);
+    }
+    this.analyser.getByteFrequencyData(data);
+    return true;
+  }
   private interval?: number;
   private indicators = new Set<number>();
   private session = 0;
@@ -187,6 +201,8 @@ export class Synth {
       const now = this.context.currentTime;
       this.bus.gain.gain.setValueAtTime(1, now);
       this.bus.gain.gain.linearRampToValueAtTime(0, now + 0.022);
+      if (this.analyser) this.bus.gain.disconnect(this.analyser);
+      this.analyser = undefined;
       this.bus = undefined;
     }
   }

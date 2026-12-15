@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUp, ArrowUpRight, Plus } from "lucide-react";
 import "@fontsource-variable/fraunces/full.css";
 import Cup from "./Cup";
-import { Morning, Soda, Baked, RoastBag } from "./Art";
+import { Morning, Soda, Baked, RoastBag, Sunrise, Checks, Hills } from "./Art";
 import { Menu, Match, Recipe } from "./Choices";
 import Choreography from "./Choreography";
 import { linkedin } from "../shared";
@@ -80,13 +80,29 @@ export default function Daybreak() {
       <main>
         <section className={style.hero} id="morning" aria-labelledby="morning-title">
           <div className={style.frame}>
-            <div>
+            <div className={style.heroContent}>
               <h1 id="morning-title">
-                Good days
-                <br />
-                start here<span>.</span>
+                <span data-headline="">Good days</span>
+                <span data-headline="">
+                  start{" "}
+                  <span className={style.here}>
+                    here<span>.</span>
+                    <svg viewBox="0 0 230 18" aria-hidden="true" className={style.swoop}>
+                      <path
+                        data-swoop=""
+                        d="M5 15Q100 -1 225 9Q155 7 81 15"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        fill="none"
+                        pathLength="1"
+                        strokeWidth="5"
+                      />
+                    </svg>
+                  </span>
+                </span>
               </h1>
-              <p>Small-batch coffee, fresh bakes and a little sunshine in every cup.</p>
+              <p data-copy="">Small-batch coffee, fresh bakes and a little sunshine in every cup.</p>
               <div className={style.actions}>
                 <a href="#menu" className={style.button}>
                   View the menu <ArrowDown size={19} aria-hidden />
@@ -97,8 +113,12 @@ export default function Daybreak() {
               </div>
             </div>
             <div className={style.heroArt}>
+              <Sunrise />
               <Cup />
             </div>
+          </div>
+          <div className={style.checks}>
+            <Checks />
           </div>
         </section>
         <Menu />
@@ -118,11 +138,24 @@ export default function Daybreak() {
                 soda, then pour a double shot over the back of a spoon for that sunset swirl.
               </p>
               <p>Finish with a wheel of fresh orange.</p>
+              <dl className={style.ingredients}>
+                {[
+                  ["2 shots", "Espresso"],
+                  ["120 ml", "Orange soda"],
+                  ["1 slice", "Orange"],
+                ].map(([amount, ingredient]) => (
+                  <div key={ingredient}>
+                    <dt>{ingredient}</dt>
+                    <dd>{amount}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </section>
         <section className={style.bakery} id="bakery" aria-labelledby="bakery-title">
           <div className={style.frame}>
+            <span className={style.label}>From the bakery</span>
             <h2 id="bakery-title">
               Something on the side<span>?</span>
             </h2>
@@ -140,9 +173,12 @@ export default function Daybreak() {
           </div>
         </section>
         <section className={style.roast} id="roast" aria-labelledby="roast-title">
+          <div className={style.hills}>
+            <Hills />
+          </div>
           <div className={style.frame}>
             <div>
-              <span className={style.label}>The house blend</span>
+              <span className={style.label}>House blend · Medium roast</span>
               <h2 id="roast-title">First Light.</h2>
               <p>
                 Brazilian beans give this medium roast a toasted hazelnut base. A splash of Colombian coffee

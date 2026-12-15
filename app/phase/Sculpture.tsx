@@ -59,7 +59,7 @@ export default function Sculpture({ variant = 0 }: { variant?: number }) {
         visible = entry.isIntersecting;
         refresh();
       },
-      { rootMargin: "100px" },
+      { rootMargin: "950px 0px" },
     );
     resize.observe(node);
     view.observe(node);

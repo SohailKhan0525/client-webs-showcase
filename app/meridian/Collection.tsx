@@ -11,7 +11,7 @@ import {
 } from "react";
 import { ArrowLeft, ArrowRight, Check, Link2, Menu as MenuIcon, X } from "lucide-react";
 import Watch, { finishes } from "./Watch";
-import { Detail, Wrist } from "./Drawings";
+import { Detail, Wrist, Ephemeris } from "./Drawings";
 import { useCollectionMotion } from "./motion";
 import styles from "./meridian.module.css";
 
@@ -112,6 +112,7 @@ export function HeroWatch() {
   return (
     <>
       <div className={styles.portrait}>
+        <Ephemeris />
         <div data-watch="">
           <Watch finish={index} objectId="meridian-object" />
         </div>
@@ -134,7 +135,7 @@ export function HeroWatch() {
             </button>
           ))}
         </div>
-        <span aria-live="polite">
+        <span data-titles="" aria-live="polite">
           {selected.label} <span className={styles.ref}>/ Ref. S38.{selected.ref}</span>
         </span>
       </div>
@@ -170,13 +171,17 @@ export function DialStudy() {
     <section id="dial" className={styles.study}>
       <div className={styles.macro}>
         <div data-lens="">
-          <Detail label={detail.title} crop={detail.crop} angle={detail.angle} />
+          <div key={index} className={styles.closeUp}>
+            <Detail label={detail.title} crop={detail.crop} angle={detail.angle} />
+          </div>
         </div>
       </div>
       <div className={styles.studyText}>
         <p className={styles.eyebrow}>02 / Under the loupe</p>
         <div aria-live="polite" aria-atomic="true">
-          <h2>{detail.title}</h2>
+          <h2 key={index} className={styles.detailName}>
+            {detail.title}
+          </h2>
           <p className={styles.copy}>{detail.note}</p>
         </div>
         <div className={styles.arrows}>
@@ -253,6 +258,7 @@ export function FitGuide() {
             <output htmlFor="wrist-width">{width} mm</output>
           </div>
           <input
+            style={{ "--dial-progress": ((width - 44) / 36) * 100 + "%" } as CSSProperties}
             id="wrist-width"
             type="range"
             min="44"
@@ -263,6 +269,11 @@ export function FitGuide() {
             aria-valuetext={width + " millimeters"}
             onChange={(event) => setWidth(event.currentTarget.valueAsNumber)}
           />
+          <div className={styles.rangeScale} aria-hidden="true">
+            <span>44 mm</span>
+            <span>62 mm</span>
+            <span>80 mm</span>
+          </div>
           <p className={styles.detail}>
             The case spans {Math.round(3800 / width)}% of this width. The preview illustrates proportions
             only.
@@ -292,43 +303,48 @@ export function Selection() {
   return (
     <section className={styles.selection} id="selection">
       <span data-border="" className={styles.line} />
-      <p className={styles.eyebrow}>Your selection</p>
-      <h2>
-        Solstice <em>{selected.label}</em>
-      </h2>
-      <p className={styles.detail}>
-        Ref. S38.{selected.ref} &nbsp; / &nbsp; {selected.name} &nbsp; / &nbsp; 38 mm
-      </p>
-      <div className={styles.links}>
-        <button className={styles.action} onClick={copy}>
-          {status === "copied" ? (
+      <figure className={styles.lastWatch}>
+        <Detail label={selected.name + " dial"} crop="-350 -312 700 624" angle={-54} fit="meet" />
+      </figure>
+      <div className={styles.confirm}>
+        <p className={styles.eyebrow}>Your selection</p>
+        <h2>
+          Solstice <em>{selected.label}</em>
+        </h2>
+        <p className={styles.detail}>
+          Ref. S38.{selected.ref} &nbsp; / &nbsp; {selected.name} &nbsp; / &nbsp; 38 mm
+        </p>
+        <div className={styles.links}>
+          <button className={styles.action} onClick={copy}>
+            {status === "copied" ? (
+              <>
+                <Check size={17} /> Link copied
+              </>
+            ) : (
+              <>
+                <Link2 size={17} /> Copy selection link
+              </>
+            )}
+          </button>
+          <a href="#finishes" className={styles.textLink}>
+            Change finish
+          </a>
+        </div>
+        <div role="status">
+          {status === "copied" && <p className={styles.detail}>The link opens this dial finish.</p>}
+          {status && status !== "copied" && (
             <>
-              <Check size={17} /> Link copied
-            </>
-          ) : (
-            <>
-              <Link2 size={17} /> Copy selection link
+              <p className={styles.detail}>Copy this link to share the selected finish.</p>
+              <input
+                type="text"
+                readOnly
+                value={status}
+                aria-label="Selection link"
+                onFocus={(event) => event.target.select()}
+              />
             </>
           )}
-        </button>
-        <a href="#finishes" className={styles.textLink}>
-          Change finish
-        </a>
-      </div>
-      <div role="status">
-        {status === "copied" && <p className={styles.detail}>The link opens this dial finish.</p>}
-        {status && status !== "copied" && (
-          <>
-            <p className={styles.detail}>Copy this link to share the selected finish.</p>
-            <input
-              type="text"
-              readOnly
-              value={status}
-              aria-label="Selection link"
-              onFocus={(event) => event.target.select()}
-            />
-          </>
-        )}
+        </div>
       </div>
     </section>
   );

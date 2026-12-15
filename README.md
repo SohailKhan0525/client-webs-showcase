@@ -4,10 +4,10 @@ A Next.js portfolio with three independent, interactive concept websites. Each U
 
 | Path | Experience |
 | --- | --- |
-| / | Project gallery, package comparison and a local LinkedIn message builder |
-| /daybreak | Café menu, drink finder and brew calculator |
-| /meridian | Watch collection, three shareable finishes and a fit guide |
-| /phase | Playable browser synth, loop editor and WAV export |
+| / | Interactive 3D ribbon, grid and list views, pricing and an editable LinkedIn draft |
+| /daybreak | Animated café mascot, illustrated menu, pairing ticket and brew calculator |
+| /meridian | Animated watch, loupe, shareable finishes and a fit guide |
+| /phase | Audio-reactive sculpture, playable synth, loop editor and WAV export |
 
 ## Development
 
@@ -26,4 +26,4 @@ See [the design plan](design-plan.md), [motion inventory](motion-manifest.json) 
 
 ## Dependencies
 
-Next.js and React are MIT licensed. Lucide uses the ISC license. Fontsource distributes these typefaces under the SIL Open Font License. GSAP and its React integration are covered by the [GSAP Standard License](https://gsap.com/standard-license/). The original artwork is implemented with JSX, inline SVG and Canvas.
+Next.js and React are MIT licensed. Lucide uses the ISC license. Fontsource distributes these typefaces under the SIL Open Font License. GSAP and its React integration are covered by the [GSAP Standard License](https://gsap.com/standard-license/). The original artwork is implemented with JSX, inline SVG, Canvas and WebGL.

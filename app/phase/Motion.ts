@@ -10,10 +10,9 @@ export function useStudioMotion(scope: RefObject<HTMLDivElement | null>) {
     () => {
       const media = gsap.matchMedia();
       media.add(
-        { narrow: "(max-width: 720px)", motion: "(prefers-reduced-motion: no-preference)" },
+        { narrow: "(max-width: 720px)", wide: "(min-width: 720px)" },
         (ctx) => {
-          if (!ctx.conditions?.motion) return;
-          const compact = ctx.conditions.narrow;
+          const compact = ctx.conditions?.narrow;
           const once = (trigger: string) => ({ trigger, start: "top 90%", once: true });
           const scrub = (trigger: string, end: string) => ({ trigger, start: "top 95%", end, scrub: true });
           gsap
@@ -30,6 +29,28 @@ export function useStudioMotion(scope: RefObject<HTMLDivElement | null>) {
               { rotation: compact ? -4 : -11, scale: 0.91, duration: 1.3, ease: "power3.out" },
               0,
             );
+          gsap.from("[data-orbit]", {
+            rotate: -24,
+            opacity: 0.05,
+            duration: 1.65,
+            ease: "power3.out",
+            transformOrigin: "50% 50%",
+          });
+          gsap.from("[data-sleeve]", {
+            rotation: -36,
+            scale: 0.85,
+            duration: 1.25,
+            ease: "power2.out",
+            scrollTrigger: once("#export"),
+          });
+          gsap.from("[data-dial]", {
+            scale: 0.85,
+            rotate: 10,
+            opacity: 0.35,
+            duration: 0.84,
+            ease: "power3.out",
+            scrollTrigger: once("#guide"),
+          });
           gsap.from("[data-spectrum]", {
             scaleY: 0.18,
             transformOrigin: "50% 50%",

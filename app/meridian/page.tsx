@@ -6,7 +6,7 @@ import "@fontsource-variable/cormorant-garamond";
 import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import { linkedin } from "../shared";
 import { mark } from "./Watch";
-import { Blueprint, Gears } from "./Drawings";
+import { Blueprint, Gears, ProfileSketch } from "./Drawings";
 import { Collection, DialStudy, FitGuide, HeroWatch, Menu, Palette, Selection } from "./Collection";
 import styles from "./meridian.module.css";
 
@@ -54,7 +54,7 @@ export default function MeridianPage() {
               Solstice <em>Automatic</em>
             </h1>
             <p data-intro="" className={styles.copy}>
-              A 38 mm gold dress watch with a sunburst dial and a bracelet that flows from the case.
+              A sunburst dial set in a 38 mm gold case. Three colours, each with a different play of light.
             </p>
             <a className={styles.action} href="#design">
               Explore the watch <ArrowDown size={16} />
@@ -79,6 +79,7 @@ export default function MeridianPage() {
             </div>
             <figure className={styles.blueprint}>
               <Blueprint />
+              <figcaption>Fig. 01 &nbsp; / &nbsp; Case study</figcaption>
             </figure>
           </div>
         </section>
@@ -87,6 +88,7 @@ export default function MeridianPage() {
           <div className={styles.split}>
             <figure className={styles.gears}>
               <Gears />
+              <figcaption>Fig. 02 &nbsp; / &nbsp; Gear ratio 3 ∶ 2</figcaption>
             </figure>
             <div>
               <p className={styles.eyebrow}>03 / Movement</p>
@@ -117,6 +119,9 @@ export default function MeridianPage() {
               <p className={styles.detail}>
                 Proposed dimensions and materials for the Solstice concept in all three finishes.
               </p>
+              <figure className={styles.sideView}>
+                <ProfileSketch />
+              </figure>
             </div>
             <dl className={styles.specs}>
               {specifications.map(([key, value]) => (

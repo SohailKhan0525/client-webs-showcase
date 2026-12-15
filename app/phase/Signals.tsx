@@ -168,3 +168,45 @@ export function Clock({ swing }: { swing: number }) {
     </svg>
   );
 }
+
+/** A calibrated halo with sixteen strong ticks, one per sequencer step. */
+export const Dial = memo(function Dial({ step = -1 }: { step?: number }) {
+  return (
+    <svg
+      viewBox="0 0 600 600"
+      width="100%"
+      height="100%"
+      data-illustration="dial"
+      aria-hidden="true"
+      fill="none"
+    >
+      <circle cx="300" cy="300" r="280" stroke="currentColor" opacity=".16" />
+      <circle cx="300" cy="300" r="294" stroke="currentColor" opacity=".24" strokeDasharray="1 8" />
+      <circle cx="300" cy="300" r="263" stroke="currentColor" opacity=".12" />
+      <circle
+        cx="300"
+        cy="300"
+        r="284"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        opacity=".64"
+        strokeDasharray="84 210 28 350 60 500"
+        transform="rotate(-45 300 300)"
+      />
+      {Array.from({ length: 128 }, (_, i) => (
+        <g key={i} transform={`rotate(${(i * 360) / 128} 300 300)`}>
+          <path
+            d={i % 8 === 0 ? "M300 12v20" : "M300 17v6"}
+            stroke={step * 8 === i ? "#fff" : "currentColor"}
+            strokeWidth={step * 8 === i ? 3 : 1}
+            opacity={i % 8 === 0 ? 0.65 : 0.31}
+          />
+          {i === 8 * step && <circle cx="300" cy="19" r="5" fill="white" />}
+          {(i === 14 || i === 84 || i === 120) && (
+            <path d="M300 4 Q300 18 287 19 Q300 20 300 34 Q301 20 313 19 Q301 18 300 4" fill="#f2f1ff" />
+          )}
+        </g>
+      ))}
+    </svg>
+  );
+});

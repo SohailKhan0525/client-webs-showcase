@@ -1,9 +1,11 @@
 import { sharePage } from "./metadata";
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight, ArrowDown, Plus, PenTool, CodeXml, Rocket } from "lucide-react";
+import { ArrowUp, ArrowUpRight, ArrowDown, Plus, ArrowDownRight } from "lucide-react";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/instrument-sans";
-import { Budget, Choreography, Header } from "./Portfolio";
+import Knot from "./Knot";
+import { DesignSketch, BuildSketch, LaunchSketch, Flight } from "./StudioArt";
+import { Budget, Choreography, Header, Gallery } from "./Portfolio";
 import Cup from "./daybreak/Cup";
 import Watch from "./meridian/Watch";
 import Sculpture from "./phase/Sculpture";
@@ -16,24 +18,24 @@ export const metadata = sharePage(
   "home",
   "Zaheer — Web Designer & Developer",
   "Try three live concept sites by Mohd Zaheer Uddin, compare starting prices and plan a website for your business.",
-  "Websites that stand out. Three designs featuring a walking coffee cup, a luxury watch and a liquid chrome sculpture.",
+  "Websites that stand out. A three-loop cobalt ribbon by Mohd Zaheer Uddin, web designer and developer.",
 );
 
 const services = [
   [
-    PenTool,
+    DesignSketch,
     "Custom design",
-    "A visual direction built around your brand, from the typography and colours to the details in each illustration.",
+    "A look that feels like your brand, right down to the type, colour palette and original illustrations.",
   ],
   [
-    CodeXml,
+    BuildSketch,
     "Responsive development",
-    "A Next.js site with layouts for phones and desktops, keyboard-friendly controls and a reduced-motion option.",
+    "A fast Next.js website with layouts for every screen, smooth transitions and keyboard-friendly controls.",
   ],
   [
-    Rocket,
+    LaunchSketch,
     "Launch & handover",
-    "A working deployment, page titles, social sharing previews and the source code for your project.",
+    "A live website, custom link previews and a copy of your source code so you can build on it.",
   ],
 ] as const;
 
@@ -75,66 +77,72 @@ export default function Home() {
       <Header />
       <main>
         <section id="intro" className={s.intro}>
-          <p className={s.availability} data-enter="">
-            <span />
-            Available for projects
-          </p>
-          <h1 data-enter="">
-            Websites that{" "}
-            <em>
-              stand out.
-              <Ink />
-            </em>
-          </h1>
-          <p className={s.bio} data-enter="">
-            I’m <strong>Mohd Zaheer Uddin</strong>, a web designer and developer building custom websites
-            for founders and small businesses.
-          </p>
-        </section>
-        <section id="work" aria-labelledby="work-title" className={s.frame + " " + s.work}>
-          <div className={s.workHeader}>
-            <h2 id="work-title">
-              Live demos<span>03</span>
-            </h2>
-            <a href="#pricing">
-              Compare pricing
-              <ArrowDown size={16} />
-            </a>
-          </div>
-          <div className={s.posters}>
-            {projects.map((p, i) => (
-              <article key={p.slug}>
-                <Link href={"/" + p.slug} prefetch={false} className={s.card} aria-description={p.action}>
-                  <div className={s.poster + " " + s[p.slug]}>
-                    <div className={s.picture} aria-hidden="true" data-illustration={p.slug + "-cover"}>
-                      {i === 0 ? <Cup /> : i === 1 ? <Watch /> : <Sculpture />}
-                    </div>
-                    <span className={s.tag}>
-                      <span className={s.level} aria-hidden="true">
-                        {[0, 1, 2].map((n) => (
-                          <i key={n} style={{ opacity: n <= i ? 1 : 0.27 }} />
-                        ))}
-                      </span>
-                      {p.tier}
-                    </span>
-                    <span className={s.visit}>
-                      <ArrowUpRight size={22} />
-                    </span>
-                  </div>
-                  <div className={s.caption}>
-                    <div>
-                      <h3>{p.name}</h3>
-                      <p>{p.kind}</p>
-                    </div>
-                    <span>
-                      From <b>{p.price}</b>
-                    </span>
-                  </div>
-                </Link>
-              </article>
-            ))}
+          <div className={s.frame}>
+            <div className={s.introCopy}>
+              <p className={s.availability} data-enter="">
+                <span />
+                Available for projects
+              </p>
+              <h1>
+                <span data-enter="">Websites that</span>{" "}
+                <em data-enter="">
+                  stand out.
+                  <Ink />
+                </em>
+              </h1>
+              <p className={s.bio} data-enter="">
+                I’m <strong>Mohd Zaheer Uddin</strong>, a web designer and developer building custom
+                websites for founders and small businesses.
+              </p>
+              <div className={s.heroActions} data-enter="">
+                <a href="#work" className={s.button}>
+                  Explore work <ArrowDown size={18} />
+                </a>
+                <a href="#pricing" className={s.smallLink}>
+                  View pricing <ArrowDownRight size={17} />
+                </a>
+              </div>
+            </div>
+            <Knot />
           </div>
         </section>
+        <Gallery>
+          {projects.map((p, i) => (
+            <article key={p.slug}>
+              <Link href={"/" + p.slug} prefetch={false} className={s.card} aria-description={p.action}>
+                <div className={s.poster + " " + s[p.slug]}>
+                  <div className={s.picture} aria-hidden="true" data-illustration={p.slug + "-cover"}>
+                    {i === 0 ? <Cup /> : i === 1 ? <Watch /> : <Sculpture />}
+                  </div>
+                  <span className={s.tag}>
+                    <span className={s.level} aria-hidden="true">
+                      {[0, 1, 2].map((n) => (
+                        <i key={n} style={{ opacity: n <= i ? 1 : 0.27 }} />
+                      ))}
+                    </span>
+                    {p.tier}
+                  </span>
+                  <span className={s.visit}>
+                    <ArrowUpRight size={22} />
+                  </span>
+                </div>
+                <div className={s.caption}>
+                  <div>
+                    <h3>
+                      {p.name}
+                      <ArrowUpRight size={17} aria-hidden="true" />
+                    </h3>
+                    <p>{p.kind}</p>
+                    <span className={s.projectNote}>{p.action}.</span>
+                  </div>
+                  <span>
+                    From <b>{p.price}</b>
+                  </span>
+                </div>
+              </Link>
+            </article>
+          ))}
+        </Gallery>
         <section id="services" className={s.services + " " + s.block}>
           <div className={s.frame}>
             <h2>
@@ -143,7 +151,7 @@ export default function Home() {
             <div className={s.grid}>
               {services.map(([Icon, title, copy]) => (
                 <div key={title}>
-                  <Icon data-symbol="" size={34} strokeWidth={1.7} />
+                  <Icon />
                   <h3>{title}</h3>
                   <p>{copy}</p>
                 </div>
@@ -153,9 +161,12 @@ export default function Home() {
         </section>
         <section id="process" className={s.process + " " + s.block}>
           <div className={s.frame}>
-            <h2>
-              From first message <em>to launch.</em>
-            </h2>
+            <div className={s.processTop}>
+              <h2>
+                From first message <em>to launch.</em>
+              </h2>
+              <Flight />
+            </div>
             <div className={s.sequence}>
               <div className={s.track}>
                 <div data-line="" />
@@ -201,7 +212,7 @@ export default function Home() {
               <Ink />
             </em>
           </h2>
-          <p>Open my LinkedIn profile and choose Message. I work entirely by text.</p>
+          <p>Send me a message on LinkedIn. We’ll plan every detail by text.</p>
           <a href={linkedin} className={s.button} target="_blank" rel="noopener noreferrer">
             <LinkedIcon />
             Message me on LinkedIn

@@ -245,3 +245,167 @@ export function RoastBag() {
     </svg>
   );
 }
+
+/** Screen-printed sun and off-register halftone layers behind the walking cup. */
+export function Sunrise() {
+  return (
+    <svg
+      width="100%"
+      height="100%"
+      viewBox="0 0 580 510"
+      aria-hidden="true"
+      data-illustration="daybreak-sunrise"
+    >
+      <defs>
+        <pattern
+          id="sun-dot"
+          x="0"
+          y="0"
+          width="6"
+          height="6"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(25)"
+        >
+          <circle cx="3" cy="3" r="1.2" fill="#fc9843" />
+        </pattern>
+      </defs>
+      <g transform="translate(295 252)">
+        <g data-sky="">
+          <circle r="215" fill="url(#sun-dot)" transform="translate(13 12)" />
+          <circle r="213" fill="#ffbb46" />
+          <g data-beams="">
+            {Array.from({ length: 18 }, (_, i) => (
+              <path
+                key={i}
+                d="M0 0L-15 -212Q0 -214 15 -212Z"
+                fill="#ffcf5e"
+                transform={`rotate(${i * 20})`}
+              />
+            ))}
+          </g>
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+/** A strip of checkerboard paper that keeps smooth joins as the ribbon curves. */
+export function Checks() {
+  const wave = (x: number) => Math.round(100 * (26 + 14 * Math.sin((x / 600) * 2 * Math.PI))) / 100;
+  const tiles = Array.from({ length: 76 }, (_, i) => {
+    const x = 24 * i;
+    const y = (i % 2) * 22;
+    return (
+      <path
+        key={i}
+        d={`M${x} ${wave(x) + y}L${x + 24} ${wave(x + 24) + y}v22.3L${x} ${wave(x) + y + 22.3}Z`}
+      />
+    );
+  });
+  const outline = Array.from({ length: 77 }, (_, i) => `${i * 24},${wave(i * 24)}`).join(" ");
+  return (
+    <svg
+      viewBox="0 0 1824 96"
+      data-checks=""
+      aria-hidden="true"
+      data-illustration="daybreak-checks"
+      fill={ink}
+      preserveAspectRatio="none"
+    >
+      <polygon points={outline + " 1824,96 0,96"} fill={cream} />
+      {tiles}
+      <polyline points={outline} strokeWidth="2.5" stroke={ink} fill="none" />
+      <polyline points={outline} transform="translate(0 44)" strokeWidth="2.5" stroke={ink} fill="none" />
+    </svg>
+  );
+}
+
+export function Drink({ note, temp }: { note: string; temp: string }) {
+  const iced = temp === "Iced",
+    fruit = note === "Fruity",
+    sweet = note === "Sweet",
+    creamy = note === "Creamy";
+  const liquid = fruit ? (iced ? orange : "#bccf73") : creamy ? pale : sweet ? "#d37c45" : brown;
+  return (
+    <svg
+      width="100%"
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+      data-illustration="daybreak-drink"
+      {...line}
+      strokeWidth="3.3"
+      fill={cream}
+    >
+      <ellipse cx="50" cy="88" rx="32" ry="4" fill={ink} stroke="none" />
+      {iced ? (
+        <g>
+          <path d="M21 25L28 80Q30 92 70 84Q74 84 75 79L80 25Z" />
+          <path d="M25 42L31 78Q50 86 72 78L77 42Z" fill={liquid} />
+          <path d="M23 26L25 45 Q33 52 49 46T77 45L79 26Z" fill={creamy ? "#af5939" : brown} />
+          <path d="M22 25Q49 31 80 25" fill="none" strokeWidth="2" />
+          <path d="M31 36L36 71M69 67L71 57" fill="none" stroke={cream} />
+          <path d="M32 24L36 14L49 19L47 26ZM45 26L52 12L67 16L64 28" fill={cream} />
+          {sweet && (
+            <path d="M21 25Q17 17 30 15Q25 9 41 9Q38 4 54 4Q64 6 64 11Q76 9 73 18Q83 18 81 25Q51 31 21 25" />
+          )}
+          <path d="M34 56L29 9L15 6" fill="none" strokeWidth="7" />
+          <path d="M34 56L29 9L15 6" fill="none" stroke={red} strokeWidth="2.8" />
+          {fruit && (
+            <g>
+              <circle cx="75" cy="23" r="14" fill={orange} />
+              <path d="M65 23H85M75 13V33M68 16L82 30M82 16L68 30" strokeWidth="2" stroke={cream} />
+            </g>
+          )}
+          <path d="M43 66L51 54L61 62L54 73Z" fill={cream} strokeWidth="2.3" />
+        </g>
+      ) : (
+        <g>
+          <path
+            d="M36 27Q43 21 36 14M48 24Q42 18 49 13Q52 10 50 5M59 24Q65 20 61 14"
+            strokeWidth="3"
+            fill="none"
+          />
+          <ellipse cx="48" cy="81" rx="38" ry="6" fill={yellow} />
+          <path d="M69 47C96 35 99 65 68 68" strokeWidth="12" fill="none" />
+          <path d="M69 47C96 35 99 65 68 68" strokeWidth="5" fill="none" stroke={cream} />
+          <path
+            d="M15 40Q15 81 39 81H55Q76 81 76 40Z"
+            fill={sweet ? yellow : fruit ? cream : creamy ? "#ffc6b1" : red}
+          />
+          <ellipse cx="45.5" cy="41" rx="30.5" ry="9.5" />
+          <ellipse cx="45.5" cy="42" rx="25" ry="6" stroke="none" fill={liquid} />
+          {creamy && <path d="M46 46C28 38 45 36 46 41C52 35 63 40 46 46Z" stroke="none" />}
+          {sweet && <path d="M33 41L37 40M41 43L46 42M50 41L53 40" strokeWidth="2.2" />}
+          {fruit && <path d="M48 42Q51 24 67 24Q63 42 48 42Z" fill="#b5d67e" strokeWidth="2.5" />}
+          <path d="M35 65A11 11 0 0 1 57 65ZM31 69H61" strokeWidth="2.7" fill={cream} />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+export function Hills() {
+  return (
+    <svg
+      width="100%"
+      height="100%"
+      aria-hidden="true"
+      data-illustration="daybreak-hills"
+      viewBox="0 0 1300 400"
+      preserveAspectRatio="none"
+      fill="none"
+      stroke="#ffc36f"
+      strokeWidth="1.4"
+    >
+      <g data-fields="">
+        {Array.from({ length: 15 }, (_, i) => (
+          <path
+            key={i}
+            transform={`translate(0 ${i * 14})`}
+            d="M-15 255Q70 233 214 259T532 193Q638 134 700 151T890 162T1098 91Q1140 65 1203 77T1315 71"
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}

@@ -32,8 +32,3 @@ a {
   outline: 3px solid currentColor;
   outline-offset: 5px;
 }
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}

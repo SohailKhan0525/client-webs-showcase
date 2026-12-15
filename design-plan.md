@@ -1,30 +1,28 @@
-# Zaheer's web design portfolio
+# Portfolio design • second edition
 
-People arriving from LinkedIn can open three functioning concept sites, match their own brief to a starting budget, and contact Mohd Zaheer Uddin by text on LinkedIn. The concepts demonstrate possibilities. They are not commissioned work. The sole contact is the supplied profile. No forms submit information.
+Visitors from LinkedIn can try three live concept sites, compare indicative INR budgets and send Mohd Zaheer Uddin a written project inquiry. Keep all pages, links and the existing budget anchors. No invented client endorsements, sales or inquiries.
 
-## Composition
+## Visual concept
 
-Use an off-white gallery with an ink wordmark and a cobalt monogram. A single italic serif phrase and a hand-drawn ink accent soften the closely spaced sans headlines. Draw the eye from the centered introduction into three original posters sharing a baseline and equal space. Their yellow, deep green and midnight palettes are previews of the respective sites. Plain language captions, legible text and an explicit price comparison let someone act without decoding a style label. Use broad gutters, a 12-column grid, a single stacked column on phones and restrained rules in supporting sections. Product-led comparison and clear navigation take cues from Apple. Grid continuity and a single accent draw on Stripe. Use an artist's signature stroke for an original framing motif.
+A cobalt ribbon folds into a knot with three lobes for the three website styles. The portfolio pairs the reflective sculpture with ink-black grotesk type and a hand-lettered blue serif accent. A white studio backdrop, cool light and generous side margins frame the work, then illustrated service diagrams, a dark process spread, project comparison and a letter to the designer carry the same geometry into the lower page. The grid becomes a vertical sequence on phones.
 
-## Routes
+Locomotive’s featured work and dedicated inquiry path influenced the immediate route into the gallery. Trade’s product matching, A. Lange & Söhne’s asymmetric dials and Teenage Engineering’s compact controls informed the individual concepts. The sites are original designs. See the chapter plans in app/daybreak, app/meridian and app/phase for the detailed treatments.
 
-The portfolio lives at /. Daybreak at /daybreak is a one-page coffee shop with a drink finder and brew calculator. Méridien at /meridian is a watch showcase with interactive finishes and a fit guide. Phase at /phase is a Web Audio instrument with a playable sequencer and export. Each route has an independent design, eight chapters, storyboard, responsive behavior and a motion table in its own app subdirectory's plan.md.
+## Homepage motion and decision points
 
-## Homepage content and motion
-
-| Selector | Visitor question, composition and next step | GSAP recipe, trigger, from → to and timing |
+| Section | Visitor task and next step | GSAP recipe and timing |
 | --- | --- | --- |
-| #intro | Who makes the work? Centered offer, name and LinkedIn availability above live examples. | M049 on mount, words settle from 14px, blue ink draws in 0.82s |
-| #work | What does each tier feel like? Open a concept from a row of three color posters. | M010 on mount, stagger from 0.97 scale and a small offset to the baseline in 0.85s |
-| #services | What's included? Review the design, build and launch deliverables. | M050 on entry, symbols turn into place in 0.75s |
-| #process | How can I give feedback by text? Follow a written project from first message to launch. | M006 line extends across steps as top passes 84% to 32% of viewport |
-| #pricing | Which scale suits my budget? Compare base costs and use a scope as the starting point for an inquiry. | M036 on entry, separators draw from left to right over 0.85s |
-| #brief | What should I send? Put together a short LinkedIn inquiry and copy the text locally. | M016 on scroll, strokes trace across the note as it passes 90% to 52% of viewport |
-| #faq | What's separate? Expand specific questions on ownership, hosting and timing. | M082 on entry, pluses rotate a quarter turn in 0.8s |
-| #contact | Where can I reach Zaheer? Sign off with a direct profile link and instructions for messaging. | M048 on entry, end flourish draws in 0.8s |
+| #intro | Understand the designer's offer, explore the work or see prices | M049 + M025, staggered text and a tilted ribbon settle into their final pose over 1.5s, then rotate on scroll or pointer movement |
+| #work | Explore three differently priced concept posters, or switch to a list | M010, plates lift 28px and straighten on first entry over 0.9s |
+| #services | Compare the design, development and launch deliverables | M016, draft three original diagrams on entry with staggered stroke and symbol movement in 1.2s |
+| #process | Follow the text-only collaboration from inquiry through review and launch | M006, the line joins four numbered stops with scroll through the process |
+| #pricing | Review scope and starting cost side by side and select a brief | M036, draw dividers in sequence as the section enters over 0.85s |
+| #brief | Prepare an editable LinkedIn message locally, copy and send manually | M016, a rule extends below the recipient as the section enters from 90% to 52% of the viewport |
+| #faq | Get answers about terms, domains and timeline | M082, plus marks turn into their upright pose in sequence over 0.8s |
+| #contact | Visit the profile and message by text | M048, an ink stroke signs off the page in 0.8s |
 
-Small viewports reduce offsets and stack the grid. Reduced motion shows the completed layout with no GSAP timeline. Check the timing with live computed transforms and stroke values in Chromium at phone, tablet and desktop widths. Verify keyboard, back/forward and slow/fast reversed scrolling, no-JS content, reduced motion, menu actions, clipboard fallback and profile URLs.
+All visitors get the full sequence. Use travel distances suited to each viewport and native scrolling. The sculpture is procedural geometry illuminated by a mathematical studio environment. Use one indexed mesh, bounded resolution and no idle loop. Provide a software fallback. Keep the text equivalent and next actions separate from the artwork. The gallery uses the original coffee cup, watch and synth. Service drawings use a few dozen vector primitives.
 
-## Illustration and delivery
+## Checks
 
-The same cup, watch and synth ring resolve into an ordered gallery from three slightly displaced printing plates. Their captions identify the examples in text. Reuse the routes' vector geometry and a bounded CPU render, no repeating loop. A few short paths leave an ink signature. Keep real actions outside the art. Start with layout, metadata and reusable graphics, build comparison and local brief tools, then add motion, inspect production builds and deploy a verified commit to Vercel.
+Check desktop, tablet and phone layout, non-GPU rendering, keyboard focus, clipboard rejection, cross-route cleanup, and the full scroll sequence including reverse. Verify Open Graph art, build, production URLs and the accessibility scan before handoff.

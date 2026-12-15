@@ -92,9 +92,16 @@ const steel = ["#210f02", "#ffefb7", "#edb574", "#87562a", "#fee1af", "#fff2cd",
 export default function Watch({
   finish = 0,
   angle = 23,
+  secondaryReflection = true,
   objectId,
   className,
-}: { finish?: number; angle?: number; objectId?: string; className?: string } = {}) {
+}: {
+  finish?: number;
+  angle?: number;
+  secondaryReflection?: boolean;
+  objectId?: string;
+  className?: string;
+} = {}) {
   const id = "mt" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const color = finishes[finish] ?? finishes[0];
   const paint = (name: string) => `url(#${id}${name})`;
@@ -179,6 +186,16 @@ export default function Watch({
           <stop offset=".39" stopColor="#fff" stopOpacity="0" />
           <stop offset=".78" stopColor="#fff" stopOpacity="0" />
           <stop offset="1" stopColor="#ffedc7" stopOpacity=".07" />
+        </linearGradient>
+        <clipPath id={id + "crystal"}>
+          <circle r="233" />
+        </clipPath>
+        <linearGradient id={id + "sweep"} x1="0" y1=".25" x2="1" y2=".75">
+          <stop stopColor="#fff8cd" stopOpacity="0" />
+          <stop offset=".28" stopColor="#fff8cd" stopOpacity=".05" />
+          <stop offset=".56" stopColor="#fff8cd" stopOpacity=".41" />
+          <stop offset=".72" stopColor="#fffeed" stopOpacity=".08" />
+          <stop offset="1" stopColor="#fffeed" stopOpacity="0" />
         </linearGradient>
         <pattern id={id + "grain"} width="5" height="6" patternUnits="userSpaceOnUse">
           <path d="M.3 0v6m2.3-6v6m1.1-6v6" stroke="#371503" strokeOpacity=".22" strokeWidth=".65" />
@@ -317,8 +334,11 @@ export default function Watch({
         <circle r="245" fill={rim} stroke={shine} strokeWidth="2" />
         <circle r="240" fill={paint("black")} stroke={metal} strokeWidth="2.6" />
         <circle r="235" fill={metal} stroke="#301903" strokeWidth="1.8" />
-        <circle r="231" fill={color.base} stroke={rim} strokeWidth="3" />
+        <circle data-base="" r="231" fill={color.base} stroke={rim} strokeWidth="3" />
         <circle r="231" fill={paint("sun")} />
+        {secondaryReflection && (
+          <circle r="231" fill={paint("sun")} transform="rotate(-55)" opacity=".27" />
+        )}
         {step(36).map((i) => (
           <use key={i} href={ref("rays")} transform={`rotate(${i * 10})`} />
         ))}
@@ -350,17 +370,38 @@ export default function Watch({
             AUTOMATIQUE
           </text>
         </g>
-        <use href={ref("hand")} transform="rotate(-56) scale(1.3 .7)" />
-        <use href={ref("hand")} transform="rotate(48)" />
-        <g transform="rotate(218)">
-          <path d="M0-214V66" stroke="#ffdf9f" strokeWidth="1.55" />
-          <path d="M-1 26H1L3 74H-3Z" fill={metal} />
-          <circle r="5" cy="-179" stroke="#ffd995" fill={color.base} strokeWidth="1.3" />
+        <g data-hour="">
+          <use href={ref("hand")} transform="rotate(-56) scale(1.3 .7)" />
+        </g>
+        <g data-minute="">
+          <use href={ref("hand")} transform="rotate(48)" />
+        </g>
+        <g data-second="">
+          <g transform="rotate(218)">
+            <path d="M0-214V66" stroke="#ffdf9f" strokeWidth="1.55" />
+            <path d="M-1 26H1L3 74H-3Z" fill={metal} />
+            <circle r="5" cy="-179" stroke="#ffd995" fill={color.base} strokeWidth="1.3" />
+          </g>
         </g>
         <circle r="12" fill={metal} stroke="#321609" strokeWidth="1" />
         <circle r="8.5" fill={shine} stroke="#fff0c4" strokeWidth="1.4" />
         <circle r="4" fill="#29180c" stroke="#ffdfa4" strokeWidth="1" />
         <circle r="232" fill={paint("glass")} />
+        <path
+          d="M-227 -16 A228 228 0 0 1 -49 -222"
+          stroke="#fffadd"
+          strokeOpacity=".64"
+          strokeWidth="1.2"
+        />
+        <path d="M224 39 A228 228 0 0 1 81 213" stroke="#ffebba" strokeOpacity=".35" strokeWidth="1.5" />
+        {objectId && (
+          <g clipPath={paint("crystal")}>
+            <g data-reflection="" opacity="0">
+              <path d="M-8-246H217L-52 246H-277Z" fill={paint("sweep")} />
+              <path d="M236-246H250L-19 246H-33Z" fill="#fffcef" opacity=".08" />
+            </g>
+          </g>
+        )}
       </g>
     </svg>
   );

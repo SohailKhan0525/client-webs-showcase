@@ -1,14 +1,27 @@
 # Phase verification
 
-Tested 15 December 2026 in Chromium 158 through Python Playwright against the Next.js development server at /phase. Browser screenshots were inspected temporarily and removed. These notes record the measured states.
+Tested 15 December 2026 in Chromium 158 through Python Playwright against the Next.js development server at /phase. Temporary browser screenshots were inspected during QA. These notes record the measured states.
 
-## Layout and navigation
+## Second edition
+
+On 15 December 2026 the second edition was tested locally in Playwright Chromium 158 on /phase with SwiftShader WebGL2 and a separate software fallback run.
+
+- Checked the hero, full-page composition and export panel at widths from 320 through 1440 px. No page overflow was seen on phone, tablet or desktop. The hero switches to stacked art on narrow screens and the sequencer uses two rows of eight steps. The audio panel and vinyl graphic fit at 320 px.
+- The live 18,432-vertex mesh entered, settled and stopped drawing. Two samples 550 ms apart both showed 39 draws. Pointer movement took the count to 52. No AudioContext had been created at rest.
+- The first playback check registered 52 spectrum reads, a peak of 171 on a byte scale and 82 cumulative draws. The reflective ring and bars both changed during playback. Next preset selected Cascade, Stop ended playback, and a MutationObserver recorded the K / C5 key activation and release. The step grid reacted to ArrowDown and Enter. Clearing notes disabled download. Reset, square wave and 129 BPM produced a stereo 44.1 kHz 16-bit file with 164,093 frames and a nonzero sample signal.
+- The mobile menu focused Sounds. Escape closed it. Leaving through All sites closed the audio context. Axe-core found no violations at widths of 1366, 390 and 320 px. No focus targets were inside illustration containers. These checks do not establish conformance across browsers or hardware.
+- With WebGL2 deliberately unavailable, a 1152 px software canvas rendered on desktop and the live spectrum still responded to playback on a phone viewport. Three-dimensional deformation and pointer reaction require WebGL2.
+- TypeScript passed locally. No physical listening test was performed.
+
+## Initial edition observations
+
+### Layout and navigation
 
 The browser reported document widths equal to viewport widths at 1440 × 900, 768 × 1000, 390 × 844 and 320 × 660. The desktop and tablet hero kept the instrument and chrome ring side by side. On phones the artwork moved below the actions and the step editor split into two groups of eight columns. Resizing re-rendered the worker canvas. At 1440 the ring was drawn at 1216 × 1216 pixels. No hydration messages or browser errors were observed.
 
 The mobile menu moved focus to Sounds. Escape closed the menu and returned focus to its trigger. Studio navigated to the keyboard below the sticky header. The first guide disclosure opened. No interactive descendants were found in marked illustrations. With JavaScript disabled the headline, portfolio route and LinkedIn link remained available. Playing and exporting require JavaScript and Web Audio.
 
-## Motion evidence
+### Motion evidence
 
 At 1440 × 900, computed transforms and SVG offsets were sampled on arrival, at intermediate scroll positions and after settlement.
 
@@ -23,9 +36,9 @@ At 1440 × 900, computed transforms and SVG offsets were sampled on arrival, at 
 | Export | Divider grew from 0 through 0.366 to full width. |
 | Guide | Rules progressed from scale 0 through 0.281 and 0.487 to 1. |
 
-Reduced motion removed the ring and spectrum transforms and restored the complete trace. After a client navigation to the portfolio and back there was one sculpture canvas, zero active audio contexts, and the spectrum still scrubbed from 0.18 to 0.583. The trigger registry was not exposed globally.
+After a client navigation to the portfolio and back there was one sculpture canvas, zero active audio contexts, and the spectrum still scrubbed from 0.18 to 0.583. The trigger registry was not exposed globally.
 
-## Audio and controls
+### Audio and controls
 
 There was no active AudioContext on load. Playing advanced the current step from 02 to 04, the next preset changed to Cascade, and stopping removed the current step. A focused K press lit C5. ArrowUp and Enter activated step 1 at C5. Clearing disabled the download button, and reset restored it. Selecting a square wave and advancing the tempo to 129 generated a valid WAV with 164093 frames, 44.1 kHz, 16-bit stereo. Navigating away while playing closed the audio context.
 
