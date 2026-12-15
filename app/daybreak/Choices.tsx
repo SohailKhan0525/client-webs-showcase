@@ -4,12 +4,27 @@ import {
   createContext,
   useContext,
   useEffect,
+  useEffectEvent,
   useRef,
   useState,
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { ArrowUpRight, ChevronRight, Copy, Minus, Plus, Printer } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  ChevronRight,
+  Copy,
+  Minus,
+  Plus,
+  Printer,
+  Coffee,
+  Snowflake,
+  Pause,
+  Play,
+  RotateCcw,
+  Ban,
+} from "lucide-react";
 import { Sunny, Drink, Dripper, Baked } from "./Art";
 import style from "./daybreak.module.css";
 
@@ -226,18 +241,30 @@ export function HousePick() {
 }
 
 function Options({
+  segmented = false,
   label,
   options,
   current,
   onSelect,
 }: {
+  segmented?: boolean;
   label: string;
   options: string[];
   current: string;
   onSelect: (option: string) => void;
 }) {
   return (
-    <div role="group" aria-label={label} className={style.options}>
+    <div
+      role="group"
+      aria-label={label}
+      className={style.options}
+      data-segmented={segmented}
+      style={
+        segmented
+          ? ({ "--choices": options.length, "--chosen": options.indexOf(current) } as CSSProperties)
+          : undefined
+      }
+    >
       {options.map((option) => (
         <button
           type="button"
@@ -245,6 +272,8 @@ function Options({
           aria-pressed={option === current}
           onClick={() => onSelect(option)}
         >
+          {option === "Hot" && <Coffee size={17} aria-hidden />}
+          {option === "Iced" && <Snowflake size={17} aria-hidden />}
           {option}
         </button>
       ))}
@@ -264,6 +293,7 @@ export function Menu() {
             The menu<span>.</span>
           </h2>
           <Options
+            segmented
             label="Filter drinks"
             options={["All", "Hot", "Iced"]}
             current={filter}
@@ -338,6 +368,7 @@ export function Match() {
           <div className={style.config}>
             <h3>Temperature</h3>
             <Options
+              segmented
               label="Drink temperature"
               options={["Hot", "Iced"]}
               current={temp}
@@ -351,17 +382,23 @@ export function Match() {
               onSelect={(n) => switchDrink(n, temp)}
             />
             <h3>Bakery pairing</h3>
-            <Options
-              label="Bakery pairing"
-              options={["None", ...bakes.map((b) => b.short)]}
-              current={pastry?.short ?? "None"}
-              onSelect={(label) =>
-                choose(
-                  selected,
-                  bakes.find((b) => b.short === label),
-                )
-              }
-            />
+            <div className={style.pairing} role="group" aria-label="Bakery pairing">
+              {[undefined, ...bakes].map((bake) => (
+                <button
+                  type="button"
+                  key={bake?.kind ?? "plain"}
+                  aria-pressed={bake === pastry}
+                  onClick={() => choose(selected, bake)}
+                >
+                  <span aria-hidden="true">
+                    {bake ? <Baked kind={bake.kind} /> : <Ban size={25} aria-hidden />}
+                  </span>
+                  <b>{bake?.short ?? "None"}</b>
+                  <small>{bake ? "+₹" + bake.price : "₹0"}</small>
+                  <Check size={14} aria-hidden />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
         <div className={style.ticketStack}>
@@ -422,8 +459,96 @@ export function Match() {
   );
 }
 
+const bloomMs = 30_000;
+function BloomTimer({ step, begin, finish }: { step: number; begin: () => void; finish: () => void }) {
+  const [deadline, setDeadline] = useState<number | null>(null);
+  const [remaining, setRemaining] = useState(bloomMs);
+  const complete = useEffectEvent(finish);
+  useEffect(() => {
+    if (step !== 1) {
+      setDeadline(null);
+      setRemaining(step > 1 ? 0 : bloomMs);
+      return;
+    }
+    if (deadline === null) return;
+    const tick = () => {
+      const left = Math.max(0, deadline - Date.now());
+      setRemaining(left);
+      if (!left) {
+        setDeadline(null);
+        complete();
+      }
+    };
+    const id = window.setInterval(tick, 100);
+    return () => window.clearInterval(id);
+  }, [deadline, step]);
+  const running = deadline !== null;
+  const seconds = Math.ceil(remaining / 1000);
+  return (
+    <div className={style.timer}>
+      <button
+        type="button"
+        onClick={() => {
+          if (running) {
+            setRemaining(Math.max(0, deadline - Date.now()));
+            setDeadline(null);
+          } else {
+            begin();
+            const duration = remaining || bloomMs;
+            setRemaining(duration);
+            setDeadline(Date.now() + duration);
+          }
+        }}
+      >
+        {running ? <Pause size={15} aria-hidden /> : <Play size={15} aria-hidden />}
+        {running
+          ? "Pause"
+          : remaining === 0
+            ? "Bloom again"
+            : remaining === bloomMs
+              ? "Time the bloom"
+              : "Resume"}
+      </button>
+      <div className={style.clock}>
+        <span role="timer" aria-label="Bloom time left">
+          0:{String(seconds).padStart(2, "0")}
+        </span>
+        <div>
+          <i style={{ transform: "scaleX(" + (1 - remaining / bloomMs) + ")" }} />
+        </div>
+      </div>
+      <button
+        type="button"
+        disabled={remaining === bloomMs && !running}
+        aria-label="Reset bloom timer"
+        onClick={() => {
+          setDeadline(null);
+          setRemaining(bloomMs);
+          begin();
+        }}
+      >
+        <RotateCcw size={17} aria-hidden />
+      </button>
+    </div>
+  );
+}
+
 export function Recipe() {
   const [cups, setCups] = useState(1);
+  const [step, setStep] = useState(0);
+  function mark(index: number) {
+    return (
+      <button
+        data-step=""
+        type="button"
+        aria-current={index === step ? "step" : undefined}
+        aria-label={index < step ? "Revisit step " + (index + 1) : "Complete step " + (index + 1)}
+        onClick={() => setStep(index < step ? index : index + 1)}
+      >
+        {index < step ? <Check size={19} aria-hidden /> : index + 1}
+      </button>
+    );
+  }
   return (
     <section className={style.brew} id="brew" aria-labelledby="brew-title">
       <div className={style.frame}>
@@ -453,33 +578,115 @@ export function Recipe() {
             <b>{240 * cups} g</b> water
           </div>
         </div>
-        <ol className={style.steps} aria-live="polite" aria-atomic="true">
-          <li>
-            <span data-step="">1</span>
-            <h3>Rinse and grind</h3>
-            <p>
-              Rinse a paper filter in your dripper with hot water. Discard the rinse and add {15 * cups} g
-              of medium-ground coffee.
-            </p>
-          </li>
-          <li>
-            <span data-step="">2</span>
-            <h3>Let it bloom</h3>
-            <p>
-              Pour {45 * cups} g of hot water slowly over the grounds. Wait 30 seconds for the bubbles to
-              settle.
-            </p>
-          </li>
-          <li>
-            <span data-step="">3</span>
-            <h3>Pour in circles</h3>
-            <p>
-              Add water in small, steady circles until the scale reads {240 * cups} g in total. Let it
-              drain, then give it a swirl.
-            </p>
-          </li>
-        </ol>
+        <div>
+          <ol className={style.steps}>
+            <li data-done={step > 0}>
+              {mark(0)}
+              <h3>Rinse and grind</h3>
+              <p>
+                Rinse a paper filter in your dripper with hot water. Discard the rinse and add {15 * cups} g
+                of medium-ground coffee.
+              </p>
+            </li>
+            <li data-done={step > 1}>
+              {mark(1)}
+              <h3>Let it bloom</h3>
+              <p>
+                Pour {45 * cups} g of hot water slowly over the grounds. Wait 30 seconds for the bubbles to
+                settle.
+              </p>
+              <BloomTimer step={step} begin={() => setStep(1)} finish={() => setStep(2)} />
+            </li>
+            <li data-done={step > 2}>
+              {mark(2)}
+              <h3>Pour in circles</h3>
+              <p>
+                Add water in small, steady circles until the scale reads {240 * cups} g in total. Let it
+                drain, then give it a swirl.
+              </p>
+            </li>
+          </ol>
+          <div className={style.brewActions}>
+            <button type="button" className={style.button} onClick={() => setStep((s) => (s + 1) % 4)}>
+              {["Ready to bloom", "Bloom complete", "Finish brew", "Brew again"][step]}
+              {step === 3 ? <RotateCcw size={16} aria-hidden /> : <Check size={17} aria-hidden />}
+            </button>
+            <span role="status">{step === 3 ? "Enjoy your coffee!" : "Step " + (step + 1) + " of 3"}</span>
+          </div>
+        </div>
       </div>
     </section>
+  );
+}
+
+const questions = [
+  [
+    "How do I make a creamier iced coffee?",
+    "Use a little less ice and swap some of the milk for full-fat oat milk. Shake the milk in a closed jar before pouring for a foamy finish.",
+  ],
+  [
+    "Can I make the spritz less sweet?",
+    "Swap half of the orange soda for sparkling water and squeeze a wedge of fresh orange over the ice.",
+  ],
+  [
+    "What if I don’t have a pour-over dripper?",
+    "Try a French press using the same amounts of coffee and water. Grind the beans a little coarser, steep for four minutes and press slowly.",
+  ],
+  [
+    "Why does my coffee taste bitter?",
+    "Try grinding a little coarser so water spends less time with the coffee. Keep the amount of coffee and water the same while you test.",
+  ],
+];
+
+const ticketQuestions = [
+  [
+    "Can I order from this café?",
+    "Daybreak is a design concept. The ticket is a keepsake you can share or print. No order or payment goes through.",
+  ],
+  [
+    "How do I save my drink?",
+    "Choose a drink, then select Copy link beneath your ticket. Save the link and open it again to bring back your combination.",
+  ],
+  [
+    "Can I skip the pastry?",
+    "Choose None under Bakery pairing to keep just the drink on the ticket. Its price updates as soon as you make your choice.",
+  ],
+  [
+    "Can I share a pairing?",
+    "Yes. Pick a pairing in the bakery section, then send a friend the ticket link. They can try other combinations on their own copy.",
+  ],
+];
+
+export function CoffeeQuestions() {
+  const [topic, setTopic] = useState("Brewing");
+  return (
+    <div className={style.frame}>
+      <div>
+        <h2 id="questions-title">
+          Coffee Q&amp;A<span>.</span>
+        </h2>
+        <Options
+          label="Question topic"
+          segmented
+          options={["Brewing", "Tickets"]}
+          current={topic}
+          onSelect={setTopic}
+        />
+      </div>
+      <div>
+        {(topic === "Brewing" ? questions : ticketQuestions).map(([q, a], i) => (
+          <div key={i}>
+            <div data-faq-rule="" className={style.rule} />
+            <details key={q} name="coffee-questions">
+              <summary>
+                {q}
+                <Plus size={23} aria-hidden />
+              </summary>
+              <p>{a}</p>
+            </details>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

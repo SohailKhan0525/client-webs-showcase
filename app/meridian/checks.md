@@ -32,3 +32,12 @@ During a desktop run, the script sampled computed matrices through a complete ve
 - Choosing Bordeaux in the dialog set the query to `?dial=wine`. The second loupe control showed The crown. Reopening the comparison from Finishes kept Bordeaux on the left.
 - Reviewed the new desktop cover, aligned split dials, small-screen control spacing, brushed gold details and final signature. Local inspection images include /tmp/m3-final.png, /tmp/m3-dialog-final.png, /tmp/m3-dialog390-final.png and /tmp/m3-foot.png. No inspection images are bundled with the application.
 - Choosing the opposite finish swapped the pair without duplication. Copying the confirmed choice produced the local URL ending in `?dial=wine`. Reloading restored Solstice Bordeaux. At 1330 × 820 the Finishes navigation item acquired the location marker and its target aligned 90 px from the top below the header. The refined hero watch had 332 SVG descendants. See /tmp/m3-mobile.png and /tmp/m3-bordeaux.png.
+
+## Daylight and moonlight verification, 15 December 2026
+
+- Ran the route in Chromium at 1440 × 900, 768 × 910, 390 × 844 and 320 × 690. Each document fit its viewport. Axe-core reported zero violations on the page and comparison dialog at all four widths and in separate scans of the night portrait and open mobile menu.
+- A narrow-screen layout check caught a grid collision. After assigning the portrait and controls explicit positions, checked the corrected layout on both phones and the tablet.
+- ArrowRight changed Daylight to Night and the luminous layer reached full opacity. Tapping Daylight returned to the daytime view. Escape dismissed the mobile menu, and opening it again and tapping Fit guide navigated to `?dial=wine#fit`.
+- Home set the comparison to 0%. Choosing Bordeaux set `?dial=wine`. The loupe tabs cycled from sunburst to crown to bracelet and back, with Home and End reaching the first and last tabs. ArrowRight moved the finish selection from Ocean to Bordeaux. Copying produced the colour-specific URL and reloading restored Solstice Bordeaux.
+- Entering 44, 80 and 63 mm produced 86%, 48% and 60% coverage. An out-of-range 99 mm reverted to 63 mm. ArrowLeft on the slider then updated the field to 62 mm.
+- Temporary review captures included /tmp/m4-sm.png, /tmp/m4-night-sm.png, /tmp/m4-night390.png, /tmp/m4-menu.png and /tmp/m4-fit390.png. Touch checks used emulation. Physical devices and Safari remain unverified.

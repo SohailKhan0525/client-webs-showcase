@@ -497,3 +497,51 @@ export function Dripper() {
     </svg>
   );
 }
+
+/** Tilt the screen of dots so the warm ridge fades into the paper sky. */
+export function CoffeeHorizon({ edition }: { edition: "opening" | "closing" }) {
+  const id = "press-" + edition;
+  return (
+    <svg
+      aria-hidden="true"
+      data-illustration="daybreak-horizon"
+      viewBox="0 0 1440 340"
+      preserveAspectRatio="none"
+      width="100%"
+      height="100%"
+    >
+      <defs>
+        {[1, 1.8, 2.45].map((radius, i) => (
+          <pattern
+            key={i}
+            id={id + i}
+            width="7"
+            height="7"
+            patternTransform="rotate(-23)"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle cx="3.5" cy="3.5" r={radius} fill="#ee651b" />
+          </pattern>
+        ))}
+      </defs>
+      <g data-horizon="">
+        <path
+          d="M0 72C223 257 400 115 611 155S849 345 1062 215S1266 192 1440 8V340H0Z"
+          opacity=".74"
+          fill={`url(#${id}0)`}
+        />
+        <path
+          d="M0 128C245 287 386 157 607 195S869 366 1071 237S1282 237 1440 61V340H0Z"
+          opacity=".46"
+          fill={`url(#${id}1)`}
+        />
+        <path
+          d="M0 173C183 312 427 185 613 228S877 394 1103 257S1340 222 1440 113V340H0Z"
+          opacity=".38"
+          fill={`url(#${id}2)`}
+        />
+        <path d="M0 239C238 367 383 223 578 262S939 383 1133 284S1367 266 1440 185V340H0Z" fill="#ffb147" />
+      </g>
+    </svg>
+  );
+}

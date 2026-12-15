@@ -140,18 +140,20 @@ const vertex = `
   attribute float ao, edge;
   uniform mat3 model;
   varying vec3 n;
-  varying float light, side;
+  varying float light, side, wave;
   void main() {
     vec3 p = model * pos;
     n=model*normal;
     light=ao*(.978+.045*p.z);
     side=edge;
+    wave=clamp(.5+.09*p.x+.05*p.y+.04*pos.z,0.,1.);
     gl_Position=vec4((p.xy+vec2(0.,.13))*.249,-p.z*.20,1.);
   }`;
 const fragment = `
   precision highp float;
   varying vec3 n;
-  varying float light,side;
+  varying float light, side, wave;
+  uniform float finish;
   uniform sampler2D room;
   void main() {
     vec3 dir = normalize(n);
@@ -163,7 +165,16 @@ const fragment = `
     float groove = pow(.5+.5*cos(side*107.), 7.)*(1.-line);
     color *= 1.-groove*.5;
     color += vec3(.32,.45,.58)*pow(.5+.5*cos(abs(side)*107.+1.38), 6.)*(1.-line);
-    gl_FragColor=vec4(color*light,1.);
+    // An oblique band of light moves with the surface. Preserve specular
+    // highlights instead of tinting the whites of the studio lights.
+    vec3 jade=vec3(color.r*.98, color.b*.99, color.g*.36+color.b*.64);
+    vec3 rose=vec3(color.b*1.06, color.g*.60+color.b*.39, color.r*.27+color.b*.66);
+    float phase=finish-wave*.56;
+    vec3 metal=mix(color,jade,smoothstep(0.,.44,phase));
+    metal=mix(metal,rose,smoothstep(1.,1.44,phase));
+    metal=mix(metal,color,smoothstep(2.,2.44,phase));
+    float streak=(1.-smoothstep(0.,.16,abs(fract(phase)-.22)))*step(0.,phase)*step(phase,2.99);
+    gl_FragColor=vec4((metal+vec3(.17,.16,.12)*streak*streak)*light,1.);
   }`;
 
 // The GPU draws the entire sculpture with one indexed call per changed pose.
@@ -218,11 +229,13 @@ export function ribbonRenderer(canvas: HTMLCanvasElement) {
   }
   gl.enable(gl.DEPTH_TEST);
   const matrix = gl.getUniformLocation(program, "model");
+  const finish = gl.getUniformLocation(program, "finish");
   return {
-    draw(view: Vec) {
+    draw(view: Vec, travel = 0) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniformMatrix3fv(matrix, false, rotate(view));
+      gl.uniform1f(finish, travel);
       gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
     },
     dispose() {

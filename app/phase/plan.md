@@ -48,3 +48,18 @@ Keep a single synth and an uninterrupted loop when the listener opens a larger v
 | [MotionSites](https://motionsites.ai/) | Separate the 3D listening experience from the editing controls, using a simple immersive view. |
 
 Retain the existing eight section timelines. Add entrance strokes over 2.4 seconds, playback progress through the sixteen-step pattern, illuminated playback on the mixer and a compact keyboard guide. Animate the dialog's dial and transport into position on entry. Test desktop, tablet and touch-size composition, Escape and focus return, silent entry, real waveform, shared playback, tempo edits and export. Keep real buttons outside the visualizations. Idle artwork settles without a repeating loop.
+
+## Studio lights edition
+
+Review [designs.here’s component source](https://github.com/designs-here/designs.here/blob/main/src/data/designs.ts) and [the background recipes](https://github.com/designs-here/designs.here/blob/main/src/data/backgrounds.ts). Adapt their public patterns to a real browser instrument. Keep every new control outside the artwork.
+
+| Designs.here slugs | Phase treatment |
+| --- | --- |
+| horizon-grid, dither-button | Light a receding stage beneath the reflective instrument and bring it into focus over 1.85 s in the entrance timeline. A halftone edge sweeps away from the main play and download buttons. |
+| status-island, dot-matrix | On playback, expand the header stop control with a 5 × 5 pattern showing recent pitches. Collapse the plate when playback stops. |
+| ridgelines | Give the sound bank three layered landscapes shaped by the selected melodic intervals. The spectrum timeline raises them as the visitor approaches. |
+| key-chip, toggle, progress-bar | Put physical shortcut keys above each key name. Let people switch from playing freely to writing notes into the grid, one note or rest per press. Mark progress through the sixteen steps, allow undoing the take and keep the result when writing ends. |
+| slider, segmented-control | Build tactile numbered faders with a fine scale. Use a segmented set of native radios with waveform icons to switch oscillator shapes with a click or arrow keys. |
+| accordion, footer-glow | Reveal each help answer beneath a turning chevron. Finish in a low wash of the chosen sound colour and link to the portfolio owner on LinkedIn. |
+
+Eliminate idle motion. Check the stage at phone, tablet and wide widths, plus the listening room and the writing flow. Test writing repeated notes, rests, undo, changing sounds and resetting the grid. Confirm audio remains opt-in and the downloadable WAV matches the chosen tempo.

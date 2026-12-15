@@ -16,7 +16,7 @@ export default function Knot() {
       const surface = el.querySelector("canvas")!;
       const fallback = el.querySelector<HTMLCanvasElement>("[data-backup]")!;
       const parent = el.closest("section")!;
-      const pose = { x: 0, y: 0, scroll: 0, enter: 1 };
+      const pose = { x: 0, y: 0, scroll: 0, enter: 1, finish: 0, turn: 0 };
       const orbit = el.querySelector<HTMLDivElement>("[data-orbit]")!;
       let frame = 0,
         active = true,
@@ -35,11 +35,18 @@ export default function Knot() {
         if (gpu) {
           const size = scale();
           if (size && surface.width !== size) surface.width = surface.height = size;
-          gpu.draw([
-            initialView[0] - pose.y * 0.29 - pose.enter * 0.26,
-            initialView[1] + pose.x * 0.32 + pose.scroll * 0.57 + pose.enter * 0.65,
-            initialView[2] - 0.4 * pose.scroll + pose.enter * 0.64,
-          ]);
+          gpu.draw(
+            [
+              initialView[0] - pose.y * 0.29 - pose.enter * 0.26 + Math.sin(pose.turn) * 0.21,
+              initialView[1] +
+                pose.x * 0.32 +
+                pose.scroll * 0.57 +
+                pose.enter * 0.65 +
+                Math.sin(pose.turn * 0.5) * 0.38,
+              initialView[2] - 0.4 * pose.scroll + pose.enter * 0.64 + Math.sin(pose.turn) * 0.29,
+            ],
+            pose.finish,
+          );
           reveal();
         } else {
           fallback.style.transform =
@@ -48,7 +55,7 @@ export default function Knot() {
             "deg) rotateY(" +
             12 * pose.x +
             "deg) rotate(" +
-            (pose.enter * 31 - 20 * pose.scroll) +
+            (pose.enter * 31 - 20 * pose.scroll + Math.sin(pose.turn) * 18) +
             "deg)";
         }
         orbit.style.transform =
@@ -57,7 +64,7 @@ export default function Knot() {
           "px," +
           -18 * pose.y +
           "px,0) rotate(" +
-          (-pose.scroll * 15 + pose.enter * 16) +
+          (-pose.scroll * 15 + pose.enter * 16 + Math.sin(pose.turn) * 17) +
           "deg)";
       };
       const request = () => {
@@ -99,14 +106,43 @@ export default function Knot() {
         backup();
       }
       surface.addEventListener("webglcontextlost", lost);
+      // A single pass on arrival. Returning from another section replays
+      // the finishes, while a tab switch pauses at the current position.
+      const polish = gsap.timeline({ paused: true });
+      const metal = (name: string) => {
+        parent.dataset.metal = name;
+      };
+      polish
+        .set(pose, { finish: 0, turn: 0 })
+        .call(() => metal("sapphire"))
+        .to(pose, { finish: 1, duration: 1.04, ease: "sine.inOut", onUpdate: request }, 0.64)
+        .call(() => metal("jade"), [], 0.79)
+        .to(pose, { finish: 2, duration: 1.1, ease: "sine.inOut", onUpdate: request }, 2.08)
+        .call(() => metal("rose-gold"), [], 2.24)
+        .to(pose, { finish: 3, duration: 1.16, ease: "sine.inOut", onUpdate: request }, 3.64)
+        .call(() => metal("sapphire"), [], 3.79)
+        .to(pose, { turn: Math.PI * 2, duration: 4.8, ease: "sine.inOut", onUpdate: request }, 0);
+      let replay = true;
+      function sync() {
+        if (!active || document.hidden) {
+          polish.pause();
+          return;
+        }
+        if (replay) {
+          replay = false;
+          polish.restart();
+        } else if (polish.progress() < 1) polish.resume();
+        request();
+      }
       const visible = new IntersectionObserver(([entry]) => {
         active = entry.isIntersecting;
-        if (active) request();
+        if (!active) replay = true;
+        sync();
       });
       visible.observe(el);
       const resizer = new ResizeObserver(request);
       resizer.observe(el);
-      document.addEventListener("visibilitychange", request);
+      document.addEventListener("visibilitychange", sync);
       const x = gsap.quickTo(pose, "x", { duration: 0.95, ease: "power3.out", onUpdate: request });
       const y = gsap.quickTo(pose, "y", { duration: 0.95, ease: "power3.out", onUpdate: request });
       function move(e: PointerEvent) {
@@ -140,11 +176,12 @@ export default function Knot() {
       return () => {
         cancelAnimationFrame(frame);
         gpu?.dispose();
+        delete parent.dataset.metal;
         worker?.terminate();
         resizer.disconnect();
         visible.disconnect();
         surface.removeEventListener("webglcontextlost", lost);
-        document.removeEventListener("visibilitychange", request);
+        document.removeEventListener("visibilitychange", sync);
         parent.removeEventListener("pointermove", move);
         parent.removeEventListener("pointerleave", reset);
       };
@@ -157,7 +194,7 @@ export default function Knot() {
       ref={box}
       data-illustration="ribbon"
       role="img"
-      aria-label="A single polished metallic ribbon folds into three interlocking loops."
+      aria-label="A polished ribbon with three interlocking loops shifts from sapphire to jade to rose gold and back."
     >
       <div className={s.shadow} />
       <div className={s.knot} data-knot="">

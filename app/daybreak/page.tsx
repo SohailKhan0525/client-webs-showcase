@@ -1,11 +1,23 @@
 import { sharePage } from "../metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, ArrowUp, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import "@fontsource-variable/fraunces/full.css";
 import Cup from "./Cup";
-import { Morning, Soda, RoastBag, Sunrise, Checks, Hills, CoffeeSeal, Bean, Stars } from "./Art";
-import { Menu, Match, Recipe, Pastries, TicketProvider, HousePick } from "./Choices";
+import {
+  CoffeeHorizon,
+  Morning,
+  Soda,
+  RoastBag,
+  Sunrise,
+  Checks,
+  Hills,
+  CoffeeSeal,
+  Bean,
+  Stars,
+} from "./Art";
+import { Menu, Match, Recipe, Pastries, TicketProvider, HousePick, CoffeeQuestions } from "./Choices";
+import CafeNav from "./CafeNav";
 import Choreography from "./Choreography";
 import { linkedin } from "../shared";
 import style from "./daybreak.module.css";
@@ -16,25 +28,6 @@ export const metadata: Metadata = sharePage(
   "Explore a sunny café menu, find a drink that fits your taste, and make a pour-over at home. An interactive concept by Mohd Zaheer Uddin.",
   "Daybreak Coffee and a walking takeaway cup in red sneakers",
 );
-
-const questions = [
-  [
-    "How do I make a creamier iced coffee?",
-    "Use a little less ice and swap some of the milk for full-fat oat milk. Shake the milk in a closed jar before pouring for a foamy finish.",
-  ],
-  [
-    "Can I make the spritz less sweet?",
-    "Swap half of the orange soda for sparkling water and squeeze a wedge of fresh orange over the ice.",
-  ],
-  [
-    "What if I don’t have a pour-over dripper?",
-    "Try a French press using the same amounts of coffee and water. Grind the beans a little coarser, steep for four minutes and press slowly.",
-  ],
-  [
-    "Why does my coffee taste bitter?",
-    "Try grinding a little coarser so water spends less time with the coffee. Keep the amount of coffee and water the same while you test.",
-  ],
-];
 
 function Wordmark() {
   return (
@@ -50,18 +43,16 @@ export default function Daybreak() {
     <Choreography className={style.page}>
       <header className={style.header}>
         <Wordmark />
-        <nav aria-label="Daybreak">
-          <a href="#menu">Menu</a>
-          <a href="#special">House special</a>
-          <a href="#bakery">Bakery</a>
-          <a href="#brew">Brew guide</a>
-        </nav>
+        <CafeNav />
         <Link href="/" className={style.back}>
           All sites <ArrowUpRight size={18} aria-hidden />
         </Link>
       </header>
       <main>
         <section className={style.hero} id="morning" aria-labelledby="morning-title">
+          <div className={style.horizon}>
+            <CoffeeHorizon edition="opening" />
+          </div>
           <div className={style.frame}>
             <div className={style.heroContent}>
               <div className={style.morningLabel} data-label="">
@@ -193,28 +184,13 @@ export default function Daybreak() {
         </section>
         <Recipe />
         <section className={style.questions} id="questions" aria-labelledby="questions-title">
-          <div className={style.frame}>
-            <h2 id="questions-title">
-              Coffee Q&amp;A<span>.</span>
-            </h2>
-            <div>
-              {questions.map(([q, a]) => (
-                <div key={q}>
-                  <div data-faq-rule="" className={style.rule} />
-                  <details name="coffee-questions">
-                    <summary>
-                      {q}
-                      <Plus size={23} aria-hidden />
-                    </summary>
-                    <p>{a}</p>
-                  </details>
-                </div>
-              ))}
-            </div>
-          </div>
+          <CoffeeQuestions />
         </section>
       </main>
       <footer className={style.footer}>
+        <div className={style.horizon}>
+          <CoffeeHorizon edition="closing" />
+        </div>
         <div className={style.frame}>
           <div>
             <Wordmark />

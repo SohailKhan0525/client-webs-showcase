@@ -69,6 +69,7 @@ export default function Choreography({ children, className }: { children: ReactN
               { rotation: -36, transformOrigin: "50% 50%", duration: 1.7, ease: "power3.out" },
               0,
             )
+            .from("#morning [data-horizon]", { y: 74, duration: 1.25, ease: "power3.out" }, 0)
             .from("[data-shadow]", { scaleX: 0.25, transformOrigin: "50% 50%", duration: 0.8 }, 0)
             .from(
               "[data-stride]",
@@ -190,14 +191,16 @@ export default function Choreography({ children, className }: { children: ReactN
               },
               0,
             );
-          gsap.from("[data-faq-rule]", {
-            scrollTrigger: enter("questions"),
-            scaleX: 0.1,
-            transformOrigin: "right",
-            duration: 0.55,
-            stagger: 0.09,
-            ease: "power2.out",
-          });
+          gsap
+            .timeline({ scrollTrigger: enter("questions") })
+            .from("[data-faq-rule]", {
+              scaleX: 0.1,
+              transformOrigin: "right",
+              duration: 0.55,
+              stagger: 0.09,
+              ease: "power2.out",
+            })
+            .from("footer [data-horizon]", { y: 64, duration: 0.95, ease: "power3.out" }, 0.1);
           const controller = new AbortController();
           for (const element of root.current.querySelectorAll<HTMLElement>("[data-depth]")) {
             const tilt = (x = 0, y = 0) => {

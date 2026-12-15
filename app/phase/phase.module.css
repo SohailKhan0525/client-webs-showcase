@@ -394,10 +394,6 @@
   color: #0e0e18;
   font: 600 clamp(17px, 1.6vw, 24px) var(--display);
 }
-.keys span {
-  font: 500 12px var(--mono);
-  color: #59596d;
-}
 .keys button[data-active="true"],
 .keys button:active {
   background: var(--accent);
@@ -526,15 +522,13 @@
   margin: 42px 0 34px;
   color: var(--accent);
 }
-.range,
-.wave {
+.range {
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-height: 72px;
   padding: 12px 0;
 }
-.wave,
 .range span:first-child {
   display: flex;
   flex-direction: row;
@@ -545,31 +539,18 @@
 .range input {
   appearance: none;
   width: 100%;
-  height: 23px;
   margin: 5px 0 0;
   cursor: pointer;
-  background: linear-gradient(90deg, var(--accent) var(--fill), #35354b var(--fill)) center/100% 4px
-    no-repeat;
   accent-color: var(--accent);
 }
 .range input::-webkit-slider-thumb {
   appearance: none;
-  width: 16px;
-  height: 16px;
   border-radius: 50%;
   background: var(--accent);
 }
 .range span span {
   font: 400 14px var(--mono);
   color: var(--accent);
-}
-.wave select {
-  background: #151522;
-  border: 1px solid var(--line);
-  padding: 9px 13px;
-  color: var(--accent);
-  border-radius: 9px;
-  cursor: pointer;
 }
 .save {
   position: relative;
@@ -1360,9 +1341,6 @@
     0 3px var(--accent),
     0 3px 20px var(--halo);
 }
-.keys button[data-active="true"] span {
-  color: #17162b;
-}
 .column button {
   box-shadow: 0 1px 0 #ffffff10 inset;
   transition:
@@ -1553,9 +1531,6 @@
   .keys {
     padding: 6px 8px 16px;
     gap: 4px;
-  }
-  .keys span {
-    font-size: 11px;
   }
   .guideSignal {
     display: none;
@@ -2234,5 +2209,401 @@
   }
   .roomTempo output {
     font-size: 12px;
+  }
+}
+
+/* A lit floor underneath the travelling wave. */
+.heroContent {
+  position: relative;
+}
+.horizon {
+  pointer-events: none;
+  position: absolute;
+  color: var(--accent);
+  top: 65%;
+  height: 38%;
+  left: 5%;
+  width: 137%;
+  mask-image: radial-gradient(ellipse 48% 88% at 50% 34%, #000 40%, transparent 100%);
+  background: radial-gradient(ellipse 49% 46% at 50% 36%, var(--rim), transparent 92%);
+}
+.horizon::before {
+  content: "";
+  position: absolute;
+  inset: 35% 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 4%,
+    currentColor 24%,
+    #fff 48%,
+    currentColor 72%,
+    transparent 96%
+  );
+  box-shadow:
+    0 0 3px 1px var(--rim),
+    0 0 16px 6px var(--rim),
+    0 0 60px 18px var(--halo);
+}
+.horizon svg {
+  position: absolute;
+  top: 35%;
+  left: 0;
+  height: 70%;
+  opacity: 0.58;
+  mask-image: linear-gradient(transparent, #000 24%, transparent 88%);
+}
+.concert .horizon {
+  top: 57%;
+  left: -10%;
+  width: 120%;
+  height: 52%;
+}
+.pitch .primary::before,
+.save .primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #141544b0 1px, transparent 1.3px) 0 0 / 5px 5px;
+  mask-image: linear-gradient(90deg, transparent 72%, black);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.26, 1);
+}
+.pitch .primary:hover::before,
+.save .primary:hover::before {
+  transform: translateX(38%);
+}
+.phase .stop {
+  background: linear-gradient(180deg, #15152a, #090911);
+  box-shadow:
+    0 3px 8px #03030866,
+    inset 0 1px #fff2;
+  overflow: hidden;
+  animation: island 0.5s cubic-bezier(0.2, 1.15, 0.3, 1);
+}
+@keyframes island {
+  from {
+    opacity: 0;
+    transform: translateX(12px) scale(0.72);
+    filter: blur(3px);
+  }
+}
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(5, 3px);
+  gap: 1px;
+  margin-right: 4px;
+}
+.matrix i {
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 100%;
+  opacity: 0.16;
+  transform: scale(0.7);
+  transition:
+    opacity 0.22s,
+    transform 0.22s;
+}
+.matrix i[data-lit="true"] {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: 0 0 5px var(--accent);
+}
+.phase .stop svg {
+  width: 11px;
+}
+.spectrumWave svg {
+  mask-image: linear-gradient(90deg, transparent, #000 18% 82%, transparent);
+}
+.preset:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--ink) 0.71px, transparent 1px) 0 0 / 9px 9px;
+  mask-image: radial-gradient(ellipse closest-side, #000, transparent);
+  opacity: 0.28;
+}
+.keys kbd {
+  display: grid;
+  place-items: center;
+  min-width: 2em;
+  height: 2em;
+  font: 600 12px/1 var(--mono);
+  background: #fcfdff;
+  color: #34354b;
+  border-radius: 5px;
+  box-shadow:
+    0 0 0 1px #8f93af55,
+    0 2px #a1a6c4;
+  transition:
+    transform 0.16s,
+    box-shadow 0.16s;
+}
+.keys button[data-active="true"] kbd {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 1px #9698ac99;
+}
+.writeConsole {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin: 0 0 16px;
+  color: #d6d7ee;
+}
+.writeReadout {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+  min-width: 220px;
+}
+.writeReadout span {
+  min-width: 13ch;
+  color: var(--lumen);
+  font: 500 12px/1.3 var(--mono);
+}
+.writeMeter {
+  display: flex;
+  flex: 1;
+  gap: 3px;
+  align-items: center;
+}
+.writeMeter i {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: #35354e;
+  transition: background 0.2s;
+}
+.writeMeter i[data-next="true"] {
+  background: white;
+  box-shadow: 0 0 10px var(--rim);
+}
+.writeMeter i[data-filled="true"] {
+  background: var(--accent);
+}
+.phase .writeSwitch,
+.writeTools,
+.writeTools button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.phase .writeSwitch {
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 580;
+}
+.writeSwitch i {
+  display: inline-flex;
+  align-items: center;
+  width: 38px;
+  height: 23px;
+  padding: 3px;
+  border-radius: 99px;
+  background: #45465d;
+  box-shadow: 0 1px 2px #08091399 inset;
+  transition: background 0.15s;
+}
+.writeSwitch i span {
+  height: 17px;
+  width: 17px;
+  border-radius: 100%;
+  background: white;
+  box-shadow: 0 1px 2px #0005;
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.writeSwitch[aria-checked="true"] i {
+  background: var(--accent);
+}
+.writeSwitch[aria-checked="true"] i span {
+  transform: translateX(15px);
+  background: #080911;
+}
+.writeTools button {
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  min-height: 39px;
+  padding: 0 15px;
+}
+.writeTools button:enabled:hover {
+  color: var(--accent);
+  border-color: var(--rim);
+}
+.wave {
+  display: block;
+  padding: 12px 0 6px;
+  border: none;
+  min-width: 0;
+  margin: 0;
+}
+.wave legend {
+  padding: 0;
+  font-weight: 500;
+}
+.wavePick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 4px;
+  border-radius: 14px;
+  background: #161622;
+  box-shadow:
+    0 0 0 1px var(--line) inset,
+    0 3px 5px #0002 inset;
+  position: relative;
+}
+.wavePick::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 8px) / 4);
+  border-radius: 10px;
+  background: linear-gradient(155deg, var(--lumen), var(--accent));
+  box-shadow:
+    0 1px 1px #fffc inset,
+    0 2px 6px #0004;
+  transform: translateX(calc(100% * var(--position)));
+  transition: transform 0.35s cubic-bezier(0.23, 1.2, 0.3, 1);
+}
+.wavePick label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #cecfe4;
+  padding: 8px 0;
+  transition: color 0.18s;
+}
+.wavePick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.wavePick label:has(input:checked) {
+  color: #101127;
+  font-weight: 620;
+}
+.wavePick label:has(input:focus-visible) {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.range input {
+  height: 29px;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, var(--accent) var(--fill), #32334a var(--fill)) center / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, #a4a2ce4a 0px 1px, transparent 1px 2.5%) bottom / 100% 5px no-repeat;
+}
+.range input::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--accent);
+  border-width: 5px;
+}
+.range input::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  background: var(--accent);
+  border: 5px solid var(--lumen);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--halo);
+}
+.range span span {
+  font-size: 13px;
+  background: #1c1c30;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.question details[open] svg {
+  transform: rotate(180deg);
+}
+.footer {
+  background:
+    radial-gradient(ellipse 60% 110% at 48% 135%, var(--rim), var(--halo) 50%, transparent 95%),
+    linear-gradient(180deg, #080811, #0e0e1a);
+  border-radius: clamp(20px, 3vw, 48px) clamp(20px, 3vw, 48px) 0 0;
+  padding-block: 28px;
+}
+@media (max-width: 1080px) {
+  .phase .stop svg {
+    width: 14px;
+  }
+  .matrix {
+    display: none;
+  }
+  .wavePick label {
+    font-size: 12px;
+  }
+}
+@media (max-width: 850px) {
+  .writeConsole {
+    gap: 10px 15px;
+  }
+  .wavePick label {
+    font-size: 11px;
+  }
+}
+@media (max-width: 720px) {
+  .horizon {
+    left: -49%;
+    width: 198%;
+    height: min(42vw, 215px);
+    top: auto;
+    bottom: 1%;
+  }
+  .writeConsole {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px 8px;
+    margin-bottom: 20px;
+  }
+  .writeReadout {
+    grid-area: 2/1/3/3;
+  }
+  .writeReadout span {
+    font-size: 11px;
+  }
+  .writeTools {
+    gap: 5px;
+  }
+  .writeTools button {
+    font-size: 12px;
+    padding: 0 10px;
+    gap: 5px;
+  }
+  .phase .writeSwitch {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .keys kbd {
+    font-size: 11px;
+    min-width: 1.8em;
+    height: 1.8em;
+  }
+  .wavePick label {
+    font-size: 12px;
+  }
+}
+@media (max-width: 385px) {
+  .writeTools button {
+    padding-inline: 8px;
+  }
+  .keys kbd {
+    font-size: 10px;
+  }
+  .wavePick label {
+    font-size: 11px;
   }
 }

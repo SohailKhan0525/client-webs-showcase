@@ -4,10 +4,10 @@ A Next.js portfolio with three independent, interactive concept websites. Each U
 
 | Path | Experience |
 | --- | --- |
-| / | Three 3D finishes, grid and list views, pricing from ₹999 and an editable LinkedIn draft |
-| /daybreak | Animated café mascot, illustrated menu, shareable and printable ticket and brew calculator |
-| /meridian | Animated watch, loupe, draggable dial comparison, shareable finishes and fit guide |
-| /phase | Audio-reactive sculpture, playable synth, loop editor, full-screen listening room and WAV export |
+| / | Animated sapphire, jade and rose-gold ribbon, grid, carousel and list views, pricing from ₹999 and an editable LinkedIn draft |
+| /daybreak | Animated café mascot, illustrated menu, shareable and printable ticket, pour-over guide, bloom timer and brew calculator |
+| /meridian | Day and night watch lighting, loupe, draggable dial comparison, shareable finishes and fit guide |
+| /phase | Audio-reactive sculpture, playable synth, live note writing and undo, loop editor, full-screen listening room and WAV export |
 
 ## Development
 
@@ -22,7 +22,7 @@ For Vercel use the Next.js preset, repository root, npm and the package build sc
 - Phase generates sound after a user action, renders loops in the browser and stops playback on departure. It does not upload recordings.
 - The demos are original portfolio concepts. They do not accept orders, payments or reservations.
 
-See [the design plan](design-plan.md), [motion inventory](motion-manifest.json) and [test notes](verification.md). Each concept directory has its own plan and browser observations.
+See [the design plan](design-plan.md), [designs.here usage](design-sources.md), [motion inventory](motion-manifest.json) and [test notes](verification.md). Each concept directory has its own plan and browser observations.
 
 ## Dependencies
 

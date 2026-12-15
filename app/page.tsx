@@ -1,12 +1,12 @@
 import { sharePage } from "./metadata";
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight, ArrowDown, Plus, ArrowDownRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, ArrowDown, ArrowDownRight } from "lucide-react";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/instrument-sans";
 import Knot from "./Knot";
 import { Current } from "./Current";
 import { DesignSketch, BuildSketch, LaunchSketch, Flight } from "./StudioArt";
-import { Budget, Choreography, Header, Gallery, FinishPicker } from "./Portfolio";
+import { Budget, Choreography, Header, Gallery, Questions } from "./Portfolio";
 import Cup from "./daybreak/Cup";
 import Watch from "./meridian/Watch";
 import Sculpture from "./phase/Sculpture";
@@ -48,30 +48,46 @@ const steps = [
 ];
 const faqs = [
   [
+    "Pricing",
     `What do I get for ${projects[0].price}?`,
     "You supply the text, logo and any photos. I design, build and launch a mobile-friendly page with up to four sections, such as an introduction, about, services and contact. Features like the café’s interactive order builder are quoted separately.",
   ],
   [
+    "Process",
     "Are these websites client projects?",
     "These are original concepts you can try for yourself. Explore a coffee menu, change a watch dial or compose a loop. Your site will have its own design and content.",
   ],
   [
+    "Process",
     "Can we work entirely by text?",
     "Yes. We’ll use LinkedIn messages for the brief, preview links, feedback and approvals. There’s no need to schedule a call.",
   ],
   [
+    "Process",
     "How long will my website take?",
     "The time depends on how many pages you need, the interactions involved and how much of your copy and branding is ready. Tell me your target date and I’ll confirm a schedule before we start.",
   ],
   [
+    "Launch",
     "Can you use my existing branding and domain?",
     "Yes. Send a link to your current site and any brand guidelines you’d like to keep. We can connect your domain at launch. You keep control of your domain and hosting accounts.",
   ],
   [
+    "Pricing",
     "Are payments or ongoing updates included?",
     "Online checkout, third-party integrations and ongoing maintenance need their own scope. Mention what you need in your first message so I can include it in the quote.",
   ],
-];
+  [
+    "Launch",
+    "What do I receive when the site goes live?",
+    "You’ll get a link to the published website, a social preview and your project source files. I’ll send the handover details in our LinkedIn conversation.",
+  ],
+  [
+    "Process",
+    "Can I ask for changes after seeing the preview?",
+    "Yes. Open the preview on your phone or computer and message me your notes. We’ll agree on the revisions before launch and confirm any extra work in writing.",
+  ],
+] as const;
 
 export default function Home() {
   return (
@@ -83,6 +99,7 @@ export default function Home() {
       <main>
         <section id="intro" className={s.intro}>
           <div className={s.atmosphere} aria-hidden="true">
+            <div className={s.aurora} />
             <svg viewBox="0 0 1200 630" preserveAspectRatio="none" data-wind="">
               <Current id="wind" />
             </svg>
@@ -90,7 +107,7 @@ export default function Home() {
           <div className={s.frame}>
             <div className={s.introCopy}>
               <p className={s.availability} data-enter="">
-                <span />
+                <span data-status-dot="" />
                 Available for projects
               </p>
               <h1>
@@ -105,7 +122,7 @@ export default function Home() {
                 businesses and independent brands.
               </p>
               <div className={s.heroActions} data-enter="">
-                <a href="#work" className={s.button}>
+                <a href="#work" className={s.button + " " + s.ditherButton}>
                   Explore work <ArrowDown size={18} />
                 </a>
                 <a href="#pricing" className={s.smallLink}>
@@ -118,7 +135,6 @@ export default function Home() {
             </div>
             <div className={s.showpiece}>
               <Knot />
-              <FinishPicker />
             </div>
           </div>
         </section>
@@ -193,7 +209,7 @@ export default function Home() {
               </div>
               {steps.map(([title, copy], i) => (
                 <div key={title} className={s.step}>
-                  <span>0{i + 1}</span>
+                  <span data-stop="">0{i + 1}</span>
                   <div>
                     <h3>{title}</h3>
                     <p>{copy}</p>
@@ -204,26 +220,7 @@ export default function Home() {
           </div>
         </section>
         <Budget />
-        <section id="faq" className={s.faq + " " + s.block}>
-          <div className={s.frame}>
-            <h2>
-              Common <em>questions.</em>
-            </h2>
-            <div>
-              {faqs.map(([q, a]) => (
-                <details key={q}>
-                  <summary>
-                    {q}
-                    <span data-cross="">
-                      <Plus size={22} />
-                    </span>
-                  </summary>
-                  <p>{a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Questions questions={faqs} />
         <section id="contact" className={s.contact}>
           <svg viewBox="0 0 1200 630" preserveAspectRatio="none" className={s.signOff} aria-hidden="true">
             <Current id="current-footer" />
@@ -246,6 +243,11 @@ export default function Home() {
       <footer className={s.footer}>
         <div className={s.frame}>
           <Logo />
+          <nav aria-label="Footer">
+            <a href="#work">Work</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#brief">Start a project</a>
+          </nav>
           <span>© {new Date().getFullYear()} Mohd Zaheer Uddin</span>
           <a href="#top" className={s.smallLink}>
             Back to top <ArrowUp size={15} />

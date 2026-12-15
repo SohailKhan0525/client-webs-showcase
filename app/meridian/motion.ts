@@ -29,6 +29,11 @@ export function useCollectionMotion(root: RefObject<HTMLDivElement | null>) {
             .timeline({ defaults: { ease: "power3.out" } })
             .from(get("[data-intro]"), { y: small ? 9 : 20, stagger: 0.09, duration: 0.85 })
             .from(get("[data-watch]"), { scale: small ? 1.05 : 1.1, rotation: -6, duration: 1.5 }, 0)
+            .from(
+              get("[data-eclipse]"),
+              { rotation: -54, opacity: 0.08, duration: 2.2, ease: "power2.inOut" },
+              0,
+            )
             .from(get("[data-ecliptic]"), { rotation: -17, opacity: 0.12, duration: 1.7 }, 0)
             .from(get("[data-titles]"), { opacity: 0.2, y: 9, duration: 0.8 }, 0.12)
             .fromTo(

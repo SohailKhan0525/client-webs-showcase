@@ -9,14 +9,14 @@
       "sections": [
         {
           "id": "intro",
-          "purpose": "Introduce design services from ₹999 and try three colour finishes",
+          "purpose": "Show the design offer from ₹999 and the three automatic finishes",
           "selector": "#intro",
           "engine": "gsap",
           "recipe": "M049 + M025",
           "family": "3D rotation and typography",
-          "trigger": "On mount, 1.75s, followed by scrolling and pointer movement",
+          "trigger": "First arrival or re-entry after leaving the viewport. One pass in 4.8s, with scroll and pointer support.",
           "start_state": "Raised type, foreshortened ribbon and moving light paths",
-          "end_state": "Signature, grooved metal sculpture and studio light paths settle",
+          "end_state": "After jade and rose gold, the mesh returns to sapphire and stops drawing until input",
           "scroll_linked": true,
           "animation_source": "app/Knot.tsx",
           "mobile": "Stacked layout and animation scaled to viewport",
@@ -26,14 +26,14 @@
         },
         {
           "id": "work",
-          "purpose": "Compare three concepts as a grid or list",
+          "purpose": "Compare concepts as a grid, 3D carousel or list",
           "selector": "#work",
           "engine": "gsap",
           "recipe": "M010",
           "family": "assembly",
           "trigger": "Top reaches 88% viewport height",
           "start_state": "Posters 28px below resting position at 98% scale",
-          "end_state": "Three aligned full size covers with pointer-driven light and perspective",
+          "end_state": "Three settled covers, with project traversal by keyboard, swiping or arrows",
           "scroll_linked": false,
           "animation_source": "app/Portfolio.tsx",
           "mobile": "Stacked layout and animation scaled to viewport",
@@ -67,10 +67,10 @@
           "family": "timeline",
           "trigger": "Top between 90% and 18%",
           "start_state": "Paper plane at left, route and timeline collapsed",
-          "end_state": "Completed flight path above four milestones",
+          "end_state": "The path reaches all four lit markers",
           "scroll_linked": true,
           "animation_source": "app/Portfolio.tsx",
-          "mobile": "Stacked layout and animation scaled to viewport",
+          "mobile": "Vertical timeline fills from the top of the process section at 90% to the bottom at 72%.",
           "runtime_evidence": [
             "verification.md"
           ]
@@ -83,8 +83,8 @@
           "recipe": "M036",
           "family": "comparison",
           "trigger": "Top reaches 88%",
-          "start_state": "Collapsed rules, prices offset by 14px",
-          "end_state": "Full width rules and three aligned one-time starting prices",
+          "start_state": "Patterned header bands are raised and rules collapsed",
+          "end_state": "Three patterned price panels at full contrast",
           "scroll_linked": false,
           "animation_source": "app/Portfolio.tsx",
           "mobile": "Stacked layout and animation scaled to viewport",
@@ -94,7 +94,7 @@
         },
         {
           "id": "brief",
-          "purpose": "Compose a message to send on LinkedIn",
+          "purpose": "Choose a package, edit the generated message and copy into LinkedIn",
           "selector": "#brief",
           "engine": "gsap",
           "recipe": "M016",
@@ -111,7 +111,7 @@
         },
         {
           "id": "faq",
-          "purpose": "Understand ownership, timing and exclusions",
+          "purpose": "Filter by three topics or browse all eight questions",
           "selector": "#faq",
           "engine": "gsap",
           "recipe": "M082",
@@ -157,8 +157,8 @@
           "recipe": "M049 • printed sunrise with M007 • scroll-linked paper checks",
           "family": "character",
           "trigger": "On mount, 1.7 s, then checkerboard scrubs with scroll and pointer tilts art",
-          "start_state": "Cup leans by 10 degrees, unregistered ink, tilted sunrise",
-          "end_state": "Cup blinks and waves in front of the sun. Two coffee beans and the headline settle.",
+          "start_state": "Cup leans by 10 degrees, unregistered ink, tilted sunrise and halftone hills 74 px down",
+          "end_state": "Cup blinks and waves as a printed horizon rolls up and two beans settle behind it",
           "scroll_linked": true,
           "animation_source": "app/daybreak/Choreography.tsx",
           "mobile": "Stacked headline and full cup, 12 px vertical travel",
@@ -185,7 +185,7 @@
         },
         {
           "id": "match",
-          "purpose": "Build, copy and print a demo takeaway ticket",
+          "purpose": "Configure a drink and illustrated pastry pairing, copy and print a demonstration ticket",
           "selector": "#match",
           "engine": "gsap",
           "recipe": "M050 • geometric stamp",
@@ -253,14 +253,14 @@
         },
         {
           "id": "brew",
-          "purpose": "Scale a pour-over for one to four servings",
+          "purpose": "Scale a pour-over for one to four servings, check steps and time the bloom",
           "selector": "#brew",
           "engine": "gsap",
           "recipe": "M006 • sequential milestones",
           "family": "sequence",
-          "trigger": "Section at 84% of viewport, 1.32 s",
+          "trigger": "Section at 84% of viewport, 1.32 s. Start a 30-second countdown by hand",
           "start_state": "Step markers begin at 35%",
-          "end_state": "Step markers grow in order as the coffee fills the server",
+          "end_state": "Three numbered steps align with the filled server. Checkmarks follow progress and the bloom timer advances to pouring",
           "scroll_linked": false,
           "animation_source": "app/daybreak/Choreography.tsx",
           "mobile": "Smaller angle beside step text",
@@ -270,14 +270,14 @@
         },
         {
           "id": "questions",
-          "purpose": "Adapt drinks and troubleshoot brewing",
+          "purpose": "Adapt drinks, troubleshoot brewing and learn to use a takeaway ticket",
           "selector": "#questions",
           "engine": "gsap",
           "recipe": "M081 • staggered rules",
           "family": "rule",
-          "trigger": "Entry at 84%, 0.82 s. Open an answer to reveal it over 350 ms.",
+          "trigger": "Entry at 84%, 1.05 s. A topic pill slides on selection and an answer appears over 350 ms",
           "start_state": "Disclosure rules shortened on the left",
-          "end_state": "Each rule extends across a question",
+          "end_state": "Each rule extends across a question and the printed hills rise at the close",
           "scroll_linked": false,
           "animation_source": "app/daybreak/Choreography.tsx",
           "mobile": "Single-column disclosures",
@@ -293,17 +293,17 @@
       "sections": [
         {
           "id": "solstice",
-          "purpose": "Introduce the watch, compare dial options and establish the chapter index",
+          "purpose": "Inspect the watch in two lighting modes and compare its three dial options",
           "selector": "#solstice",
           "recipe": "M049",
           "engine": "gsap",
           "family": "product-entrance",
-          "trigger": "On mount, 1.7 s framing and 4 s hands",
-          "start_state": "Scale 1.10, tilt -6°, ephemeris offset by -17° and second hand -24°",
-          "end_state": "Upright engraving, slanted case at full scale, crystal reflection cleared",
+          "trigger": "On mount, 2.2 s eclipse and 4 s hands",
+          "start_state": "Scale 1.10, tilt -6°, ephemeris -17°, flare -54° and second hand -24°",
+          "end_state": "Warm light at upper left and watch at full scale. Night lighting reveals a luminous overlay.",
           "scroll_linked": false,
           "animation_source": "app/meridian/motion.ts",
-          "mobile": "Scale 1.05 and 9 px text offset, dial above the title",
+          "mobile": "Scale 1.05 and 9 px text offset, compact light controls beside swatches",
           "runtime_evidence": [
             "app/meridian/checks.md"
           ]
@@ -327,7 +327,7 @@
         },
         {
           "id": "dial",
-          "purpose": "Jump to the sunburst dial, crown or bracelet for a close look",
+          "purpose": "Inspect the sunburst dial, crown or bracelet with arrow-key tabs and a close-up lens",
           "selector": "#dial",
           "recipe": "M026",
           "engine": "gsap",
@@ -361,7 +361,7 @@
         },
         {
           "id": "finishes",
-          "purpose": "Choose a finish or compare two aligned watches using a draggable divider",
+          "purpose": "Use dial option cards or compare two aligned timepieces with the draggable divider",
           "selector": "#finishes",
           "recipe": "M081",
           "engine": "gsap",
@@ -378,7 +378,7 @@
         },
         {
           "id": "fit",
-          "purpose": "Visualize the chosen wrist width with the case for scale",
+          "purpose": "Enter or slide to a wrist width, preview the case and see width in inches and percent coverage",
           "selector": "#fit",
           "recipe": "M083",
           "engine": "gsap",
@@ -441,8 +441,8 @@
           "engine": "gsap",
           "family": "editorial-entrance",
           "trigger": "Entrance over 1.85s with staggered stroke travel to 3.07s, then on playback and pointer. One 1.05s entrance when entering the room.",
-          "start_state": "Title lowered, dial tilted 24 degrees, light field folded and room transport below its baseline",
-          "end_state": "Aligned title, reflective sculpture and luminous score. Expanded player shows a waveform sampled from the synth.",
+          "start_state": "Stage compressed to 45%, title lowered, dial tilted 24 degrees, light field folded and room transport below its baseline",
+          "end_state": "Floor extended, aligned title, reflective sculpture and luminous score. On playback a moving meter tracks recent notes. Expanded player shows a waveform sampled from the synth.",
           "scroll_linked": false,
           "animation_source": "app/phase/Motion.ts",
           "mobile": "10px title offset and −4° ring tilt. Room controls stack below the sculpture.",
@@ -458,18 +458,18 @@
           "engine": "gsap",
           "family": "waveform",
           "trigger": "Section top from 95% to 40% of viewport",
-          "start_state": "Waves at 18% height",
-          "end_state": "Full-height wave profiles",
+          "start_state": "Sixteen melodic ridges per preset at 18% height",
+          "end_state": "Full-height mountain profiles drawn from the edited notes",
           "scroll_linked": true,
           "animation_source": "app/phase/Motion.ts",
-          "mobile": "One compact waveform to the left of each sound",
+          "mobile": "Compact mountains aligned with sound labels",
           "runtime_evidence": [
             "app/phase/checks.md"
           ]
         },
         {
           "id": "keys",
-          "purpose": "Audition eight pitches",
+          "purpose": "Audition pitches or write notes and rests into the sequence one step at a time",
           "selector": "#keys",
           "recipe": "M010",
           "engine": "gsap",
@@ -503,7 +503,7 @@
         },
         {
           "id": "tone",
-          "purpose": "Choose waveform, decay, and filter",
+          "purpose": "Choose oscillator via native radio segments, adjust decay and filter with calibrated sliders",
           "selector": "#tone",
           "recipe": "M016",
           "engine": "gsap",
@@ -576,9 +576,10 @@
     {
       "id": "portfolio-knot",
       "source": "app/Knot.tsx",
-      "description": "Grooved metal ribbon in one of three finishes responsive to pointer and scroll, with a software fallback",
+      "description": "A travelling highlight reveals three finishes on a single ridged ribbon. One automatic pass, software fallback and scroll-linked movement.",
       "controls": false,
-      "mode": "scroll"
+      "mode": "scroll",
+      "duration_seconds": 4.8
     },
     {
       "id": "portfolio-current",
@@ -687,9 +688,17 @@
       "mode": "scroll"
     },
     {
+      "id": "daybreak-horizon",
+      "source": "app/daybreak/Art.tsx",
+      "description": "Tiled screens of orange dots rise into a picture of distant hills and return at the close.",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 1.25
+    },
+    {
       "id": "meridian-solstice",
       "source": "app/meridian/Watch.tsx",
-      "description": "The slanted watch enters, the light travels across its crystal and the hands advance for four seconds",
+      "description": "The slanted watch enters, the light travels across its crystal and the hands advance for four seconds. Night mode reveals luminous indicators calibrated to the hands.",
       "controls": false,
       "mode": "finite",
       "duration_seconds": 4
@@ -732,6 +741,14 @@
       "duration_seconds": 1.7
     },
     {
+      "id": "meridian-eclipse",
+      "source": "app/meridian/Drawings.tsx",
+      "description": "An eclipse effect sweeps across the orbital engraving and settles into a warm flare at the left",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 2.2
+    },
+    {
       "id": "phase-metal",
       "source": "app/phase/Visualizer.tsx",
       "description": "A reflective 3D ring settles on entry and reacts to actual audio and pointer changes. The software renderer provides the alternate static surface.",
@@ -753,6 +770,21 @@
       "controls": false,
       "mode": "finite",
       "duration_seconds": 3.07
+    },
+    {
+      "id": "phase-horizon",
+      "source": "app/phase/Stage.tsx",
+      "description": "The stage opens under a lit vanishing point and follows the selected voice colour.",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 1.85
+    },
+    {
+      "id": "phase-ridges",
+      "source": "app/phase/Stage.tsx",
+      "description": "The edited pitch determines peak height in sixteen receding lines per sound.",
+      "controls": false,
+      "mode": "scroll"
     }
   ]
 }

@@ -10,9 +10,9 @@ import {
   type ReactNode,
 } from "react";
 import Comparison from "./Comparison";
-import { Columns2, ArrowLeft, ArrowRight, Check, Link2, Menu as MenuIcon, X } from "lucide-react";
+import { Columns2, ArrowLeft, ArrowRight, Check, Link2, Sun, Moon } from "lucide-react";
 import Watch, { finishes } from "./Watch";
-import { Detail, Wrist, Ephemeris } from "./Drawings";
+import { Detail, Wrist, Eclipse, Lume } from "./Drawings";
 import { useCollectionMotion } from "./motion";
 import styles from "./meridian.module.css";
 
@@ -122,14 +122,17 @@ export function Menu() {
         aria-controls="meridian-menu"
         onClick={() => setOpen(!open)}
       >
-        {open ? <X size={24} /> : <MenuIcon size={24} />}
+        <i />
+        <i />
+        <i />
       </button>
       <div className={styles.menuLinks} id="meridian-menu" data-open={open}>
-        {menuItems.map(([title, id]) => (
+        {menuItems.map(([title, id], i) => (
           <a
             href={"#" + id}
             key={id}
             aria-current={active === id ? "location" : undefined}
+            style={{ animationDelay: i * 50 + "ms" }}
             onClick={() => setOpen(false)}
           >
             {title}
@@ -141,15 +144,16 @@ export function Menu() {
 }
 
 export function HeroWatch() {
+  const [night, setNight] = useState(false);
   const { index, choose } = useContext(SelectionContext);
   const selected = finishes[index];
   return (
     <>
-      <div className={styles.portrait}>
-        <span data-light="" className={styles.dust} aria-hidden="true" />
-        <Ephemeris />
+      <div className={styles.portrait} data-night={night}>
+        <Eclipse />
         <div data-watch="">
           <Watch finish={index} objectId="meridian-object" />
+          <Lume />
         </div>
       </div>
       <div className={styles.heroSwitcher}>
@@ -160,13 +164,16 @@ export function HeroWatch() {
               onClick={() => choose(i)}
               aria-label={item.name}
               aria-pressed={index === i}
-              title={item.name}
+              aria-describedby={"tip-" + item.id}
             >
               <span
                 style={{
                   background: `linear-gradient(130deg,${item.light} -20%,${item.base} 55%,${item.low})`,
                 }}
               />
+              <i role="tooltip" id={"tip-" + item.id}>
+                {item.label}
+              </i>
             </button>
           ))}
         </div>
@@ -174,6 +181,28 @@ export function HeroWatch() {
           {selected.label} <span className={styles.ref}>/ Ref. S38.{selected.ref}</span>
         </span>
       </div>
+      <fieldset className={styles.lightMode} aria-label="Watch lighting">
+        <label>
+          <input
+            type="radio"
+            name="light"
+            checked={!night}
+            onChange={() => setNight(false)}
+            aria-label="Daylight"
+          />
+          <Sun size={17} aria-hidden="true" /> <span>Day</span>
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="light"
+            checked={night}
+            onChange={() => setNight(true)}
+            aria-label="Night"
+          />
+          <Moon size={16} aria-hidden="true" /> <span>Night</span>
+        </label>
+      </fieldset>
     </>
   );
 }
@@ -213,15 +242,51 @@ export function DialStudy() {
       </div>
       <div className={styles.studyText}>
         <p className={styles.eyebrow}>02 / Under the loupe</p>
-        <div aria-live="polite" aria-atomic="true">
+        <div
+          id="loupe-panel"
+          role="tabpanel"
+          aria-labelledby={"loupe-tab-" + index}
+          aria-live="polite"
+          aria-atomic="true"
+        >
           <h2 key={index} className={styles.detailName}>
             {detail.title}
           </h2>
           <p className={styles.copy}>{detail.note}</p>
         </div>
-        <div className={styles.detailTabs} role="group" aria-label="Inspect a detail">
+        <div
+          className={styles.detailTabs}
+          role="tablist"
+          aria-label="Inspect a detail"
+          style={{ "--active": index } as CSSProperties}
+        >
           {details.map(({ title }, i) => (
-            <button key={title} aria-pressed={i === index} onClick={() => setIndex(i)}>
+            <button
+              key={title}
+              id={"loupe-tab-" + i}
+              role="tab"
+              aria-selected={index === i}
+              tabIndex={i === index ? 0 : -1}
+              aria-controls="loupe-panel"
+              onClick={() => setIndex(i)}
+              onKeyDown={(e) => {
+                const key = e.key;
+                const next =
+                  key === "ArrowLeft"
+                    ? (i + details.length - 1) % details.length
+                    : key === "ArrowRight"
+                      ? (i + 1) % details.length
+                      : key === "Home"
+                        ? 0
+                        : key === "End"
+                          ? details.length - 1
+                          : null;
+                if (next === null) return;
+                e.preventDefault();
+                setIndex(next);
+                document.getElementById("loupe-tab-" + next)?.focus();
+              }}
+            >
               {title.replace("The ", "")}
             </button>
           ))}
@@ -253,9 +318,16 @@ export function Palette() {
           <h2>
             Choose <em>the dial.</em>
           </h2>
-          <div className={styles.choices} role="group" aria-label="Choose the dial">
+          <fieldset className={styles.choices} aria-label="Choose the dial">
             {finishes.map((item, i) => (
-              <button key={item.id} aria-pressed={index === i} onClick={() => choose(i)}>
+              <label key={item.id}>
+                <input
+                  type="radio"
+                  checked={i === index}
+                  name="solstice-finish"
+                  value={item.id}
+                  onChange={() => choose(i)}
+                />
                 <span className={styles.rule} data-rule="" />
                 <span
                   className={styles.swatch}
@@ -263,12 +335,14 @@ export function Palette() {
                     background: `linear-gradient(145deg,${item.light},${item.base} 50%,${item.low})`,
                   }}
                 />
-                {item.label}
-                <span>{item.name}</span>
-                {index === i && <Check size={19} aria-hidden="true" />}
-              </button>
+                <span>
+                  {item.label}
+                  <small>{item.name}</small>
+                </span>
+                <i aria-hidden="true" />
+              </label>
             ))}
-          </div>
+          </fieldset>
           <CompareButton />
         </div>
         <figure className={styles.profile}>
@@ -281,6 +355,11 @@ export function Palette() {
 
 export function FitGuide() {
   const [width, setWidth] = useState(55);
+  const [entry, setEntry] = useState("55");
+  function measure(next: number) {
+    setWidth(next);
+    setEntry(String(next));
+  }
   return (
     <section className={styles.fit} id="fit">
       <div className={styles.split}>
@@ -298,7 +377,29 @@ export function FitGuide() {
           </p>
           <div className={styles.measure}>
             <label htmlFor="wrist-width">Wrist width</label>
-            <output htmlFor="wrist-width">{width} mm</output>
+            <div className={styles.inputWell}>
+              <input
+                type="number"
+                inputMode="numeric"
+                aria-label="Wrist width in millimetres"
+                min="44"
+                max="80"
+                step="1"
+                value={entry}
+                onChange={(event) => {
+                  const { value, valueAsNumber } = event.currentTarget;
+                  setEntry(value);
+                  if (valueAsNumber >= 44 && valueAsNumber <= 80 && Number.isInteger(valueAsNumber))
+                    setWidth(valueAsNumber);
+                }}
+                onFocus={(event) => event.currentTarget.select()}
+                onBlur={() => measure(width)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") event.currentTarget.blur();
+                }}
+              />
+              <span>mm</span>
+            </div>
           </div>
           <input
             style={{ "--dial-progress": ((width - 44) / 36) * 100 + "%" } as CSSProperties}
@@ -310,17 +411,21 @@ export function FitGuide() {
             value={width}
             aria-label="Wrist width"
             aria-valuetext={width + " millimeters"}
-            onChange={(event) => setWidth(event.currentTarget.valueAsNumber)}
+            onChange={(event) => measure(event.currentTarget.valueAsNumber)}
           />
           <div className={styles.rangeScale} aria-hidden="true">
             <span>44 mm</span>
             <span>62 mm</span>
             <span>80 mm</span>
           </div>
-          <p className={styles.detail}>
-            The case spans {Math.round(3800 / width)}% of this width. The preview illustrates proportions
-            only.
-          </p>
+          <output className={styles.fitSummary} htmlFor="wrist-width">
+            <strong>{Math.round(3800 / width)}%</strong>
+            <span>
+              Case coverage at {width} mm ({(width / 25.4).toFixed(2)} in).
+              <br />
+              Illustrative proportions only.
+            </span>
+          </output>
         </div>
       </div>
     </section>
@@ -332,6 +437,11 @@ export function Selection() {
   const [status, setStatus] = useState("");
   const selected = finishes[index];
   useEffect(() => setStatus(""), [index]);
+  useEffect(() => {
+    if (status !== "copied") return;
+    const reset = window.setTimeout(() => setStatus(""), 3400);
+    return () => window.clearTimeout(reset);
+  }, [status]);
 
   async function copy() {
     const link = new URL(location.pathname, location.origin);
@@ -374,7 +484,11 @@ export function Selection() {
           </a>
         </div>
         <div role="status">
-          {status === "copied" && <p className={styles.detail}>The link opens this dial finish.</p>}
+          {status === "copied" && (
+            <p className={styles.toast}>
+              <Check size={19} /> {selected.label} selection link copied.
+            </p>
+          )}
           {status && status !== "copied" && (
             <>
               <p className={styles.detail}>Copy this link to share the selected finish.</p>

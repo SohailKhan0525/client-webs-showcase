@@ -97,7 +97,7 @@
   width: 1.42em;
   height: auto;
 }
-.header nav {
+.header .menuList {
   display: flex;
   gap: clamp(1.5rem, 3vw, 3.4rem);
 }
@@ -607,7 +607,7 @@
 .steps li + li {
   margin-top: 2rem;
 }
-.steps li span {
+.steps li [data-step] {
   position: absolute;
   left: 0;
   top: 0;
@@ -615,8 +615,8 @@
   place-items: center;
   border-radius: 50%;
   background: var(--butter);
-  width: 2.3em;
-  height: 2.3em;
+  width: 2.4rem;
+  height: 2.4rem;
   font-weight: 850;
   font-family: var(--display);
 }
@@ -656,7 +656,7 @@
   font-size: 0.95em;
   max-width: 46ch;
 }
-.questions .frame > div {
+.questions .frame > div:last-child {
   border-bottom: 2px solid;
 }
 .footer .frame {
@@ -694,7 +694,7 @@
   .header {
     gap: 1rem;
   }
-  .header nav {
+  .header .menuList {
     gap: 1rem;
     font-size: 0.94rem;
   }
@@ -714,7 +714,7 @@
   .page .wordmark {
     font-size: clamp(1.52rem, 7vw, 2.1rem);
   }
-  .header nav {
+  .header .menuList {
     display: none;
   }
   .back {
@@ -945,7 +945,7 @@
 .heroArt:before {
   content: "";
   position: absolute;
-  inset: -18%;
+  inset: -13%;
   pointer-events: none;
   z-index: -2;
   background: radial-gradient(circle at center, #ee781d6b 1px, transparent 1.25px) 0 0 / 5px 5px;
@@ -1224,7 +1224,7 @@
   .match .frame {
     gap: 1.4rem;
   }
-  .header nav {
+  .header .menuList {
     gap: 0.93rem;
   }
   .ticketStack {
@@ -1323,6 +1323,490 @@
     gap: 0.45rem;
   }
 }
+/* Screen print details */
+.hero {
+  background: linear-gradient(#ffdb62 0%, #ffe680 92%);
+}
+.horizon {
+  position: absolute;
+  z-index: -1;
+  overflow: hidden;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, #000, #0004 34%, #000 71%);
+}
+.horizon svg {
+  display: block;
+}
+.hero .button,
+.footer .button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero .button::before,
+.footer .button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #ffdc65 1.05px, transparent 1.24px) 0 0/5px 5px;
+  mask-image: linear-gradient(90deg, transparent 61%, black);
+  opacity: 0.42;
+  transition:
+    transform 0.44s,
+    opacity 0.44s;
+}
+.hero .button:hover::before,
+.footer .button:hover::before {
+  transform: translateX(-25%);
+  opacity: 0;
+}
+.hero .button svg,
+.footer .button svg {
+  transition: transform 0.25s;
+}
+.hero .button:hover svg {
+  transform: translateY(3px);
+}
+.footer .button:hover svg {
+  transform: translate(2px, -2px);
+}
+.footer {
+  isolation: isolate;
+  position: relative;
+}
+.footer .frame {
+  padding-block: clamp(4rem, 7vw, 6rem);
+}
+.footer .horizon {
+  height: 78%;
+}
+.footer .wordmark {
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+}
+.footer .button {
+  box-shadow: 0 4px 0 var(--red);
+}
+.footer .button:hover {
+  box-shadow: 0 6px 0 var(--ink);
+}
+
+/* Mobile café menu */
+.header {
+  position: relative;
+  z-index: 3;
+}
+.menuTrigger,
+.menuList a svg,
+.menuList :is(a[href="#match"], a[href="#questions"], a[href="#roast"]) {
+  display: none;
+}
+@media (max-width: 47.999rem) {
+  .footer .wordmark {
+    font-size: clamp(1.8rem, 10vw, 2.6rem);
+  }
+  .header {
+    gap: 0.6rem;
+  }
+  .header nav {
+    order: 3;
+  }
+  .header .back {
+    margin-left: auto;
+    min-height: 2.6rem;
+  }
+  .menuTrigger {
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    gap: 4px;
+    background: transparent;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    padding: 0;
+  }
+  .menuTrigger i {
+    background: currentColor;
+    width: 22px;
+    height: 2.5px;
+    border-radius: 3px;
+    transform-origin: center;
+    transition:
+      transform 0.27s,
+      opacity 0.2s;
+  }
+  .menuTrigger[aria-expanded="true"] i:first-child {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+  .menuTrigger[aria-expanded="true"] i:nth-child(2) {
+    opacity: 0;
+  }
+  .menuTrigger[aria-expanded="true"] i:last-child {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+  .menuTrigger[aria-expanded="true"] + .menuList {
+    display: grid;
+    gap: 0;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    padding: 0.5rem 1.25rem 0.8rem;
+    max-height: calc(100svh - 6.7rem);
+    overflow: auto;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: 4px 5px 0 var(--ink);
+    border-radius: 1.25rem;
+    animation: receipt 0.28s ease-out;
+  }
+  .menuList a svg {
+    display: block;
+  }
+  .header .menuList a[href] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    line-height: 3.15rem;
+    font-size: 1.04rem;
+    animation: receipt 0.32s var(--delay) ease-out backwards;
+  }
+  .menuList a + a {
+    border-top: 1px dashed #301c1644;
+  }
+}
+@media (max-width: 22rem) {
+  .header .back svg {
+    display: none;
+  }
+  .page .header .wordmark {
+    font-size: 1.4rem;
+  }
+}
+
+/* Sliding menu, drink and FAQ selectors */
+.page .options[data-segmented="true"] {
+  display: inline-grid;
+  position: relative;
+  isolation: isolate;
+  gap: 0;
+  grid-template-columns: repeat(var(--choices), minmax(0, 1fr));
+  background: #301c1612;
+  box-shadow: inset 0 1px 1px #301c1622;
+  border: 1.5px solid #301c1640;
+  border-radius: 40px;
+  padding: 4px;
+}
+.page .options[data-segmented="true"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 8px) / var(--choices));
+  transform: translateX(calc(100% * var(--chosen)));
+  transition: transform 0.38s cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--ink);
+  border-radius: inherit;
+  box-shadow:
+    0 2px 2px #301c1644,
+    inset 0 1px 1px #fff2;
+}
+.page .options[data-segmented="true"] button {
+  font-size: 1rem;
+  border: none;
+  background: none;
+  box-shadow: none;
+  padding-inline: clamp(0.85rem, 1.5vw, 1.65rem);
+  min-width: 4rem;
+  gap: 0.43rem;
+  transition: color 0.22s;
+}
+.page .options[data-segmented="true"] button:hover {
+  transform: none;
+}
+.page .options[data-segmented="true"] button[aria-pressed="false"]:hover {
+  color: #a12309;
+}
+.questions .options {
+  margin-top: 1.5rem;
+}
+.questions .rule {
+  height: 1.5px;
+}
+.questions details[open] summary {
+  color: #882211;
+}
+@media (max-width: 47.999rem) {
+  .page .options[data-segmented="true"] button {
+    font-size: 0.94rem;
+    padding-inline: 0.76rem;
+  }
+  .questions .frame {
+    gap: 1.7rem;
+  }
+}
+@media (max-width: 23rem) {
+  .menuTop .options[data-segmented="true"] button {
+    gap: 0.25rem;
+    padding-inline: 0.56rem;
+  }
+}
+
+/* Pastries printed on small product labels. */
+.pairing {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.27rem, 1vw, 0.8rem);
+}
+.pairing button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.66rem 0.1rem 0.5rem;
+  gap: 0.1rem;
+  font-size: clamp(0.8rem, 1.13vw, 1rem);
+  border: 1.5px solid var(--ink);
+  border-radius: 0.88rem;
+  background: #ffe2cd;
+  transition:
+    background 0.22s,
+    box-shadow 0.22s,
+    transform 0.22s;
+}
+.pairing button[aria-pressed="true"] {
+  background: var(--paper);
+  box-shadow: 0 3px 0 var(--ink);
+}
+.pairing button:hover {
+  background: var(--butter);
+  transform: translateY(-2px);
+}
+.pairing button > svg {
+  position: absolute;
+  right: 0.26rem;
+  top: 0.26rem;
+  display: none;
+  stroke-width: 4;
+}
+.pairing button[aria-pressed="true"] > svg {
+  display: block;
+}
+.pairing button span {
+  display: grid;
+  place-items: center;
+  width: 60%;
+  max-width: 4.4rem;
+  height: 2.55rem;
+  margin-bottom: 0.3rem;
+}
+.pairing button span svg {
+  max-height: 100%;
+  height: 100%;
+  max-width: 100%;
+  transition: transform 0.33s;
+}
+.pairing button:hover span svg {
+  transform: translateY(-2px) rotate(-9deg);
+}
+.pairing small {
+  font-size: 0.85em;
+  line-height: 1.36;
+}
+@media (max-width: 55rem) {
+  .pairing {
+    gap: 0.26rem;
+  }
+  .pairing button {
+    font-size: 0.76rem;
+  }
+  .pairing button span {
+    margin-top: 0.15rem;
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 23rem) {
+  .match .options[data-segmented="false"] {
+    gap: 0.25rem;
+  }
+  .match .options[data-segmented="false"] button {
+    padding-inline: 0.5rem;
+    font-size: 0.82rem;
+  }
+  .pairing button {
+    font-size: 0.69rem;
+    letter-spacing: -0.03em;
+  }
+  .pairing button > svg {
+    width: 11px;
+  }
+}
+
+/* Pour-over timeline and user-started bloom timer. */
+.steps {
+  --gutter: clamp(3.5rem, 5vw, 5rem);
+}
+.steps li:not(:last-child):before,
+.steps li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  top: 2.5rem;
+  bottom: -2rem;
+  left: 1.2rem;
+  width: 2px;
+  transform-origin: top;
+  background: #301c1630;
+}
+.steps li:not(:last-child):after {
+  background: var(--ink);
+  transform: scaleY(0);
+  transition: transform 0.42s;
+}
+.steps li[data-done="true"]:after {
+  transform: scaleY(1);
+}
+.steps li [data-step] {
+  padding: 0;
+  border: 1.75px solid #301c1660;
+  background: var(--paper);
+  transition:
+    background 0.3s,
+    box-shadow 0.28s;
+}
+.steps [data-step][aria-current],
+.steps [data-step]:hover {
+  background: var(--butter);
+  border-color: var(--ink);
+  box-shadow:
+    0 0 0 4px var(--paper),
+    0 0 0 5.5px var(--ink);
+}
+.steps li[data-done="true"] [data-step] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.brewActions,
+.timer,
+.timer button,
+.clock {
+  display: flex;
+  align-items: center;
+}
+.brewActions {
+  margin-top: 2rem;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  font-weight: 750;
+  font-size: 0.95rem;
+}
+.brewActions .button {
+  font-size: 1rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.15rem;
+}
+.timer {
+  max-width: 22rem;
+  min-height: 3.2rem;
+  gap: 0.72rem;
+  margin-top: 0.85rem;
+}
+.timer button {
+  padding: 0 0.9rem;
+  min-height: 2.62rem;
+  gap: 0.48rem;
+  background: var(--butter);
+  border: 1.75px solid;
+  border-radius: 4rem;
+  font-size: 0.89rem;
+  font-weight: 760;
+  transition: background 0.22s;
+}
+.timer button:hover:enabled {
+  background: #ffc9b7;
+}
+.timer button:last-child {
+  background: none;
+  justify-content: center;
+  width: 2.62rem;
+  padding: 0;
+  flex-shrink: 0;
+}
+.timer button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.clock {
+  flex: 1;
+  gap: 0.7rem;
+}
+.clock > span {
+  font-size: 0.98rem;
+  font-weight: 780;
+  font-variant-numeric: tabular-nums;
+}
+.clock > div {
+  height: 0.46rem;
+  border-radius: 0.4rem;
+  flex: 1;
+  background: #301c1622;
+  overflow: hidden;
+}
+.clock i {
+  height: 100%;
+  display: block;
+  transform-origin: left;
+  background: var(--red);
+  transition: transform 0.1s linear;
+}
+@media (max-width: 60rem) {
+  .timer {
+    gap: 0.5rem;
+  }
+  .timer button:first-child {
+    font-size: 0.83rem;
+    padding: 0 0.66rem;
+  }
+  .clock {
+    gap: 0.5rem;
+  }
+}
+@media (max-width: 27.5rem) {
+  .timer {
+    margin-block: 1.3rem 0.3rem;
+    max-width: 100%;
+  }
+  .timer button:first-child {
+    padding-inline: 0.55rem;
+  }
+  .clock {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .clock > div {
+    width: 100%;
+    flex: none;
+  }
+}
+@media (max-width: 23rem) {
+  .timer {
+    gap: 0.35rem;
+  }
+  .timer button:first-child svg {
+    display: none;
+  }
+  .brewActions {
+    gap: 0.64rem;
+  }
+  .brewActions .button {
+    font-size: 0.9rem;
+  }
+}
 @media print {
   .page {
     background: white;
@@ -1366,14 +1850,21 @@
   }
 }
 @media (scripting: none) {
+  .menuTrigger,
+  .timer,
+  .brewActions,
   .matchLink,
   .menuHint,
   .drinks dd:last-child svg,
   .choiceLink,
   .match,
   .options,
+  .page .options[data-segmented="true"],
   .servings button {
     display: none;
+  }
+  .steps [data-step] {
+    pointer-events: none;
   }
   .drinks a {
     pointer-events: none;

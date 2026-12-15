@@ -5,6 +5,7 @@ import { Minus, Play, Plus, SkipBack, SkipForward, Square, X } from "lucide-reac
 import type { Synth, Patch } from "./audio";
 import { LiveChrome } from "./Visualizer";
 import { Dial, Mark, Orbit } from "./Signals";
+import { Horizon } from "./Stage";
 import { Beams } from "./Beams";
 import s from "./phase.module.css";
 
@@ -139,6 +140,7 @@ export function ListeningRoom({
         <div className={s.silk}>
           <Beams />
         </div>
+        <Horizon />
         <SignalTrace playing={playing} engine={engine} />
         <div className={s.roomDial} data-room-dial="">
           <Dial step={index} />

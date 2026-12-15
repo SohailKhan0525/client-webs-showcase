@@ -1,10 +1,21 @@
 "use client";
 
-import { createContext, useContext, useRef, useState, type ReactNode, type PointerEvent } from "react";
+import { Children, useLayoutEffect, useRef, useState, type ReactNode, type PointerEvent } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Check, Copy, Menu, X, LayoutGrid, List, ArrowDownRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  ArrowLeft,
+  ArrowRight,
+  GalleryHorizontalEnd,
+  Plus,
+  LayoutGrid,
+  List,
+  ArrowDownRight,
+} from "lucide-react";
 import { LinkedIcon, Logo } from "./Brand";
 import { linkedin } from "./shared";
 import { projects } from "./projects";
@@ -12,30 +23,6 @@ import s from "./home.module.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 const nav = ["Work", "Services", "Process", "Pricing", "FAQ"];
-
-const finishes = ["Sapphire", "Jade", "Rose gold"] as const;
-const Studio = createContext({ finish: 0, change: (_: number) => {} });
-
-export function FinishPicker() {
-  const { finish, change } = useContext(Studio);
-  return (
-    <div className={s.finishes} role="group" aria-label="Choose a colour finish">
-      {finishes.map((name, i) => (
-        <button
-          type="button"
-          key={name}
-          aria-label={name}
-          title={name}
-          aria-pressed={i === finish}
-          onClick={() => change(i)}
-        >
-          <span />
-        </button>
-      ))}
-      <span aria-live="polite">{finishes[finish]}</span>
-    </div>
-  );
-}
 
 function slideTo(link: HTMLElement) {
   const menu = link.parentElement!;
@@ -69,7 +56,9 @@ export function Header() {
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen(!open)}
         >
-          {open ? <X /> : <Menu />}
+          <i />
+          <i />
+          <i />
         </button>
         <nav id="main-nav" aria-label="Main" className={open ? s.open : ""}>
           {nav.map((label) => (
@@ -80,7 +69,7 @@ export function Header() {
               onFocus={(e) => slideTo(e.currentTarget)}
               onClick={() => setOpen(false)}
             >
-              {label}
+              {label} <ArrowUpRight aria-hidden size={17} />
             </a>
           ))}
         </nav>
@@ -101,50 +90,162 @@ export function Header() {
   );
 }
 
+const layouts = [
+  { value: "grid", label: "Grid view", Icon: LayoutGrid },
+  { value: "ring", label: "Carousel view", Icon: GalleryHorizontalEnd },
+  { value: "list", label: "List view", Icon: List },
+] as const;
+type Layout = (typeof layouts)[number]["value"];
+
 export function Gallery({ children }: { children: ReactNode }) {
-  const [list, setList] = useState(false);
+  const [view, setView] = useState<Layout>("grid");
+  const [front, setFront] = useState(0);
+  const origin = useRef<[number, number] | null>(null);
   const display = useRef<HTMLDivElement>(null);
-  function switchTo(next: boolean) {
-    if (list === next) return;
-    setList(next);
-    const cards = display.current?.querySelectorAll("article");
-    cards?.forEach((card, i) =>
-      card.animate(
-        [
-          { opacity: 0.4, transform: "translateY(12px)" },
-          { opacity: 1, transform: "none" },
-        ],
-        { duration: 360, delay: i * 55, easing: "ease-out" },
-      ),
-    );
+  const ring = view === "ring";
+  const cards = Children.toArray(children);
+  const count = cards.length;
+  function turn(offset: number) {
+    setFront((current) => (current + count + offset) % count);
+  }
+  function switchTo(next: Layout) {
+    if (view === next) return;
+    setView(next);
+    display.current?.querySelectorAll("article").forEach((article, i) => {
+      article.animate([{ transform: "translateY(14px) scale(.98)" }, { transform: "none" }], {
+        duration: 450,
+        delay: i * 45,
+        easing: "cubic-bezier(.2,.76,.24,1)",
+      });
+    });
   }
   return (
     <section id="work" aria-labelledby="work-title" className={s.frame + " " + s.work}>
       <div className={s.workHeader}>
         <h2 id="work-title">
-          Selected work<sup>03</sup>
+          Selected <em>work.</em>
+          <sup>03</sup>
         </h2>
-        <div className={s.views} data-list={list} role="group" aria-label="Project layout">
-          <button
-            aria-pressed={!list}
-            onClick={() => switchTo(false)}
-            aria-label="Grid view"
-            title="Grid view"
-          >
-            <LayoutGrid size={18} />
-          </button>
-          <button
-            aria-pressed={list}
-            onClick={() => switchTo(true)}
-            aria-label="List view"
-            title="List view"
-          >
-            <List size={20} />
-          </button>
+        <div className={s.views} data-layout={view} role="group" aria-label="Project layout">
+          {layouts.map(({ value, label, Icon }) => (
+            <button
+              key={value}
+              aria-pressed={view === value}
+              onClick={() => switchTo(value)}
+              onKeyDown={(e) => {
+                if (ring && value === "ring" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+                  e.preventDefault();
+                  turn(e.key === "ArrowLeft" ? -1 : 1);
+                }
+              }}
+              aria-label={label}
+              title={label}
+            >
+              <Icon size={value === "grid" ? 18 : 20} />
+            </button>
+          ))}
         </div>
       </div>
-      <div ref={display} className={s.posters} data-view={list ? "list" : "grid"}>
-        {children}
+      <div
+        onKeyDown={(e) => {
+          if (!ring || !["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+          e.preventDefault();
+          const step = e.key === "ArrowLeft" ? -1 : 1;
+          if ((e.target as Element).closest("article")) {
+            display.current
+              ?.querySelectorAll<HTMLAnchorElement>("article a")
+              .item((front + count + step) % count)
+              ?.focus({ preventScroll: true });
+          } else turn(step);
+        }}
+      >
+        <div
+          ref={display}
+          className={s.posters}
+          data-view={view}
+          data-front={front}
+          onTouchStart={(e) => {
+            const touch = e.touches[0];
+            origin.current = ring && e.touches.length === 1 ? [touch.clientX, touch.clientY] : null;
+          }}
+          onTouchCancel={() => {
+            origin.current = null;
+          }}
+          onTouchEnd={(e) => {
+            if (!origin.current || !ring) return;
+            const [x, y] = origin.current;
+            origin.current = null;
+            const dx = e.changedTouches[0].clientX - x;
+            if (Math.abs(dx) > Math.max(40, Math.abs(e.changedTouches[0].clientY - y) * 1.4))
+              turn(dx < 0 ? 1 : -1);
+          }}
+        >
+          {cards.map((card, i) => (
+            <div
+              className={s.slot}
+              key={projects[i].slug}
+              data-place={(i + count - front) % count}
+              onFocusCapture={(e) => {
+                if (ring && e.target.matches(":focus-visible")) setFront(i);
+              }}
+            >
+              {card}
+            </div>
+          ))}
+        </div>
+        {ring && (
+          <div className={s.controls}>
+            <button aria-label="Previous project" onClick={() => turn(-1)}>
+              <ArrowLeft size={18} />
+            </button>
+            <span aria-live="polite">
+              <b>
+                {front + 1} / {count}
+              </b>{" "}
+              {projects[front].name}
+            </span>
+            <button aria-label="Next project" onClick={() => turn(1)}>
+              <ArrowRight size={18} />
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+const filters = ["All", "Pricing", "Process", "Launch"] as const;
+type Question = readonly [Exclude<(typeof filters)[number], "All">, string, string];
+export function Questions({ questions }: { questions: readonly Question[] }) {
+  const [group, setGroup] = useState(0);
+  return (
+    <section id="faq" className={s.faq + " " + s.block}>
+      <div className={s.frame}>
+        <div>
+          <h2>
+            Common <em>questions.</em>
+          </h2>
+          <div className={s.filters} role="group" aria-label="Filter questions" data-group={group}>
+            {filters.map((filter, i) => (
+              <button key={filter} aria-pressed={group === i} onClick={() => setGroup(i)}>
+                {filter}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div>
+          {questions.map(([topic, q, a]) => (
+            <details key={q} name="answers" hidden={group !== 0 && topic !== filters[group]}>
+              <summary>
+                {q}
+                <span data-cross="">
+                  <Plus size={21} />
+                </span>
+              </summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -162,6 +263,12 @@ export function Budget() {
       projects[index].idea +
       (topic.trim() ? " for " + topic.trim().replace(/[.?!]+$/, "") : "") +
       `. I saw your ${projects[index].tier} package starts at ${projects[index].price}. Could we discuss what’s included and the timeline here on LinkedIn?`;
+  useLayoutEffect(() => {
+    const area = output.current;
+    if (!area) return;
+    area.style.height = "auto";
+    area.style.height = Math.ceil(area.scrollHeight + 2) + "px";
+  }, [text]);
   function change(i: number) {
     setIndex(i);
     setStatus("");
@@ -194,6 +301,7 @@ export function Budget() {
             {projects.map((p, i) => (
               <div className={s.rate} data-light="" key={p.slug}>
                 <div className={s.rule} data-line="" />
+                <div data-art-band="" className={s.tone} aria-hidden="true" />
                 <h3>
                   <span className={s.level} aria-hidden="true">
                     {[0, 1, 2].map((n) => (
@@ -245,14 +353,22 @@ export function Budget() {
               Choose a package and tell me about your business. Copy your draft and paste it into a LinkedIn
               message.
             </p>
-            <label htmlFor="level">Website package</label>
-            <select id="level" value={index} onChange={(e) => change(+e.target.value)}>
+            <fieldset id="level" className={s.options}>
+              <legend>Website package</legend>
               {projects.map((p, i) => (
-                <option key={p.slug} value={i}>
-                  {p.tier} · From {p.price}
-                </option>
+                <label key={p.slug}>
+                  <input
+                    type="radio"
+                    name="package"
+                    checked={index === i}
+                    value={i}
+                    onChange={() => change(i)}
+                  />
+                  <b>{p.tier}</b>
+                  <span>From {p.price}</span>
+                </label>
               ))}
-            </select>
+            </fieldset>
             <label htmlFor="business">
               Your business <span>(optional)</span>
             </label>
@@ -295,6 +411,9 @@ export function Budget() {
                 setCustom(e.target.value);
               }}
             />
+            <div aria-hidden="true" className={s.counter} data-limit={text.length >= 1150}>
+              {text.length} / 1,200
+            </div>
             <div className={s.actions}>
               <button className={s.button} onClick={copy} disabled={!text.trim()}>
                 {status.startsWith("Copied") ? <Check size={18} /> : <Copy size={18} />}Copy message
@@ -333,7 +452,6 @@ function reflect(e: PointerEvent<HTMLDivElement>) {
 }
 
 export function Choreography({ children }: { children: ReactNode }) {
-  const [finish, change] = useState(0);
   const scope = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
@@ -351,6 +469,18 @@ export function Choreography({ children }: { children: ReactNode }) {
           .from("#intro [data-enter]", { y: small ? 14 : 26, opacity: 0.85, duration: 0.82, stagger: 0.08 })
           .from("#intro [data-stroke]", { strokeDasharray: 1, strokeDashoffset: 1, duration: 0.84 }, 0.32)
           .from("#intro [data-wind]", { xPercent: 7, opacity: 0.1, duration: 1.6 }, 0);
+        gsap.fromTo(
+          "#intro [data-status-dot]",
+          { scale: 0.78 },
+          {
+            scale: 1.12,
+            yoyo: true,
+            repeat: 3,
+            duration: 0.43,
+            ease: "sine.inOut",
+            clearProps: "transform",
+          },
+        );
         gsap.from("#work article", {
           y: 28,
           rotation: 1.6,
@@ -381,7 +511,7 @@ export function Choreography({ children }: { children: ReactNode }) {
             0.22,
           );
         gsap
-          .timeline({ scrollTrigger: scrub("#process", "top 18%") })
+          .timeline({ scrollTrigger: scrub("#process", small ? "bottom 72%" : "top 18%") })
           .from("#process [data-route]", {
             strokeDasharray: 1,
             strokeDashoffset: 1,
@@ -393,6 +523,11 @@ export function Choreography({ children }: { children: ReactNode }) {
             "#process [data-line]",
             { [small ? "scaleY" : "scaleX"]: 0, transformOrigin: "top left", ease: "none", duration: 0.85 },
             0.15,
+          )
+          .from(
+            "#process [data-stop]",
+            { backgroundColor: "#131925", color: "#ffffff", ease: "none", stagger: 0.22, duration: 0.12 },
+            0.15,
           );
         gsap
           .timeline({ scrollTrigger: enter("#pricing") })
@@ -403,6 +538,11 @@ export function Choreography({ children }: { children: ReactNode }) {
             stagger: 0.1,
             ease: "power2.out",
           })
+          .from(
+            "#pricing [data-art-band]",
+            { yPercent: -55, opacity: 0.18, duration: 0.72, stagger: 0.09, ease: "power3.out" },
+            0,
+          )
           .from("#pricing [data-price]", { y: 14, duration: 0.65, stagger: 0.1, ease: "power3.out" }, 0.12);
         gsap.from("#brief [data-line]", {
           scaleX: 0,
@@ -433,10 +573,8 @@ export function Choreography({ children }: { children: ReactNode }) {
     { scope },
   );
   return (
-    <Studio.Provider value={{ finish, change }}>
-      <div className={s.site} id="top" ref={scope} data-finish={finish} onPointerMove={reflect}>
-        {children}
-      </div>
-    </Studio.Provider>
+    <div className={s.site} id="top" ref={scope} onPointerMove={reflect}>
+      {children}
+    </div>
   );
 }

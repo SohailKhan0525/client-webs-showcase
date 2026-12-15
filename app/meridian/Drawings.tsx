@@ -1,3 +1,4 @@
+import styles from "./meridian.module.css";
 import { mark } from "./Watch";
 
 /** Counter-rotate the original so other views can inspect it straight on. */
@@ -282,5 +283,47 @@ export function ProfileSketch() {
         9 MM
       </text>
     </svg>
+  );
+}
+
+// The hands share the entrance timeline and originate at the same centre as the gold indices.
+// Keep the glow separate so the loupe and fit guide can still reference the daylight drawing.
+export function Lume() {
+  return (
+    <svg className={styles.lume} viewBox="-360 -420 720 840" aria-hidden="true" fill="none">
+      <g transform="rotate(23)" stroke="#a5fff7" strokeLinecap="round">
+        {Array.from({ length: 12 }, (_, n) => (
+          <path
+            d={n === 0 ? "M-8-197v38M8-197v38" : "M0-197v38"}
+            strokeWidth="5"
+            key={n}
+            transform={`rotate(${n * 30})`}
+          />
+        ))}
+        <g data-hour="">
+          <path d="M0 -109V-18" strokeWidth="7" transform="rotate(-56)" />
+        </g>
+        <g data-minute="">
+          <path d="M0 -159V-18" strokeWidth="5" transform="rotate(48)" />
+        </g>
+        <circle r="4" fill="#d4fcff" />
+      </g>
+    </svg>
+  );
+}
+
+export function Eclipse() {
+  return (
+    <>
+      <span className={styles.sky} aria-hidden="true" />
+      <span
+        className={styles.eclipse}
+        data-eclipse=""
+        data-illustration="meridian-eclipse"
+        aria-hidden="true"
+      />
+      <span data-light="" className={styles.dust} aria-hidden="true" />
+      <Ephemeris />
+    </>
   );
 }

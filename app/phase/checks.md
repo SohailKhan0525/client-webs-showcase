@@ -2,6 +2,13 @@
 
 Tested 15 December 2026 in Chromium 158 through Python Playwright against the Next.js development server at /phase. Temporary browser screenshots were inspected during QA. These notes record the measured states.
 
+## Studio lights edition
+
+- Reviewed the horizon floor, three layered pitch landscapes, keyboard and waveform controls in Playwright Chromium at 1366, 768, 390 and 320 px. The document had no horizontal overflow. The floor extends beyond the section frame and is intentionally clipped at the edges. The listening dialog fit those widths, opened silently and restored focus to the opener on Escape. There were zero focusable elements inside artwork.
+- Wrote two D4s and a rest, disarmed manually and restored the exact previous melody using Undo take. A separate pass with sixteen shortcut presses ended writing at 16/16, with all notes in the expected descending order. Undo restored the original notes again. Changing preset disarmed writing. Returning kept the previous edits, then Reset preset restored the starting pattern. The guide disclosure explained the same flow.
+- ArrowRight on Sine selected Triangle. Switching to Square, changing Cascade to 129 BPM and downloading the result produced 164,093 stereo frames of 16-bit PCM at 44.1 kHz. In the software-renderer pass the analyser output reached 161, and leaving the instrument closed its audio context. Axe reported zero violations in studio scans at 1366, 390 and 320 px.
+- Headless Chromium failed to capture a full-height image and one image during playback, so normal viewport screenshots were used for visual checks. Physical-device audio and other browsers remain untested.
+
 ## Listening room verification
 
 - Opening the room created zero audio contexts. Play created one, and the oscilloscope measured a nonzero peak of 0.0956 from the active signal. Selecting Cascade and increasing tempo to 129 BPM persisted in the studio after Escape. Playback continued through the transition.

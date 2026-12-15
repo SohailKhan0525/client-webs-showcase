@@ -13,13 +13,15 @@ import {
   Expand,
   Menu,
   Play,
-  Plus,
+  ChevronDown,
+  Undo2,
   RotateCcw,
   Square,
   X,
 } from "lucide-react";
 import { linkedin } from "../shared";
 import { Synth, notes, patches, renderLoop, type Patch } from "./audio";
+import { Horizon, Matrix, Ridges } from "./Stage";
 import { Beams } from "./Beams";
 import { ListeningRoom } from "./ListeningRoom";
 import { LiveChrome, LiveSpectrum } from "./Visualizer";
@@ -34,6 +36,10 @@ const faq = [
   [
     "How do I play the keyboard?",
     "Tap a note in the keyboard section, or tab to a key and use A, S, D, F, G, H, J and K to play the octave. You can play over a running loop.",
+  ],
+  [
+    "How do I write a melody with the keys?",
+    "Turn on Write to loop. Each key replaces one step, starting at step 1. Choose Rest for a gap. Writing stops after sixteen steps or when you turn the switch off. Unplayed steps keep their previous notes. Undo take restores the sequence you started with.",
   ],
   [
     "How does the sequencer work?",
@@ -97,6 +103,8 @@ export default function Studio() {
   const [sounds, setSounds] = useState(patches);
   const [selected, setSelected] = useState(0);
   const [step, setStep] = useState(-1);
+  const [take, setTake] = useState<{ before: number[]; count: number; writing: boolean } | null>(null);
+  const writing = take?.writing ?? false;
   const [playing, setPlaying] = useState(false);
   const playHere = playing && !listening;
   const [pressed, setPressed] = useState(-1);
@@ -152,6 +160,11 @@ export default function Studio() {
     setPlaying(false);
   }
 
+  function choose(i: number) {
+    if (selected !== i) setTake(null);
+    setSelected(i);
+  }
+
   function change(delta: Partial<Patch>) {
     setSounds((prev) => prev.map((sound, i) => (i === selected ? { ...sound, ...delta } : sound)));
   }
@@ -185,11 +198,26 @@ export default function Studio() {
     }
   }
 
+  function playKey(pitch: number) {
+    if (pitch !== -1) void note(pitch);
+    if (!take?.writing) return;
+    const steps = patch.steps.slice();
+    steps[take.count] = pitch;
+    change({ steps });
+    const count = take.count + 1;
+    setTake({ ...take, count, writing: count < 16 });
+  }
+
+  function setSequence(steps: number[]) {
+    setTake(null);
+    change({ steps });
+  }
+
   function edit(index: number, pitch: number) {
     const steps = patch.steps.slice();
     steps[index] = steps[index] === pitch ? -1 : pitch;
     if (!playing && steps[index] !== -1) void note(pitch);
-    change({ steps });
+    setSequence(steps);
     setCell([index, pitch]);
   }
 
@@ -266,7 +294,8 @@ export default function Studio() {
           </nav>
           <div className={s.headerEnd}>
             {playing && (
-              <button type="button" className={s.stop} onClick={toggle}>
+              <button type="button" aria-label="Stop" className={s.stop} onClick={toggle}>
+                <Matrix steps={patch.steps} step={step} />
                 {playIcon}Stop
               </button>
             )}
@@ -303,6 +332,7 @@ export default function Studio() {
           </div>
           <div className={s.heroBox}>
             <div className={s.heroContent}>
+              <Horizon />
               <div className={s.pitch}>
                 <p className={s.kicker} data-title="">
                   <i>
@@ -379,15 +409,11 @@ export default function Studio() {
                 <button
                   type="button"
                   aria-label="Previous preset"
-                  onClick={() => setSelected((selected + 2) % 3)}
+                  onClick={() => choose((selected + 2) % 3)}
                 >
                   <ArrowLeft size={20} />
                 </button>
-                <button
-                  type="button"
-                  aria-label="Next preset"
-                  onClick={() => setSelected((selected + 1) % 3)}
-                >
+                <button type="button" aria-label="Next preset" onClick={() => choose((selected + 1) % 3)}>
                   <ArrowRight size={20} />
                 </button>
                 <button
@@ -441,10 +467,10 @@ export default function Studio() {
                             : undefined,
                       }}
                     >
-                      <Spectrum variant={i} />
+                      <Ridges variant={i} steps={sound.steps} />
                     </div>
                   </div>
-                  <button type="button" aria-pressed={i === selected} onClick={() => setSelected(i)}>
+                  <button type="button" aria-pressed={i === selected} onClick={() => choose(i)}>
                     <span>
                       {sound.name}
                       <small>
@@ -464,7 +490,73 @@ export default function Studio() {
                 <span className={s.kicker}>02 / Keyboard</span>
                 <h2>Find your notes.</h2>
               </div>
-              <p>Tap the keys to play. With a key in focus, use A through K on your keyboard.</p>
+              <p>
+                Tap a key or focus one and play with A through K. Write to loop adds one note or rest per
+                step.
+              </p>
+            </div>
+            <div className={s.writeConsole}>
+              <button
+                className={s.writeSwitch}
+                type="button"
+                role="switch"
+                aria-checked={writing}
+                onClick={() =>
+                  setTake(
+                    writing && take
+                      ? { ...take, writing: false }
+                      : { before: patch.steps, count: 0, writing: true },
+                  )
+                }
+              >
+                <i aria-hidden="true">
+                  <span />
+                </i>
+                Write to loop
+              </button>
+              <div className={s.writeReadout}>
+                <span role="status">
+                  {writing && take
+                    ? "Next step " + (take.count + 1) + " / 16"
+                    : take?.count
+                      ? take.count + " / 16 written"
+                      : "Play freely"}
+                </span>
+                <div
+                  className={s.writeMeter}
+                  role="progressbar"
+                  aria-label="Steps written"
+                  aria-valuemin={0}
+                  aria-valuemax={16}
+                  aria-valuenow={take?.count ?? 0}
+                >
+                  {patch.steps.map((_, i) => (
+                    <i
+                      key={i}
+                      data-filled={i < (take?.count ?? 0)}
+                      data-next={writing && i === take?.count}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className={s.writeTools}>
+                <button
+                  type="button"
+                  onClick={() => playKey(-1)}
+                  disabled={!writing}
+                  title="Write one silent step"
+                >
+                  Rest
+                </button>
+                <button
+                  type="button"
+                  disabled={!take?.count}
+                  onClick={() => take && setSequence(take.before)}
+                >
+                  <Undo2 size={15} />
+                  Undo take
+                </button>
+              </div>
             </div>
             <div className={s.keyDisplay}>
               <i />
@@ -480,7 +572,7 @@ export default function Studio() {
                 const i = shortcuts.indexOf(e.key.toUpperCase());
                 if (i >= 0) {
                   e.preventDefault();
-                  void note(i);
+                  playKey(i);
                 }
               }}
             >
@@ -491,9 +583,9 @@ export default function Studio() {
                   type="button"
                   key={name}
                   aria-keyshortcuts={shortcuts[i]}
-                  onClick={() => note(i)}
+                  onClick={() => playKey(i)}
                 >
-                  <span>{shortcuts[i]}</span>
+                  <kbd>{shortcuts[i]}</kbd>
                   <i aria-hidden="true" />
                   <strong>{name}</strong>
                 </button>
@@ -554,12 +646,19 @@ export default function Studio() {
               <button
                 type="button"
                 className={s.clear}
-                onClick={() => change({ steps: Array(16).fill(-1) })}
+                onClick={() => setSequence(Array(16).fill(-1))}
                 disabled={silent}
               >
                 Clear notes
               </button>
-              <button type="button" className={s.clear} onClick={() => change(patches[selected])}>
+              <button
+                type="button"
+                className={s.clear}
+                onClick={() => {
+                  setTake(null);
+                  change(patches[selected]);
+                }}
+              >
                 <RotateCcw size={15} />
                 Reset preset
               </button>
@@ -573,19 +672,7 @@ export default function Studio() {
               <div className={s.diagram}>
                 <Oscillator wave={patch.wave} />
               </div>
-              <label className={s.wave}>
-                Waveform
-                <select
-                  value={patch.wave}
-                  onChange={(e) => change({ wave: e.currentTarget.value as OscillatorType })}
-                >
-                  {["sine", "triangle", "sawtooth", "square"].map((x) => (
-                    <option value={x} key={x}>
-                      {x[0].toUpperCase() + x.slice(1)}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <Waveform value={patch.wave} choose={(wave) => change({ wave })} />
               <Range
                 name="Filter cutoff"
                 min={200}
@@ -710,13 +797,13 @@ export default function Studio() {
               {faq.map(([q, a], i) => (
                 <div key={q} className={s.question}>
                   <div className={s.rule} data-line="" />
-                  <details>
+                  <details name="phase-guide">
                     <summary>
                       <span className={s.issue} aria-hidden="true">
                         0{i + 1}
                       </span>
                       {q}
-                      <Plus size={21} />
+                      <ChevronDown size={21} />
                     </summary>
                     <p>{a}</p>
                   </details>
@@ -735,7 +822,7 @@ export default function Studio() {
           engine={engine}
           index={step}
           error={audioError}
-          select={setSelected}
+          select={choose}
           toggle={toggle}
           tempo={(bpm) => change({ bpm })}
           exit={() => setListening(false)}
@@ -757,5 +844,48 @@ export default function Studio() {
         </div>
       </footer>
     </div>
+  );
+}
+
+const waveforms = [
+  ["sine", "M1 10Q6 -5 11 10T21 10"],
+  ["triangle", "M1 10 6 2 16 18 21 10"],
+  ["sawtooth", "M1 17 11 3V17L21 3"],
+  ["square", "M1 10V3H11V17H21V10"],
+] as const;
+
+function Waveform({ value, choose }: { value: OscillatorType; choose: (wave: OscillatorType) => void }) {
+  const selected = waveforms.findIndex(([wave]) => wave === value);
+  return (
+    <fieldset className={s.wave}>
+      <legend>Waveform</legend>
+      <div className={s.wavePick} style={{ "--position": selected } as CSSProperties}>
+        {waveforms.map(([wave, d]) => (
+          <label key={wave}>
+            <input
+              type="radio"
+              name="waveform"
+              value={wave}
+              checked={wave === value}
+              onChange={() => choose(wave)}
+            />
+            <svg
+              viewBox="0 0 22 20"
+              width="22"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d={d} />
+            </svg>
+            {wave.charAt(0).toUpperCase() + wave.slice(1)}
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }
