@@ -11,15 +11,15 @@ import Cup from "./daybreak/Cup";
 import Watch from "./meridian/Watch";
 import Sculpture from "./phase/Sculpture";
 import { Ink, LinkedIcon, Logo } from "./Brand";
-import { linkedin } from "./shared";
-import { projects } from "./projects";
+import { linkedin, personalPortfolio } from "./shared";
+import { projects, mini } from "./projects";
 import s from "./home.module.css";
 
 export const metadata = sharePage(
   "home",
   "Zaheer — Web Designer & Developer",
-  `Websites from ${projects[0].price}. Try three live concepts by Mohd Zaheer Uddin and plan your site by LinkedIn message.`,
-  `Websites with character. Web design by Mohd Zaheer Uddin from ${projects[0].price}.`,
+  `Websites from ${mini.price}. Try three live concepts by Mohd Zaheer Uddin and plan your site by LinkedIn message.`,
+  `Websites with character. Web design by Mohd Zaheer Uddin from ${mini.price}.`,
 );
 
 const services = [
@@ -47,6 +47,11 @@ const steps = [
   ["Go live", "After your approval, I’ll publish the site and hand over the project files."],
 ];
 const faqs = [
+  [
+    "Pricing",
+    `Can I start with ${mini.price}?`,
+    "Yes. A Mini site gives you a mobile-friendly introduction with your name, a few words about what you do and a contact link. Send me your idea and your budget on LinkedIn. We’ll agree on what fits before I start.",
+  ],
   [
     "Pricing",
     `What do I get for ${projects[0].price}?`,
@@ -118,8 +123,12 @@ export default function Home() {
                 </em>
               </h1>
               <p className={s.bio} data-enter="">
-                I’m <strong>Mohd Zaheer Uddin</strong>. I design and build websites for founders, small
-                businesses and independent brands.
+                I’m{" "}
+                <a className={s.name} href={personalPortfolio} target="_blank" rel="noopener noreferrer">
+                  <strong>Mohd Zaheer Uddin</strong>
+                  <ArrowUpRight aria-hidden size={15} />
+                </a>
+                . I design and build websites for founders, small businesses and independent brands.
               </p>
               <div className={s.heroActions} data-enter="">
                 <a href="#work" className={s.button + " " + s.ditherButton}>
@@ -127,7 +136,7 @@ export default function Home() {
                 </a>
                 <a href="#pricing" className={s.smallLink}>
                   <span>
-                    Sites from <b>{projects[0].price}</b>
+                    Sites from <b>{mini.price}</b>
                   </span>{" "}
                   <ArrowDownRight size={17} />
                 </a>
@@ -196,6 +205,7 @@ export default function Home() {
           </div>
         </section>
         <section id="process" className={s.process + " " + s.block}>
+          <div className={s.starlight} data-starlight="" aria-hidden="true" />
           <div className={s.frame}>
             <div className={s.processTop}>
               <h2>
@@ -232,7 +242,10 @@ export default function Home() {
               <Ink />
             </em>
           </h2>
-          <p>Send me a message on LinkedIn. We’ll plan every detail by text.</p>
+          <p>
+            Share your idea and your budget. Mini sites start at {mini.price}, and we can plan everything by
+            text.
+          </p>
           <a href={linkedin} className={s.button} target="_blank" rel="noopener noreferrer">
             <LinkedIcon />
             Message me on LinkedIn
@@ -246,7 +259,9 @@ export default function Home() {
           <nav aria-label="Footer">
             <a href="#work">Work</a>
             <a href="#pricing">Pricing</a>
-            <a href="#brief">Start a project</a>
+            <a className={s.personal} href={personalPortfolio} target="_blank" rel="noopener noreferrer">
+              Personal portfolio <ArrowUpRight aria-hidden size={15} />
+            </a>
           </nav>
           <span>© {new Date().getFullYear()} Mohd Zaheer Uddin</span>
           <a href="#top" className={s.smallLink}>

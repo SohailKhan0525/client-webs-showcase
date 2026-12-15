@@ -33,3 +33,12 @@ export const projects = [
     action: "Make a loop and download your track",
   },
 ] as const;
+
+export const mini = {
+  slug: "mini",
+  tier: "Mini",
+  price: "₹499",
+  idea: "a mini site",
+} as const;
+
+export const packages = [mini, ...projects] as const;

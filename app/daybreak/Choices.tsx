@@ -24,8 +24,9 @@ import {
   Play,
   RotateCcw,
   Ban,
+  Shuffle,
 } from "lucide-react";
-import { Sunny, Drink, Dripper, Baked } from "./Art";
+import { Sunny, Drink, Dripper, Baked, QuestionCup } from "./Art";
 import style from "./daybreak.module.css";
 
 import gsap from "gsap";
@@ -216,7 +217,16 @@ export function Pastries() {
         return (
           <article key={name} data-depth="">
             <div data-bake={kind}>
+              <span aria-hidden="true" data-crumbs="">
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
               <Baked kind={kind} />
+              <span className={style.sideDrink} aria-hidden="true">
+                <Drink note={companion.note} temp={companion.temp} />
+              </span>
             </div>
             <h3>{name}</h3>
             <p>{text}</p>
@@ -234,7 +244,7 @@ export function HousePick() {
   const { choose, pastry } = useContext(TicketContext)!;
   return (
     <a className={style.choiceLink} href="#match" onClick={() => choose(menu[7], pastry)}>
-      Pick the spritz <span>₹{menu[7].price}</span>
+      Pick one spritz <span>₹{menu[7].price}</span>
       <ArrowUpRight size={16} aria-hidden />
     </a>
   );
@@ -281,10 +291,44 @@ function Options({
   );
 }
 
+export function SpritzMeasures() {
+  const [count, setCount] = useState(1);
+  return (
+    <>
+      <div className={style.glasses}>
+        <b>Glasses</b>
+        <Options
+          segmented
+          label="Spritz glasses"
+          options={["1", "2", "3", "4"]}
+          current={String(count)}
+          onSelect={(n) => setCount(Number(n))}
+        />
+      </div>
+      <dl className={style.ingredients} aria-live="polite" aria-atomic="true">
+        {[
+          [count * 2 + " shots", "Espresso"],
+          [count * 120 + " ml", "Orange soda"],
+          [count === 1 ? "1 slice" : count + " slices", "Orange"],
+        ].map(([amount, ingredient]) => (
+          <div key={ingredient}>
+            <dt>{ingredient}</dt>
+            <dd key={count}>{amount}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
 export function Menu() {
-  const { choose, pastry } = useContext(TicketContext)!;
+  const { choose, pastry, drink: current } = useContext(TicketContext)!;
   const [filter, setFilter] = useState("All");
   const drinks = menu.filter((drink) => filter === "All" || drink.temp === filter);
+  function surprise() {
+    const pool = drinks.filter((drink) => drink !== current);
+    choose(pool[Math.floor(Math.random() * pool.length)], pastry);
+  }
   return (
     <section className={style.paper} id="menu" aria-labelledby="menu-title">
       <div className={style.frame}>
@@ -300,15 +344,21 @@ export function Menu() {
             onSelect={setFilter}
           />
         </div>
-        <p className={style.menuHint}>
-          Choose a drink to make your own café ticket. Sample prices in rupees.
-        </p>
+        <div className={style.menuHint}>
+          <p>Choose a drink for your café ticket. Sample prices in rupees.</p>
+          <a href="#match" onClick={surprise}>
+            <Shuffle size={18} aria-hidden /> Surprise me
+          </a>
+        </div>
         <div className={style.rule} data-menu-line="" />
         <dl className={style.drinks} aria-live="polite">
           {drinks.map((drink, i) => (
             <div key={filter + drink.name} style={{ "--delay": i * 38 + "ms" } as CSSProperties}>
               <dt>
                 <span className={style.thumb} data-drink="">
+                  <small aria-hidden="true" data-order-no="">
+                    0{menu.indexOf(drink) + 1}
+                  </small>
                   <Drink note={drink.note} temp={drink.temp} />
                 </span>
                 <a href="#match" onClick={() => choose(drink, pastry)}>
@@ -407,17 +457,23 @@ export function Match() {
               <Sunny />
             </div>
             <span className={style.label}>Daybreak · Takeaway ticket</span>
+            <span className={style.pressMarks} aria-hidden="true" />
             <div role="status" aria-atomic="true">
-              <div className={style.result} key={selected.name}>
+              <div className={style.result} key={key}>
                 <div>
                   <h3>{selected.name}</h3>
                   <p>{selected.description}</p>
                 </div>
                 <span className={style.matchDrink}>
                   <Drink note={selected.note} temp={selected.temp} />
+                  {pastry && (
+                    <span aria-hidden="true">
+                      <Baked kind={pastry.kind} />
+                    </span>
+                  )}
                 </span>
               </div>
-              <div className={style.items} key={key}>
+              <div className={style.items} key={"items-" + key}>
                 <div>
                   <span>
                     {temp} · {note} · {selected.size}
@@ -559,7 +615,7 @@ export function Recipe() {
             <br />
             pour-over.
           </h2>
-          <div className={style.dripper}>
+          <div className={style.dripper} data-stage={step}>
             <Dripper />
           </div>
           <div className={style.servings}>
@@ -663,7 +719,7 @@ export function CoffeeQuestions() {
     <div className={style.frame}>
       <div>
         <h2 id="questions-title">
-          Coffee Q&amp;A<span>.</span>
+          Coffee Q&amp;A<span>.</span> <QuestionCup />
         </h2>
         <Options
           label="Question topic"

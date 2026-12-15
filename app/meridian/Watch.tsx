@@ -187,6 +187,14 @@ export default function Watch({
           <stop offset=".78" stopColor="#fff" stopOpacity="0" />
           <stop offset="1" stopColor="#ffedc7" stopOpacity=".07" />
         </linearGradient>
+        {objectId && (
+          <radialGradient id={id + "glint"}>
+            <stop stopColor="#fffff1" />
+            <stop offset=".13" stopColor="#fff7d1" stopOpacity=".87" />
+            <stop offset=".44" stopColor="#ffdd8b" stopOpacity=".24" />
+            <stop offset="1" stopColor="#f7ae50" stopOpacity="0" />
+          </radialGradient>
+        )}
         <clipPath id={id + "crystal"}>
           <circle r="233" />
         </clipPath>
@@ -344,7 +352,7 @@ export default function Watch({
         <circle r="240" fill={paint("black")} stroke={metal} strokeWidth="2.6" />
         <circle r="235" fill={metal} stroke="#301903" strokeWidth="1.8" />
         <circle data-base="" r="231" fill={color.base} stroke={rim} strokeWidth="3" />
-        <circle r="231" fill={paint("sun")} />
+        <circle data-sun="" r="231" fill={paint("sun")} />
         {secondaryReflection && (
           <circle r="231" fill={paint("sun")} transform="rotate(-55)" opacity=".27" />
         )}
@@ -412,6 +420,16 @@ export default function Watch({
           </g>
         )}
       </g>
+      {objectId && (
+        <g data-glint="" opacity="0">
+          <g transform="translate(0 -264)">
+            <circle r="61" fill={paint("glint")} />
+            <ellipse rx="116" ry="3.4" fill={paint("glint")} />
+            <ellipse rx="1.8" ry="45" fill={paint("glint")} />
+            <path d="M0 -13 Q1 -1 20 0 Q1 1 0 13 Q-1 1 -20 0 Q-1 -1 0 -13" fill="#fffffa" />
+          </g>
+        </g>
+      )}
     </svg>
   );
 }

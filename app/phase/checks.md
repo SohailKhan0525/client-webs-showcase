@@ -1,5 +1,18 @@
 # Phase verification
 
+## Three voices in light
+
+Verified in Chromium against an isolated Next development copy. The GPU test used WebGL2 via SwiftShader. A second run disabled WebGL to exercise the software renderer. The software path renders a still surface per voice while the stage, lighting and type continue to move.
+
+- **Arrival.** Observed Velvet → Cascade → Aurora and zero audio contexts. After a full scroll out and back, the act changes landed at 1.366 s and 2.822 s from the restored Velvet state. Playing during the next Velvet opening held that preset beyond the end of the preview and created one audio context. The previous and next controls stepped through the three distinct metal forms. Stopping playback returned the controls to idle.
+- **Layout.** Reviewed the stage and editing sections at 1366, 1080, 768, 390 and 320 CSS pixels. No page-level horizontal overflow appeared. At 390 px the listening room fitted in both dimensions and Escape returned focus to its launcher. The guide’s alternate launcher also returned focus on dismissal. No controls were inside the illustrations. Axe found no violations at 1366, 390 or 320 px.
+- **Editing.** Switched presets, wrote two matching pitches and a rest, and restored the previous take. Verified both shift directions, reverse, undo, first-bar repeat, clear, undo clear, reset, keyboard grid navigation and note activation against the underlying step values. Arrow keys changed oscillator type and adjusting decay changed the plotted points. Two taps 500 ms apart produced 120 BPM.
+- **Export.** At 120 BPM the one-, two- and four-repeat downloads contained 176400, 352800 and 705600 stereo frames respectively, at 44.1 kHz and 16 bits. Every repetition within each file matched the first loop byte for byte. Web Audio rendered each download separately.
+- **Links.** A guide shortcut navigated to the keyboard. Confirmed the creator and LinkedIn anchors target the shared portfolio and profile. TypeScript passed.
+
+Physical speakers and real phone hardware were outside this browser check. The timing measurements describe the tested browser run. Software-emulated GPU rendering under load can delay individual frames.
+
+
 Tested 15 December 2026 in Chromium 158 through Python Playwright against the Next.js development server at /phase. Temporary browser screenshots were inspected during QA. These notes record the measured states.
 
 ## Studio lights edition

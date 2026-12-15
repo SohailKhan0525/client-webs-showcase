@@ -63,3 +63,18 @@ Review [designs.here’s component source](https://github.com/designs-here/desig
 | accordion, footer-glow | Reveal each help answer beneath a turning chevron. Finish in a low wash of the chosen sound colour and link to the portfolio owner on LinkedIn. |
 
 Eliminate idle motion. Check the stage at phone, tablet and wide widths, plus the listening room and the writing flow. Test writing repeated notes, rests, undo, changing sounds and resetting the grid. Confirm audio remains opt-in and the downloadable WAV matches the chosen tempo.
+
+## Three voices in light
+
+[Arturia’s Pigments](https://www.arturia.com/products/software-instruments/pigments/overview) pairs sound design with visual feedback. Map the three Phase voices to three silhouettes, from a copper rosette through a cyan folded triangle to a lavender ripple. Keep those identities on the keys, score, studio lights and record. [Ableton Move’s editing guide](https://www.ableton.com/en/move/manual/) shows how copying a bar helps build a loop. Bring that idea into this two-bar sequencer with a visible first-bar repeat command and undo.
+
+| Area | New interaction and motion |
+| --- | --- |
+| Arrival | A silent, scoped entrance opens on Velvet, moves to Cascade at 1.35 s and settles into Aurora after 2.8 s. Morph the actual metal surface and travel the stage lighting, dial, title and player together. Finish within five seconds. A full exit and re-entry restarts the show until the user takes over. Preserve the editorial state and never create audio on arrival. |
+| Sounds and keyboard | Add three distinct miniature skies and note-driven landscapes. Read back actual notes in a miniature piano roll above the keys. Keep rest markers, shortcut labels and the writing tools. |
+| Sequencer | Give the two bars a dedicated strip to shift notes, repeat a bar or reverse the pattern. Offer a direct undo without resetting a sound. |
+| Tone and time | Relate the faders to an envelope plot, timing subdivisions and echo reflections. Add tap tempo for the rhythm a visitor has in mind. |
+| Export | Slide a printed sleeve behind the vinyl with a live version of the melody. Let musicians choose a single loop or a longer repeat in the WAV file. |
+| Guide and credits | Lead from each answer directly to its relevant control. Finish with the creator’s own portfolio and a small LinkedIn invitation for website work from ₹499. |
+
+Verify all three silhouettes and palettes on desktop and phones. Confirm the quiet entry, exit and re-entry, manual override, listening room, keyboard, grid edits, tap timing, repeated WAV samples, guide links, footer destinations and keyboard controls.

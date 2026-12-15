@@ -223,7 +223,7 @@ export class Synth {
   }
 }
 
-export async function renderLoop(patch: Patch): Promise<Blob> {
+export async function renderLoop(patch: Patch, repeats: 1 | 2 | 4 = 1): Promise<Blob> {
   const rate = 44100;
   const frames = Math.round((16 * 30 * rate) / patch.bpm);
   // A full warm-up pass carries the final notes and delays across the loop boundary.
@@ -237,12 +237,13 @@ export async function renderLoop(patch: Patch): Promise<Blob> {
     });
   }
   const buffer = await context.startRendering();
-  const data = new DataView(new ArrayBuffer(44 + frames * 4));
+  const bytes = frames * 4 * repeats;
+  const data = new DataView(new ArrayBuffer(44 + bytes));
   const label = (offset: number, text: string) => {
     for (let i = 0; i < text.length; i++) data.setUint8(offset + i, text.charCodeAt(i));
   };
   label(0, "RIFF");
-  data.setUint32(4, 36 + frames * 4, true);
+  data.setUint32(4, 36 + bytes, true);
   label(8, "WAVEfmt ");
   data.setUint32(16, 16, true);
   data.setUint16(20, 1, true);
@@ -252,7 +253,7 @@ export async function renderLoop(patch: Patch): Promise<Blob> {
   data.setUint16(32, 4, true);
   data.setUint16(34, 16, true);
   label(36, "data");
-  data.setUint32(40, frames * 4, true);
+  data.setUint32(40, bytes, true);
   for (let channel = 0; channel < 2; channel++) {
     const samples = buffer.getChannelData(channel);
     for (let i = 0; i < frames; i++) {
@@ -260,5 +261,8 @@ export async function renderLoop(patch: Patch): Promise<Blob> {
       data.setInt16(44 + i * 4 + channel * 2, Math.round(sample * 32767), true);
     }
   }
+  // Copy the exact rendered PCM so every join has the same loop boundary.
+  const pcm = new Uint8Array(data.buffer, 44);
+  for (let i = 1; i < repeats; i++) pcm.copyWithin(i * frames * 4, 0, frames * 4);
   return new Blob([data.buffer], { type: "audio/wav" });
 }

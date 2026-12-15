@@ -13,7 +13,7 @@ import { Morning } from "../app/daybreak/Art";
 import { Mark, Orbit } from "../app/phase/Signals";
 import Watch, { mark } from "../app/meridian/Watch";
 import { Current } from "../app/Current";
-import { projects } from "../app/projects";
+import { mini } from "../app/projects";
 import { paintRibbon } from "../app/ribbon";
 import { renderMetal } from "../app/phase/metal";
 
@@ -136,7 +136,7 @@ function Home() {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {text(dm, projects[0].price.slice(1), 30, -0.6, "#aecfff").at(176, 563)}
+      {text(dm, mini.price.slice(1), 30, -0.6, "#aecfff").at(176, 563)}
       <circle cx="1099" cy="102" r="28" fill="url(#globe)" />
       <circle cx="1105" cy="514" r="41" fill="url(#chrome)" />
       <circle cx="654" cy="466" r="16" fill="url(#globe)" />
@@ -341,7 +341,7 @@ function Showcase() {
           fill="none"
         />
       </g>
-      {text(dm, projects[0].price.slice(1), 51, -1.7, "#bcd4ff").at(353, 1434)}
+      {text(dm, mini.price.slice(1), 51, -1.7, "#bcd4ff").at(353, 1434)}
       {text(label, "Message Mohd Zaheer Uddin on LinkedIn", 32, -0.96, ink).at(544, 1427)}
     </>
   );

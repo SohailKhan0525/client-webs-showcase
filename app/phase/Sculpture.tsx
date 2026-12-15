@@ -76,7 +76,7 @@ export default function Sculpture({ variant = 0 }: { variant?: number }) {
     <div
       data-illustration=""
       role="img"
-      aria-label="A ring of folded chrome reflecting blue and lavender waves"
+      aria-label="A ring of folded chrome reflecting the stage lights"
       style={{
         position: "relative",
         width: "100%",
@@ -100,17 +100,19 @@ export default function Sculpture({ variant = 0 }: { variant?: number }) {
               )}
             </linearGradient>
           </defs>
-          <g transform="rotate(-40 200 200)" fill="none" stroke={"url(#" + id + ")"}>
-            <ellipse cx="200" cy="200" rx="155" ry="96" strokeWidth="116" />
-            {[98, 74, 69, 31, 26, 15, 9].map((w) => (
-              <ellipse
+          <g fill="none" stroke={"url(#" + id + ")"} strokeLinejoin="round">
+            {[104, 88, 70, 47, 25, 9].map((w) => (
+              <path
                 key={w}
-                cx="200"
-                cy="200"
-                rx="155"
-                ry="96"
                 strokeWidth={w}
-                transform={"rotate(" + w * 0.1 + " 200 200)"}
+                transform={"rotate(" + w * 0.075 + " 200 200)"}
+                d={
+                  [
+                    "M60 240 C60 140 215 44 290 71 C434 134 189 394 92 310 Q60 290 60 240Z",
+                    "M105 148 Q204 86 262 76 Q316 69 316 131 L324 275 Q328 315 285 320 L111 300 Q31 270 105 148Z",
+                    "M162 108 Q201 13 241 106 Q255 148 304 150 Q389 160 314 228 Q283 247 295 300 Q313 372 232 323 Q201 295 157 326 Q84 370 105 282 Q120 244 75 208 Q18 142 103 145 Q152 149 162 108Z",
+                  ][variant]
+                }
               />
             ))}
           </g>

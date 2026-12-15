@@ -17,8 +17,10 @@ import {
   ArrowDownRight,
 } from "lucide-react";
 import { LinkedIcon, Logo } from "./Brand";
-import { linkedin } from "./shared";
-import { projects } from "./projects";
+import { linkedin, personalPortfolio } from "./shared";
+import { mini, packages, projects } from "./projects";
+import { StudioBot } from "./StudioArt";
+import { MiniOffer } from "./Mini";
 import s from "./home.module.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -233,7 +235,13 @@ export function Questions({ questions }: { questions: readonly Question[] }) {
             ))}
           </div>
         </div>
-        <div>
+        <a className={s.botLink} href={personalPortfolio} target="_blank" rel="noopener noreferrer">
+          <StudioBot />
+          <span>
+            Explore my AI &amp; software projects <ArrowUpRight size={17} />
+          </span>
+        </a>
+        <div className={s.answers}>
           {questions.map(([topic, q, a]) => (
             <details key={q} name="answers" hidden={group !== 0 && topic !== filters[group]}>
               <summary>
@@ -253,25 +261,53 @@ export function Questions({ questions }: { questions: readonly Question[] }) {
 
 export function Budget() {
   const [index, setIndex] = useState(0);
+  const [budget, setBudget] = useState("");
+  const [description, setDescription] = useState("");
+  const selected = packages[index];
   const [topic, setTopic] = useState("");
   const [status, setStatus] = useState("");
   const [custom, setCustom] = useState<string | null>(null);
   const output = useRef<HTMLTextAreaElement>(null);
-  const text =
-    custom ??
-    "Hi Zaheer, I’m interested in " +
-      projects[index].idea +
-      (topic.trim() ? " for " + topic.trim().replace(/[.?!]+$/, "") : "") +
-      `. I saw your ${projects[index].tier} package starts at ${projects[index].price}. Could we discuss what’s included and the timeline here on LinkedIn?`;
+  const amount = budget.trim();
+  const personal = topic.trim().replace(/[.?!]+$/, "");
+  const request = selected
+    ? "I’m interested in " + selected.idea + (personal ? " for " + personal : "") + "."
+    : "I’m looking for a website" + (personal ? " for " + personal : "") + ".";
+  const estimate = selected
+    ? " I saw your " + selected.tier + " package starts at " + selected.price + "."
+    : "";
+  const detail = description.trim()
+    ? " About my business — " + description.trim().replace(/[.?!]+$/, "") + "."
+    : "";
+  const allowance = amount ? " My budget is ₹" + Number(amount).toLocaleString("en-IN") + "." : "";
+  const ask =
+    !selected || amount
+      ? " Could you suggest what would work for me? I’d like to discuss it here on LinkedIn."
+      : " Could we discuss what’s included and the timeline here on LinkedIn?";
+  const text = custom ?? "Hi Zaheer, " + request + detail + estimate + allowance + ask;
   useLayoutEffect(() => {
     const area = output.current;
     if (!area) return;
-    area.style.height = "auto";
-    area.style.height = Math.ceil(area.scrollHeight + 2) + "px";
+    const fit = () => {
+      area.style.height = "auto";
+      area.style.height = Math.ceil(area.scrollHeight + 2) + "px";
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
   }, [text]);
   function change(i: number) {
     setIndex(i);
     setStatus("");
+  }
+  function applyCard(card: { name: string; line: string }) {
+    setTopic(card.name.trim());
+    setDescription(card.line.trim());
+    change(0);
+    requestAnimationFrame(() => {
+      document.getElementById("brief")?.scrollIntoView({ block: "start" });
+      output.current?.focus({ preventScroll: true });
+    });
   }
   async function copy() {
     try {
@@ -293,10 +329,11 @@ export function Budget() {
               Website <em>pricing.</em>
             </h2>
             <p>
-              One-time website prices in Indian rupees. We’ll agree on the full cost and scope by text
-              before I start.
+              One-time website prices in Indian rupees. We’ll agree on the full cost and scope by text before
+              I start.
             </p>
           </div>
+          <MiniOffer onSelect={() => change(0)} onUse={applyCard} />
           <div className={s.rates}>
             {projects.map((p, i) => (
               <div className={s.rate} data-light="" key={p.slug}>
@@ -325,7 +362,7 @@ export function Budget() {
                 </ul>
                 <a
                   href="#brief"
-                  onClick={() => change(i)}
+                  onClick={() => change(i + 1)}
                   className={s.pick}
                   aria-label={"Start a brief for the " + p.tier + " website"}
                 >
@@ -338,8 +375,8 @@ export function Budget() {
             ))}
           </div>
           <p className={s.note}>
-            The demos show design possibilities. I quote extra features separately. Domain names, hosting
-            and paid services cost extra.
+            The demos show design possibilities. I quote extra features separately. Domain names, hosting and
+            paid services cost extra.
           </p>
         </div>
       </section>
@@ -350,12 +387,12 @@ export function Budget() {
               Start a <em>project.</em>
             </h2>
             <p>
-              Choose a package and tell me about your business. Copy your draft and paste it into a LinkedIn
+              Choose a package or share your budget. Edit the draft, then copy and paste it into a LinkedIn
               message.
             </p>
             <fieldset id="level" className={s.options}>
               <legend>Website package</legend>
-              {projects.map((p, i) => (
+              {packages.map((p, i) => (
                 <label key={p.slug}>
                   <input
                     type="radio"
@@ -368,22 +405,88 @@ export function Budget() {
                   <span>From {p.price}</span>
                 </label>
               ))}
+              <label className={s.unsure}>
+                <input
+                  type="radio"
+                  name="package"
+                  value="-1"
+                  checked={index === -1}
+                  onChange={() => change(-1)}
+                />
+                <b>Help me choose</b>
+              </label>
             </fieldset>
-            <label htmlFor="business">
-              Your business <span>(optional)</span>
-            </label>
-            <input
-              id="business"
-              value={topic}
-              placeholder="e.g. my architecture studio"
-              maxLength={110}
-              onChange={(e) => {
-                setTopic(e.target.value);
-                setStatus("");
-              }}
-            />
+            <div className={s.fields}>
+              <div>
+                <label htmlFor="business">
+                  Your business <span>(optional)</span>
+                </label>
+                <input
+                  id="business"
+                  value={topic}
+                  placeholder="e.g. Luna Studio"
+                  maxLength={110}
+                  onChange={(e) => {
+                    setTopic(e.target.value);
+                    setStatus("");
+                  }}
+                />
+              </div>
+              <div>
+                <label htmlFor="budget">
+                  Budget in ₹ <span>(optional)</span>
+                </label>
+                <input
+                  id="budget"
+                  inputMode="numeric"
+                  value={budget}
+                  placeholder={"e.g. " + mini.price.slice(1)}
+                  maxLength={12}
+                  onChange={(e) => {
+                    const value = e.target.value.replace(/[,₹ ]/g, "");
+                    if (/^\d{0,9}$/.test(value)) {
+                      setBudget(value);
+                      setStatus("");
+                    }
+                  }}
+                />
+              </div>
+            </div>
+            {description && (
+              <div className={s.fromCard}>
+                From your card · {description}{" "}
+                <button
+                  onClick={() => {
+                    setDescription("");
+                    setStatus("");
+                  }}
+                >
+                  Remove
+                </button>
+              </div>
+            )}
           </div>
           <div className={s.message}>
+            <svg
+              data-postmark=""
+              viewBox="0 0 135 80"
+              className={s.stamp}
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              {[0, 1, 2, 3].map((i) => (
+                <path key={i} transform={"translate(0 " + i * 7 + ")"} d="M2 27q16 -10 32 0t32 0" />
+              ))}
+              <circle cx="95" cy="40" r="36" />
+              <circle cx="95" cy="40" r="29" strokeDasharray="2 4" strokeWidth="3" />
+              <path
+                transform="translate(77 23) scale(.86)"
+                fill="currentColor"
+                stroke="none"
+                d="M9 2h33l-7.5 7.6h-29zM2 38l27-26h11L21 30.4h18.5L36 38zM3 28.4 19.8 12h5L1 35.3z"
+              />
+            </svg>
             <div className={s.to}>
               <LinkedIcon />
               To Mohd Zaheer Uddin
@@ -426,7 +529,7 @@ export function Budget() {
             <span role="status" className={s.status}>
               {status ||
                 (custom !== null
-                  ? "Your edits are kept until you choose the suggested text."
+                  ? "Your own text is preserved. Choose “Use suggestion” to include updated details."
                   : "You can edit this draft. Nothing is sent automatically.")}
             </span>
           </div>
@@ -456,113 +559,217 @@ export function Choreography({ children }: { children: ReactNode }) {
   useGSAP(
     () => {
       const media = gsap.matchMedia();
-      media.add({ large: "(min-width: 761px)", small: "(max-width: 760px)" }, ({ conditions }) => {
-        const small = conditions?.small;
-        const enter = (trigger: string) => ({
-          trigger,
-          start: "top 88%",
-          toggleActions: "play none none none",
-        });
-        const scrub = (trigger: string, end: string) => ({ trigger, start: "top 90%", end, scrub: true });
-        gsap
-          .timeline({ defaults: { ease: "power3.out" } })
-          .from("#intro [data-enter]", { y: small ? 14 : 26, opacity: 0.85, duration: 0.82, stagger: 0.08 })
-          .from("#intro [data-stroke]", { strokeDasharray: 1, strokeDashoffset: 1, duration: 0.84 }, 0.32)
-          .from("#intro [data-wind]", { xPercent: 7, opacity: 0.1, duration: 1.6 }, 0);
-        gsap.fromTo(
-          "#intro [data-status-dot]",
-          { scale: 0.78 },
-          {
-            scale: 1.12,
-            yoyo: true,
-            repeat: 3,
-            duration: 0.43,
-            ease: "sine.inOut",
-            clearProps: "transform",
-          },
-        );
-        gsap.from("#work article", {
-          y: 28,
-          rotation: 1.6,
-          scale: 0.98,
-          duration: 0.82,
-          stagger: 0.085,
-          ease: "power3.out",
-          scrollTrigger: enter("#work"),
-        });
-        gsap
-          .timeline({ scrollTrigger: enter("#services") })
-          .from("#services [data-draft]", {
-            strokeDasharray: 1,
-            strokeDashoffset: 1,
-            duration: 0.9,
-            stagger: 0.12,
-          })
-          .from(
-            "#services [data-symbol]",
+      media.add(
+        { large: "(min-width: 761px)", small: "(max-width: 760px)", stacked: "(max-width:980px)" },
+        ({ conditions }) => {
+          const small = conditions?.small;
+          const enter = (trigger: string) => ({
+            trigger,
+            start: "top 88%",
+            toggleActions: "play none none none",
+          });
+          const scrub = (trigger: string, end: string) => ({ trigger, start: "top 90%", end, scrub: true });
+          gsap
+            .timeline({ defaults: { ease: "power3.out" } })
+            .from("#intro [data-enter]", { y: small ? 14 : 26, opacity: 0.85, duration: 0.82, stagger: 0.08 })
+            .from("#intro [data-stroke]", { strokeDasharray: 1, strokeDashoffset: 1, duration: 0.84 }, 0.32)
+            .from("#intro [data-wind]", { xPercent: 7, opacity: 0.1, duration: 1.6 }, 0);
+          gsap.fromTo(
+            "#intro [data-status-dot]",
+            { scale: 0.78 },
             {
-              scale: 0.55,
-              transformOrigin: "50% 50%",
-              rotation: -23,
-              stagger: 0.13,
-              ease: "back.out(1.7)",
-              duration: 0.65,
+              scale: 1.12,
+              yoyo: true,
+              repeat: 3,
+              duration: 0.43,
+              ease: "sine.inOut",
+              clearProps: "transform",
             },
-            0.22,
           );
-        gsap
-          .timeline({ scrollTrigger: scrub("#process", small ? "bottom 72%" : "top 18%") })
-          .from("#process [data-route]", {
+          gsap
+            .timeline({ scrollTrigger: enter("#work") })
+            .from("#work article", {
+              y: 28,
+              rotation: 1.6,
+              scale: 0.98,
+              duration: 0.82,
+              stagger: 0.085,
+              ease: "power3.out",
+            })
+            .from(
+              "#work [data-peace]",
+              { rotate: -34, transformOrigin: "30% 85%", ease: "back.out(2.2)", duration: 0.8 },
+              0.15,
+            )
+            .from(
+              "#work [data-minute]",
+              { rotation: -160, svgOrigin: "0 0", duration: 1.15, ease: "power3.out" },
+              0.25,
+            )
+            .from(
+              "#work [data-illustration='phase-cover']",
+              { rotate: 25, scale: 0.79, ease: "power3.out", duration: 1.25 },
+              0.3,
+            );
+          gsap
+            .timeline({ scrollTrigger: enter("#services") })
+            .from(
+              "#services [data-swatch]",
+              {
+                scale: 0.1,
+                transformOrigin: "50% 50%",
+                y: 18,
+                stagger: 0.06,
+                duration: 0.55,
+                ease: "back.out(1.5)",
+              },
+              0,
+            )
+            .from(
+              "#services [data-draft]",
+              {
+                strokeDasharray: 1,
+                strokeDashoffset: 1,
+                duration: 0.9,
+                stagger: 0.12,
+              },
+              0,
+            )
+            .from(
+              "#services [data-symbol]",
+              {
+                scale: 0.55,
+                transformOrigin: "50% 50%",
+                rotation: -23,
+                stagger: 0.13,
+                ease: "back.out(1.7)",
+                duration: 0.65,
+              },
+              0.22,
+            );
+          const path = scope.current!.querySelector<SVGPathElement>("#process [data-route]")!;
+          const plane = scope.current!.querySelector<SVGGElement>("#process [data-plane]")!;
+          const flight = { progress: 0 };
+          const length = path.getTotalLength();
+          // Use the trail geometry itself for the glider’s tangent and position.
+          const fly = () => {
+            const d = flight.progress * length;
+            const a = path.getPointAtLength(d);
+            const b = path.getPointAtLength(d + 1);
+            const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 18;
+            const scale = 0.45 + flight.progress * 0.55;
+            plane.setAttribute(
+              "transform",
+              "translate(" + a.x + " " + a.y + ") rotate(" + angle + ") scale(" + scale + ")",
+            );
+          };
+          fly();
+          const stacked = conditions?.stacked;
+          gsap
+            .timeline({ scrollTrigger: scrub("#process", stacked ? "bottom 80%" : "top 10%") })
+            .from("#process [data-route]", {
+              strokeDasharray: 1,
+              strokeDashoffset: 1,
+              ease: "none",
+              duration: 1,
+            })
+            .to(flight, { progress: 0.999, duration: 1, ease: "none", onUpdate: fly }, 0)
+            .from("#process [data-starlight]", { opacity: 0.1, y: 14, duration: 0.8 }, 0)
+            .from(
+              "#process [data-line]",
+              {
+                [stacked ? "scaleY" : "scaleX"]: 0,
+                transformOrigin: "top left",
+                ease: "none",
+                duration: 0.85,
+              },
+              0.15,
+            )
+            .from(
+              "#process [data-stop]",
+              { backgroundColor: "#131925", color: "#ffffff", ease: "none", stagger: 0.22, duration: 0.12 },
+              0.15,
+            );
+          gsap
+            .timeline({ scrollTrigger: enter("#pricing") })
+            .from("#pricing [data-dawn]", { y: 145, duration: 1.45, ease: "power3.out" }, 0)
+            .from(
+              "#pricing [data-boat]",
+              { x: -92, rotation: -8, transformOrigin: "50% 80%", duration: 1.6, ease: "power3.out" },
+              0,
+            )
+            .from("#pricing [data-sparkles] path", { opacity: 0.04, stagger: 0.1, duration: 0.75 }, 0.33)
+            .from("#pricing [data-birds]", { x: 68, y: 38, duration: 1.8, ease: "sine.out" }, 0)
+            .from(
+              "#pricing [data-line]",
+              {
+                scaleX: 0,
+                transformOrigin: "left",
+                duration: 0.62,
+                stagger: 0.1,
+                ease: "power2.out",
+              },
+              0,
+            )
+            .from(
+              "#pricing [data-art-band]",
+              { yPercent: -55, opacity: 0.18, duration: 0.72, stagger: 0.09, ease: "power3.out" },
+              0,
+            )
+            .from("#pricing [data-price]", { y: 14, duration: 0.65, stagger: 0.1, ease: "power3.out" }, 0.12);
+          gsap
+            .timeline({ scrollTrigger: scrub("#brief", "top 52%") })
+            .from("#brief [data-postmark]", {
+              rotation: 25,
+              scale: 1.6,
+              y: -12,
+              opacity: 0,
+              transformOrigin: "50% 50%",
+              ease: "power1.in",
+            })
+            .from(
+              "#brief [data-line]",
+              {
+                scaleX: 0,
+                transformOrigin: "left",
+                ease: "none",
+              },
+              0,
+            );
+          gsap
+            .timeline({ scrollTrigger: enter("#faq") })
+            .from("#faq [data-cross]", { rotate: -90, duration: 0.46, stagger: 0.07 }, 0)
+            .from(
+              "#faq [data-bot]",
+              { y: 34, rotation: 12, transformOrigin: "center", ease: "back.out(1.75)", duration: 0.86 },
+              0.05,
+            )
+            .to(
+              "#faq [data-wave]",
+              {
+                rotation: -18,
+                transformOrigin: "50% 90%",
+                duration: 0.27,
+                repeat: 3,
+                yoyo: true,
+                ease: "sine.inOut",
+              },
+              0.18,
+            )
+            .fromTo(
+              "#faq [data-blink]",
+              { scaleY: 1 },
+              { transformOrigin: "center", scaleY: 0.1, yoyo: true, repeat: 1, duration: 0.09 },
+              1.3,
+            );
+          gsap.from("#contact [data-stroke]", {
             strokeDasharray: 1,
             strokeDashoffset: 1,
-            ease: "none",
-            duration: 1,
-          })
-          .from("#process [data-plane]", { x: -75, y: 44, rotate: 18, opacity: 0.3, duration: 1 }, 0)
-          .from(
-            "#process [data-line]",
-            { [small ? "scaleY" : "scaleX"]: 0, transformOrigin: "top left", ease: "none", duration: 0.85 },
-            0.15,
-          )
-          .from(
-            "#process [data-stop]",
-            { backgroundColor: "#131925", color: "#ffffff", ease: "none", stagger: 0.22, duration: 0.12 },
-            0.15,
-          );
-        gsap
-          .timeline({ scrollTrigger: enter("#pricing") })
-          .from("#pricing [data-line]", {
-            scaleX: 0,
-            transformOrigin: "left",
-            duration: 0.62,
-            stagger: 0.1,
-            ease: "power2.out",
-          })
-          .from(
-            "#pricing [data-art-band]",
-            { yPercent: -55, opacity: 0.18, duration: 0.72, stagger: 0.09, ease: "power3.out" },
-            0,
-          )
-          .from("#pricing [data-price]", { y: 14, duration: 0.65, stagger: 0.1, ease: "power3.out" }, 0.12);
-        gsap.from("#brief [data-line]", {
-          scaleX: 0,
-          transformOrigin: "left",
-          ease: "none",
-          scrollTrigger: scrub("#brief", "top 52%"),
-        });
-        gsap.from("#faq [data-cross]", {
-          rotate: -90,
-          duration: 0.46,
-          stagger: 0.07,
-          scrollTrigger: enter("#faq"),
-        });
-        gsap.from("#contact [data-stroke]", {
-          strokeDasharray: 1,
-          strokeDashoffset: 1,
-          duration: 0.8,
-          scrollTrigger: enter("#contact"),
-        });
-      });
+            duration: 0.8,
+            scrollTrigger: enter("#contact"),
+          });
+        },
+      );
       const resize = new ResizeObserver(() => ScrollTrigger.refresh());
       if (scope.current) resize.observe(scope.current);
       return () => {

@@ -4,10 +4,10 @@ A Next.js portfolio with three independent, interactive concept websites. Each U
 
 | Path | Experience |
 | --- | --- |
-| / | Animated sapphire, jade and rose-gold ribbon, grid, carousel and list views, pricing from ₹999 and an editable LinkedIn draft |
-| /daybreak | Animated café mascot, illustrated menu, shareable and printable ticket, pour-over guide, bloom timer and brew calculator |
-| /meridian | Day and night watch lighting, loupe, draggable dial comparison, shareable finishes and fit guide |
-| /phase | Audio-reactive sculpture, playable synth, live note writing and undo, loop editor, full-screen listening room and WAV export |
+| / | Animated sapphire, jade and rose-gold ribbon, grid, carousel and list views, four options from ₹499, a free illustrated business card maker and a budget-aware LinkedIn draft |
+| /daybreak | Three-drink opening, temperature-based recommendations, illustrated menu, shareable and printable ticket, pour-over guide, bloom timer and brew calculator |
+| /meridian | Automated dial showcase, crystal glint, movable loupe, draggable dial comparison, fit and skin tone previews, shareable finishes and watch portrait export |
+| /phase | Three silent sculptures, audio-reactive synth, piano roll, tap tempo, pattern editing, listening room and WAV export with repeat options |
 
 ## Development
 
@@ -17,7 +17,9 @@ For Vercel use the Next.js preset, repository root, npm and the package build sc
 
 ## Content and behavior
 
-- Change names, package descriptions and prices in [app/projects.ts](app/projects.ts). Change the profile URL in [app/shared.ts](app/shared.ts). The prices are suggested INR starting points. Confirm each scope and quote individually.
+- Change names, package descriptions and prices in [app/projects.ts](app/projects.ts). Change the LinkedIn and [personal portfolio](https://mohdzaheeruddin0525.vercel.app/) URLs in [app/shared.ts](app/shared.ts). The prices are suggested INR starting points. Confirm each scope and quote individually.
+- Mini starts at ₹499 for a short introduction and a contact link. Simple starts at ₹999 for a four-section page. Premium starts at ₹3,999 and Immersive at ₹9,999. The optional budget field accepts whole rupees, including amounts under ₹499. The contact link remains available at any amount.
+- The free card is a 1600 × 900 PNG. The illustration, text and download are generated on the visitor’s device. Only the business name and description are used if the visitor asks to carry those details to the brief.
 - The brief is assembled locally. No inquiry is sent by the website. Visitors copy the draft and send it themselves through LinkedIn.
 - Phase generates sound after a user action, renders loops in the browser and stops playback on departure. It does not upload recordings.
 - The demos are original portfolio concepts. They do not accept orders, payments or reservations.

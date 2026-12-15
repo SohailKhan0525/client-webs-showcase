@@ -4,9 +4,10 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, ChevronLeft } from "lucide-react";
 import "@fontsource-variable/cormorant-garamond";
 import "@fontsource-variable/cormorant-garamond/wght-italic.css";
-import { linkedin } from "../shared";
+import { linkedin, personalPortfolio } from "../shared";
+import { mini } from "../projects";
 import { mark } from "./Watch";
-import { Blueprint, Gears, ProfileSketch } from "./Drawings";
+import { CaseStudy, GearStudy } from "./Studies";
 import {
   CompareButton,
   Collection,
@@ -16,6 +17,7 @@ import {
   Menu,
   Palette,
   Selection,
+  Specifications,
 } from "./Collection";
 import styles from "./meridian.module.css";
 
@@ -25,15 +27,6 @@ export const metadata: Metadata = sharePage(
   "Explore an original watch concept by Mohd Zaheer Uddin. Compare dial finishes, inspect the details and preview the 38 mm case on your wrist.",
   "Solstice Automatic, a green and gold timepiece by Méridien",
 );
-
-const specifications = [
-  ["Case", "38 mm diameter · 42 mm lug to lug"],
-  ["Profile", "9 mm thick · domed crystal"],
-  ["Dial", "Sunburst finish · applied gold markers"],
-  ["Movement", "Self-winding · central seconds"],
-  ["Bracelet", "Integrated three-link · tapering to 18 mm"],
-  ["Clasp", "Concealed double fold"],
-];
 
 export default function MeridianPage() {
   return (
@@ -110,19 +103,13 @@ export default function MeridianPage() {
                 See it on your wrist <ArrowDown size={15} />
               </a>
             </div>
-            <figure className={styles.blueprint}>
-              <Blueprint />
-              <figcaption>Fig. 01 &nbsp; / &nbsp; Case study</figcaption>
-            </figure>
+            <CaseStudy />
           </div>
         </section>
         <DialStudy />
         <section id="movement" className={styles.dark}>
           <div className={styles.split}>
-            <figure className={styles.gears}>
-              <Gears />
-              <figcaption>Fig. 02 &nbsp; / &nbsp; Gear ratio 3 ∶ 2</figcaption>
-            </figure>
+            <GearStudy />
             <div>
               <p className={styles.eyebrow}>03 / Movement</p>
               <h2>
@@ -142,30 +129,7 @@ export default function MeridianPage() {
         </section>
         <Palette />
         <FitGuide />
-        <section id="specifications" className={styles.paper}>
-          <div className={styles.split}>
-            <div>
-              <p className={styles.eyebrow}>06 / Specifications</p>
-              <h2>
-                The finer <em>details.</em>
-              </h2>
-              <p className={styles.detail}>
-                Proposed dimensions and materials for the Solstice concept in all three finishes.
-              </p>
-              <figure className={styles.sideView}>
-                <ProfileSketch />
-              </figure>
-            </div>
-            <dl className={styles.specs}>
-              {specifications.map(([key, value]) => (
-                <div key={key}>
-                  <dt>{key}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
+        <Specifications />
         <Selection />
       </main>
       <footer className={styles.footer}>
@@ -174,11 +138,16 @@ export default function MeridianPage() {
         </a>
         <div>
           <p>Méridien is an original design concept. No watches are for sale.</p>
-          <p>Website by Mohd Zaheer Uddin.</p>
+          <a className={styles.byline} href={personalPortfolio} target="_blank" rel="noopener noreferrer">
+            Site by Mohd Zaheer Uddin <ArrowUpRight size={14} />
+          </a>
         </div>
-        <a href={linkedin} target="_blank" rel="noopener noreferrer">
-          Message the designer on LinkedIn <ArrowUpRight size={17} />
-        </a>
+        <div className={styles.enquiries}>
+          <p>Website projects from {mini.price}</p>
+          <a href={linkedin} target="_blank" rel="noopener noreferrer">
+            Message me on LinkedIn <ArrowUpRight size={16} />
+          </a>
+        </div>
         <Link href="/">
           All sites <ArrowUpRight size={17} />
         </Link>

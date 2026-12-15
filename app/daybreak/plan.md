@@ -42,3 +42,22 @@ Rework the café as a vintage two-colour screen print. The light over the counte
 - Adapt [segmented-control](https://designs.here/designs/segmented-control/) to the temperature filters and [option-cards](https://designs.here/designs/option-cards/) to an illustrated bakery selector. Keep all ticket links, item prices, print and clipping behavior.
 - Apply [stepper](https://designs.here/designs/stepper/) and [progress-bar](https://designs.here/designs/progress-bar/) in a hands-on pour-over guide, including a user-started 30-second bloom timer. Keep the full recipe visible throughout. Carry [faq-section](https://designs.here/designs/faq-section/) into two groups of coffee questions, and [cta-banner](https://designs.here/designs/cta-banner/) into a screen-printed, signed closing spread.
 - Retain the eight timed chapter movements. Verify all additions by keyboard, print simulation and multiple browser widths. Inspect the header and animated art on mobile and desktop.
+
+## Daybreak in three pours
+
+The café opening becomes a short character film. Ice and a striped straw introduce an oat latte. A wheel of citrus rolls in and the cup becomes a spritz. On a second skip, the original cream coffee cup catches its lid, winks and waves. The same mascot and readable message remain throughout. Full exit and return replays the sequence. The story pauses when its section is offscreen or the document is hidden. The server view, shared gallery and social card keep the familiar takeaway silhouette.
+
+[Bean Wandering](https://nicoleweberdesign.com/projects/bean-wandering/) informed the link between the brand name, mascot and packaging. [Café Olé](https://www.behance.net/gallery/220571581/Caf-Ol-Brand-Motion-Identity) informed the shared timing of type and character acting. [Blue Bottle’s brewing guides](https://bluebottlecoffee.com/brew-guides) inspired keeping actionable measurements and timing beside the brew illustration. All scenes and poses are original SVG and the transforms respond to one short GSAP timeline.
+
+| Section | Story and interaction | Motion |
+| --- | --- | --- |
+| #morning | Iced oat latte, citrus spritz and the house cup each get their own colour, garnish, orbiting props and eyebrow. Keep navigation and actions still. | M049, mint to peach to sunshine in under 5 s. Shorter mobile jumps. M007 checkerboard follows scroll. |
+| #menu | Read the illustrated order board, filter by temperature or let the café choose a drink from that selection. | M081, numbered dividers and cups assemble on entry. |
+| #match | Ticket art shows the actual pastry beside the selected cup. Printed registration and a perforated edge frame the reusable takeaway receipt. | M050 stamp and slip, repeat the cup and pastry arrival on changes. |
+| #special | Scale the spritz ingredients for friends and watch the orange garnish turn onto the drink. Keep a separate action for the single-drink sample ticket. | M010 scroll-linked glass assembly, fruit and bubbles. |
+| #bakery | Each bake lands on checked paper framed by crumbs with a paired coffee illustration. | M082 staggered bakery reveal, then crumbs settle around each napkin. |
+| #roast | Botanical art connects the blend's hazelnut and apple flavours to an illustrated bag at sunrise. | M025 a sun and ridges rise as the two beans settle during scroll. |
+| #brew | Follow the three steps under a dripper that shows the current stage. Preserve the manual timer and serving calculator. | M006, pour and fill then step-specific glow, water or steam. |
+| #questions | A small steam question mark introduces the café guide. One answer stays open at a time. Credit the maker with compact portfolio and LinkedIn links at the close. | M081, drawn steam and staggered rules, followed by a printed horizon. |
+
+Verify all three poses on a browser clock, the final still, re-entry and selective API input. Check that changing a drink or pastry, scaling a recipe and opening an answer never plays the hero again. Check print, keyboard access and 320–1440 px geometry.

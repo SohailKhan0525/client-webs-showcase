@@ -11,7 +11,7 @@ Place a sculpted, finely ribbed glass ribbon in a dark studio. Three interlockin
 - [Land-book Framer selection](https://land-book.com/design/website/framer) and [MotionSites](https://motionsites.ai/3d-websites) informed the strong opening spread, single 3D focal point and direct access to work.
 - [21st.dev sliding tabs](https://21st.dev/%40xevrion/components/xevrion-sliding-tabs) and the [designs.here site source](https://github.com/designs-here/designs.here) informed the sliding navigation, segmented gallery switch, brushed rim buttons and Wind-inspired line field.
 - [Aceternity 3D Card](https://ui.aceternity.com/components/3d-card-effect) and [Magic UI Magic Card](https://magicui.design/docs/components/magic-card) informed the perspective and local light reflection of each poster and pricing panel. Write original CSS, geometry and GSAP treatments.
-- [Growitate](https://www.growitate.com/starter-plan) and [ResumeAnna](https://resumeanna.in/website.html) show affordable Indian one-page and package offers. Choose ₹999 for a four-section one-page build with supplied text, ₹3,999 for a small brand site and ₹9,999 for an interactive experience. Show one-time design and build fees, costs excluded and the preferred price in the draft. No invented sales, discounts or endorsements.
+- [Growitate](https://www.growitate.com/starter-plan) and [ResumeAnna](https://resumeanna.in/website.html) show affordable Indian one-page and package offers. Keep ₹999 for a four-section one-page build with supplied text, ₹3,999 for a small brand site and ₹9,999 for an interactive experience. Show one-time design and build fees, costs excluded and the preferred price in the draft. No invented sales, discounts or endorsements.
 
 ## Catalogue edition
 
@@ -32,9 +32,9 @@ Reviewed all 132 entries in the [live designs.here gallery](https://designs.here
 | #work | Explore three concept posters, rotate the project ring or switch to a list or open a demo | M010, plates lift and straighten on first entry over 1s. Light and tilt follow the pointer |
 | #services | Compare the design, development and launch deliverables | M016, draft three original diagrams on entry with staggered stroke and symbol movement in 1.2s |
 | #process | Follow the text-only collaboration from inquiry through launch | M006, line joins four numbered stops with scroll through the process |
-| #pricing | Review scope and starting costs, select a brief | M036, draw dividers and reveal package prices in sequence over 1s |
+| #pricing | Compare Mini at ₹499 and three larger packages, make a free card or select a brief | M036, raise the sun, move the boat, draw the dividers and reveal prices over 1.8s |
 | #brief | Prepare an editable LinkedIn message locally, copy and send manually | M016, a rule extends below the recipient as the section enters from 90% to 52% of the viewport |
-| #faq | Filter questions about pricing, collaboration and launch | M082, plus marks turn into their upright pose in sequence over 0.9s |
+| #faq | Filter questions about pricing, collaboration and launch | M082, the robot gestures while the disclosure marks turn upright over 1.48s |
 | #contact | Visit the profile and message by text | M048, an ink stroke signs off the page in 0.8s |
 
 All visitors get the full sequence. Use native scrolling and a single indexed mesh with bounded resolution, no idle loop and a software fallback. Separate controls from illustrations. On mobile, centre the opening type, move the sculpture below it, stack the packages and switch to a vertical progress path. Each demo has its own plan in its route folder.
@@ -42,3 +42,14 @@ All visitors get the full sequence. Use native scrolling and a single indexed me
 ## Checks
 
 Check desktop, tablet and narrow layouts, all three finishes, non-GPU rendering, keyboard focus, clipboard rejection, cross-route cleanup, social cards, production paths and the scroll sequence including reverse.
+
+## First website edition
+
+- Keep the showcase a place where a small business can test the work first. Add a starting price of ₹499 for a mini introduction with one contact link, subject to written agreement on LinkedIn. Keep the three full packages. Welcome smaller budgets in the hero, pricing, draft, FAQ and closing. Link the designer's separate portfolio on all four pages. Refresh the social graphics to match.
+- Draw on the single-purpose small business profile in [HelloProfile](https://www.helloprofile.in/) and the material-led transitions of [MotionSites](https://motionsites.ai/). Make the scope tangible through a live preview of the visitor's mini page. Keep real content and interactions outside the art. Avoid quoting third-party subscriptions.
+- Each demonstration gets its own automatic short transformation and a pass through each section. See the individual plans. Keep the sites quiet after the opening sequence and stop on explicit input. Keep user-selected states intact.
+
+The postcard is the thread that runs through this edition. The work plates come to life in sequence, each with its own gesture. A drawing becomes a screen and a launch in Services. In Process an origami plane banks through a loop on the plotted path, flying from an idea to a published page. On tablet and phones the route and progress rail follow the actual order of the text. The flight reaches a layered alpine lake for the Mini offer. The same scenery becomes a free, downloadable card for a visitor’s business. A paper postmark and lines finish the LinkedIn letter, followed by answers and the designer's own portfolio. Use an indigo sky, a sun behind violet ridges, a little paper sail, bright peach light on the water and crisp white type. No photographs or third-party media. Keep the opening ribbon and its colour timing.
+
+- The pricing sequence opens the scene over 1.5 seconds. The sun lifts from behind the peaks, reflections stagger and a folded boat glides to shore. Translate less on small screens. Use shared inline SVG shapes for the banner and a 1600 × 900 card that can be prepared entirely locally. See [21st's scroll story](https://contact_2a72bbaa.21st.dev/%40kedhareswer/components/alice-scroll-story) for layered movement and [URAMABUTA](https://www.landing.love/sites/uramabuta/) for changes of mood from chapter to chapter.
+- Adapt the editable draft for four tiers and for a client bringing their own budget. Never overwrite hand-written drafts. Test the external portfolio URL, entering a smaller budget, a card download with long business details, native dialog focus and Escape, package switches and the social images.

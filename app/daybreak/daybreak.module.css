@@ -260,7 +260,12 @@
   padding-top: calc(var(--space) * 0.8);
 }
 .menuHint {
-  margin-bottom: 1.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
   font-size: clamp(0.95rem, 1.2vw, 1.08rem);
 }
 .menuTop {
@@ -389,6 +394,7 @@
 }
 .matchDrink svg {
   display: block;
+  width: 100%;
 }
 @keyframes receipt {
   from {
@@ -443,7 +449,7 @@
   max-width: 27rem;
   border-block: 2px solid var(--ink);
   padding-block: 1rem;
-  margin-top: 2rem;
+  margin-top: 0.95rem;
   gap: 0.8rem;
 }
 .ingredients div {
@@ -665,11 +671,6 @@
   gap: 1.4rem;
   padding-block: 3.7rem;
 }
-.footer .button {
-  margin-left: auto;
-  font-size: 1rem;
-  min-height: 3.25rem;
-}
 .footer p {
   margin-top: 0.35rem;
   font-size: 0.93rem;
@@ -697,10 +698,6 @@
   .header .menuList {
     gap: 1rem;
     font-size: 0.94rem;
-  }
-
-  .footer .button {
-    padding-inline: 1rem;
   }
 }
 @media (max-width: 47.999rem) {
@@ -853,19 +850,14 @@
     width: 2.75rem;
     min-height: 2.75rem;
   }
-  .footer .button {
-    grid-column: 1/-1;
-    margin-left: 0;
-    justify-self: start;
-    font-size: 0.91rem;
-  }
 }
 @media (max-width: 22rem) {
   .result {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) 23%;
+    gap: 0.35rem;
   }
-  .matchDrink {
-    display: none;
+  .page .ticket h3 {
+    font-size: 1.49rem;
   }
   .ingredients dt {
     font-size: 0.8rem;
@@ -1174,8 +1166,7 @@
   gap: 0.42rem;
 }
 .notes svg {
-  width: 1.3rem;
-  rotate: 28deg;
+  width: 2rem;
 }
 .dripper {
   width: min(14rem, 76%);
@@ -1324,9 +1315,6 @@
   }
 }
 /* Screen print details */
-.hero {
-  background: linear-gradient(#ffdb62 0%, #ffe680 92%);
-}
 .horizon {
   position: absolute;
   z-index: -1;
@@ -1341,14 +1329,12 @@
 .horizon svg {
   display: block;
 }
-.hero .button,
-.footer .button {
+.hero .button {
   position: relative;
   isolation: isolate;
   overflow: hidden;
 }
-.hero .button::before,
-.footer .button::before {
+.hero .button::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -1361,20 +1347,15 @@
     transform 0.44s,
     opacity 0.44s;
 }
-.hero .button:hover::before,
-.footer .button:hover::before {
+.hero .button:hover::before {
   transform: translateX(-25%);
   opacity: 0;
 }
-.hero .button svg,
-.footer .button svg {
+.hero .button svg {
   transition: transform 0.25s;
 }
 .hero .button:hover svg {
   transform: translateY(3px);
-}
-.footer .button:hover svg {
-  transform: translate(2px, -2px);
 }
 .footer {
   isolation: isolate;
@@ -1388,12 +1369,6 @@
 }
 .footer .wordmark {
   font-size: clamp(2.6rem, 5vw, 4.2rem);
-}
-.footer .button {
-  box-shadow: 0 4px 0 var(--red);
-}
-.footer .button:hover {
-  box-shadow: 0 6px 0 var(--ink);
 }
 
 /* Mobile café menu */
@@ -1850,6 +1825,7 @@
   }
 }
 @media (scripting: none) {
+  .glasses,
   .menuTrigger,
   .timer,
   .brewActions,
@@ -1868,5 +1844,323 @@
   }
   .drinks a {
     pointer-events: none;
+  }
+}
+
+.hero:before,
+.morningLight {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -12rem 0 0;
+  z-index: -2;
+}
+.hero:before {
+  background: linear-gradient(#ffdc65 0%, #ffdc65 50%, #ffe680 92%);
+}
+.morningLight {
+  opacity: 0;
+}
+.morningLight[data-light="iced"] {
+  background: linear-gradient(155deg, #a4e9d7, #bcefd3 57%, #ffdd91);
+}
+.morningLight[data-light="citrus"] {
+  background: linear-gradient(139deg, #ffb29c, #ffcf97 66%, #ffde69);
+}
+.sign {
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+}
+.sign span {
+  grid-area: 1/1;
+}
+.sign [aria-hidden] {
+  opacity: 0;
+}
+.footer .frame a:not(.wordmark, .top) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-weight: 790;
+  border-bottom: 1.4px solid currentColor;
+}
+.footer .frame a:not(.wordmark, .top):hover {
+  border-color: #d43216;
+}
+.footer .frame p {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  flex-wrap: wrap;
+}
+.credit {
+  margin-inline: auto 2vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 0.98rem;
+  gap: 0.25rem;
+}
+@media (max-width: 47.999rem) {
+  .credit {
+    margin: 0;
+    grid-column: 1/-1;
+    flex-wrap: wrap;
+    font-size: 0.92rem;
+  }
+  .footer .frame p {
+    font-size: 0.87rem;
+  }
+}
+
+.menuHint a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.65rem;
+  font-weight: 790;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+.menuHint a svg {
+  transition: transform 0.35s ease;
+}
+.menuHint a:is(:hover, :focus-visible) svg {
+  transform: rotateX(180deg);
+}
+.thumb small {
+  position: absolute;
+  bottom: 0;
+  left: -0.35rem;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  font:
+    bold 0.68rem/1 "DM Sans Variable",
+    sans-serif;
+  letter-spacing: 0.02em;
+  border-radius: 2rem;
+  width: 1.6rem;
+  height: 1.2rem;
+  rotate: -6deg;
+  z-index: 1;
+}
+.drinks > div::before {
+  content: "";
+  position: absolute;
+  inset: 8% -0.65rem;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 1.25rem;
+  background: var(--butter);
+  opacity: 0;
+  scale: 0.98 0.8;
+  transition:
+    opacity 0.2s,
+    scale 0.25s;
+}
+.drinks > div {
+  isolation: isolate;
+}
+.drinks > div:is(:hover, :focus-within)::before {
+  opacity: 0.38;
+  scale: 1;
+}
+.matchDrink {
+  position: relative;
+}
+.matchDrink span {
+  position: absolute;
+  bottom: -16%;
+  right: -7%;
+  width: 90%;
+  rotate: 16deg;
+  animation: sideIn 0.35s 0.05s cubic-bezier(0.12, 0.8, 0.4, 1.28) backwards;
+}
+@keyframes sideIn {
+  from {
+    opacity: 0;
+    translate: 0 -23%;
+    scale: 0.8;
+    rotate: 4deg;
+  }
+}
+.ticket::after {
+  content: "";
+  position: absolute;
+  height: 5px;
+  bottom: 0.58rem;
+  inset-inline: 7%;
+  background: radial-gradient(circle, var(--ink) 1.8px, transparent 2px) center / 11px 5px repeat-x;
+  opacity: 0.66;
+}
+.pressMarks {
+  display: block;
+  position: absolute;
+  width: 0.55rem;
+  height: 0.55rem;
+  left: -0.35rem;
+  top: 24%;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow:
+    0 0.68rem 0 var(--butter),
+    0 1.36rem 0 #60c2ae,
+    0 2.04rem 0 var(--ink);
+}
+.glasses {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  max-width: 27rem;
+  margin-top: 1.45rem;
+}
+.glasses b {
+  font-size: 0.97rem;
+}
+.page .glasses .options[data-segmented="true"] button {
+  min-width: 2.7rem;
+  padding-inline: 0.63rem;
+}
+.ingredients dd {
+  animation: receipt 0.3s ease-out;
+}
+.bakes [data-crumbs] {
+  position: absolute;
+  inset: 4% -14%;
+}
+.bakes [data-crumbs] i {
+  position: absolute;
+  display: block;
+  background: #ef923c;
+  border: 2px solid var(--ink);
+  border-radius: 50% 20% 30% 25%;
+  width: 4%;
+  aspect-ratio: 1;
+  rotate: -14deg;
+}
+.bakes [data-crumbs] i:first-child {
+  top: 19%;
+  left: 1%;
+}
+.bakes [data-crumbs] i:nth-child(2) {
+  top: 32%;
+  left: 5%;
+  width: 3%;
+  rotate: 34deg;
+}
+.bakes [data-crumbs] i:nth-child(3) {
+  top: 24%;
+  right: 1%;
+  rotate: 35deg;
+}
+.bakes [data-crumbs] i:last-child {
+  bottom: 12%;
+  left: 4%;
+  rotate: 68deg;
+}
+.bakes [data-bake="bun"] [data-crumbs] {
+  rotate: 180deg;
+}
+.bakes .sideDrink {
+  position: absolute;
+  bottom: 0;
+  right: -13%;
+  width: 53%;
+  rotate: 11deg;
+  filter: drop-shadow(3px 4px 0 #301c1630);
+}
+.bakes [data-bake] .sideDrink svg {
+  width: 100%;
+  transform: none;
+  transition: translate 0.35s cubic-bezier(0.15, 0.58, 0.42, 1.44);
+}
+.bakes article:is(:hover, :focus-within) .sideDrink svg {
+  translate: 0 -12%;
+}
+.dripper {
+  width: min(17rem, 86%);
+  margin-top: 0.65rem;
+}
+.dripper :is([data-water], [data-swirl], [data-steam]) {
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity 0.28s,
+    translate 0.38s;
+}
+.dripper [data-brew-light] {
+  fill: #ffedb8;
+  transition: fill 0.46s;
+}
+.dripper[data-stage="1"] [data-brew-light] {
+  fill: #bdecd9;
+}
+.dripper[data-stage="2"] [data-brew-light] {
+  fill: #ffc6ae;
+}
+.dripper[data-stage="3"] [data-brew-light] {
+  fill: var(--butter);
+}
+.dripper[data-stage="1"] [data-water],
+.dripper[data-stage="2"] [data-swirl],
+.dripper[data-stage="3"] [data-steam] {
+  opacity: 1;
+  translate: 0;
+}
+.dripper[data-stage="3"] [data-drop] {
+  visibility: hidden;
+}
+.questions h2 svg {
+  display: inline-block;
+  width: 1.1em;
+  vertical-align: -0.15em;
+  rotate: 9deg;
+}
+@media (max-width: 24rem) {
+  .questions h2 {
+    font-size: 2.38rem;
+  }
+  .ingredients dd {
+    font-size: 1.03rem;
+  }
+  .glasses {
+    gap: 0.2rem;
+  }
+  .page .glasses .options[data-segmented="true"] button {
+    min-width: 2.62rem;
+  }
+}
+
+/* Show the first frame before hydration. The printed house cup stands alone without scripting. */
+@media (scripting: enabled) {
+  .hero :is([data-garnish="hot"], [data-name="house"], [data-beanstamp]) {
+    opacity: 0;
+  }
+  .hero
+    :is([data-garnish="ice"], [data-shades], [data-orbit="ice"], [data-name="iced"], [data-light="iced"]) {
+    opacity: 1;
+  }
+  .hero [data-paper] {
+    fill: #c2f6ea;
+  }
+  .hero [data-edge] {
+    fill: #6ed5c5;
+  }
+  .hero [data-sneaker] {
+    fill: #478aeb;
+  }
+  .hero [data-sky] > circle:last-of-type {
+    fill: #62c6b0;
+  }
+  .hero [data-beams] path {
+    fill: #a5ead6;
+  }
+  .hero [data-accent] {
+    color: #1a5865;
   }
 }

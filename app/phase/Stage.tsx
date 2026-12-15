@@ -1,4 +1,6 @@
-import { memo } from "react";
+import { memo, useId } from "react";
+import { Mark } from "./Signals";
+import type { Patch } from "./audio";
 import s from "./phase.module.css";
 
 /** Project the stage from a vanishing point. The halo responds to the current preset. */
@@ -34,6 +36,8 @@ export function Matrix({ steps, step }: { steps: number[]; step: number }) {
 
 /** The landscape is redrawn only if pitches change. One band per step. */
 export const Ridges = memo(function Ridges({ steps, variant }: { steps: number[]; variant: number }) {
+  const sun = useId();
+  const x = [102, 245, 178][variant];
   return (
     <svg
       viewBox="0 0 360 140"
@@ -44,20 +48,49 @@ export const Ridges = memo(function Ridges({ steps, variant }: { steps: number[]
       data-illustration="ridges"
       aria-hidden="true"
     >
+      <defs>
+        <radialGradient id={sun} cx=".32" cy=".21" r=".78">
+          <stop stopColor="#fff" />
+          <stop offset=".28" stopColor="currentColor" />
+          <stop offset="1" stopColor="currentColor" stopOpacity=".06" />
+        </radialGradient>
+      </defs>
+      <g fill="currentColor">
+        {Array.from({ length: 58 }, (_, i) => (
+          <circle
+            key={i}
+            cx={(i * i * 23 + i * 3) % 359}
+            cy={(i * 43) % 83}
+            r={i % 6 === 0 ? 1.1 : 0.65}
+            opacity={0.22 + (i % 5) * 0.13}
+          />
+        ))}
+      </g>
+      <g transform={`translate(${x} 41)`}>
+        <circle r={variant === 2 ? 37 : 22} fill={`url(#${sun})`} />
+        {variant === 0 && <circle r="28" stroke="currentColor" strokeDasharray="1 4" opacity=".62" />}
+        {variant === 1 && (
+          <>
+            <ellipse rx="46" ry="8" stroke="currentColor" transform="rotate(-18)" opacity=".85" />
+            <ellipse rx="52" ry="9" stroke="currentColor" transform="rotate(-18)" opacity=".45" />
+          </>
+        )}
+        {variant === 2 && <circle cx="45" cy="-16" r="5" fill={`url(#${sun})`} />}
+      </g>
       {Array.from({ length: 16 }, (_, row) => {
-        const y = 66 + row * 4;
+        const y = 79 + row * 3.1;
         const path = Array.from({ length: 91 }, (_, i) => {
           const x = i * 4;
           const t = x / 360;
           const note = steps[row] + 1;
           const width = 0.18 + variant * 0.025;
-          const offset = 0.5 - 0.07 * Math.sin(row * 0.54 + variant);
+          const offset = [0.58, 0.42, 0.51][variant] - 0.075 * Math.sin(row * 0.54 + variant);
           const peak = Math.exp(-(((t - offset) / width) ** 2));
           const tremor =
             Math.sin(t * (48 + variant * 8) + row * 0.45) +
             Math.sin(t * 81 - row * 0.65) +
             Math.sin(t * 27 + row * 0.28);
-          const high = peak * (note ? 28 + 2 * note + Math.abs(tremor) * 8 : 4);
+          const high = peak * (note ? 30 + 2 * note + Math.abs(tremor) * (variant === 2 ? 4 : 8) : 4);
           return (i === 0 ? "M" : "L") + x + " " + Math.round(y - high);
         }).join("");
         return (
@@ -75,3 +108,25 @@ export const Ridges = memo(function Ridges({ steps, variant }: { steps: number[]
     </svg>
   );
 });
+
+/** Printed artwork follows the sound and the edited pattern. */
+export function RecordSleeve({ patch, selected }: { patch: Patch; selected: number }) {
+  return (
+    <div className={s.record} data-illustration="record" aria-hidden="true">
+      <div data-jacket="" className={s.jacket}>
+        <small>Phase / 0{selected + 1}</small>
+        <Ridges variant={selected} steps={patch.steps} />
+        <b>{patch.name}</b>
+      </div>
+      <div data-sleeve="" className={s.disc}>
+        <div className={s.vinyl}>
+          <i>
+            <b>{patch.name}</b>
+            <span>◦</span>
+            <Mark />
+          </i>
+        </div>
+      </div>
+    </div>
+  );
+}

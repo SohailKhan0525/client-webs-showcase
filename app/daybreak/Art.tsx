@@ -86,7 +86,7 @@ export function Soda() {
             stroke="none"
             fill={yellow}
           />
-          <g fill={cream} stroke="none">
+          <g data-fizz="" fill={cream} stroke="none">
             <circle cx="204" cy="246" r="7" />
             <circle cx="173" cy="313" r="7" />
             <circle cx="223" cy="309" r="4" />
@@ -119,10 +119,12 @@ export function Soda() {
           <path d="M166 130L179 98L219 103L229 129ZM208 121L213 83L253 74L260 112Z" fill={cream} />
           <path d="M183 116L189 107H200M224 107L226 94L244 88" fill="none" strokeWidth="3.5" />
           <g transform="translate(300,109)">
-            <circle r="60" fill={red} />
-            <circle r="49" fill={orange} stroke={cream} strokeWidth="7" />
-            <path d="M0 -46V46M-46 0H46M-33 -33L33 33M-33 33L33 -33" stroke={cream} strokeWidth="5" />
-            <path d="M-4 -57C3 -84 32 -102 60 -90C47 -60 24 -50 -4 -57Z" fill="#75965e" />
+            <g data-orange="">
+              <circle r="60" fill={red} />
+              <circle r="49" fill={orange} stroke={cream} strokeWidth="7" />
+              <path d="M0 -46V46M-46 0H46M-33 -33L33 33M-33 33L33 -33" stroke={cream} strokeWidth="5" />
+              <path d="M-4 -57C3 -84 32 -102 60 -90C47 -60 24 -50 -4 -57Z" fill="#75965e" />
+            </g>
           </g>
         </g>
       </g>
@@ -205,6 +207,14 @@ export function RoastBag() {
       aria-label="Two coffee beans and an illustrated bag of First Light blend."
       data-illustration="daybreak-bag"
     >
+      <g transform="translate(210 165)">
+        <g data-dawn="" stroke={yellow} strokeWidth="4.5">
+          <circle fill={red} r="134" />
+          {Array.from({ length: 40 }, (_, i) => (
+            <path key={i} transform={"rotate(" + i * 9 + ")"} d={i % 2 ? "M0 -146V-156" : "M0 -145V-171"} />
+          ))}
+        </g>
+      </g>
       <ellipse cx="210" cy="313" rx="119" ry="10" fill={ink} />
       <g transform="rotate(9 215 175)">
         <path d="M113 37L256 26H305L290 72L317 110L328 299L292 313H112L124 117L129 81Z" fill={orange} />
@@ -457,7 +467,7 @@ export function CoffeeSeal() {
 export function Dripper() {
   return (
     <svg
-      viewBox="0 0 306 160"
+      viewBox="0 -36 306 196"
       width="100%"
       role="img"
       aria-label="Water flowing through a paper filter into a glass coffee server"
@@ -466,6 +476,16 @@ export function Dripper() {
       strokeWidth="3.8"
       fill={cream}
     >
+      <circle data-brew-light="" cx="153" cy="65" r="88" stroke="none" fill={yellow} />
+      <g fill="none" strokeWidth="5">
+        <path data-water="" stroke="#3a9689" d="M154 7Q157 -25 122 -26H92" />
+        <path data-swirl="" stroke={brown} d="M65 100C-32 148 335 141 249 99L248 110M249 99L260 97" />
+        <path
+          data-steam=""
+          stroke={red}
+          d="M130 0C144 -14 120 -13 134 -29M151 -3C165 -17 141 -16 155 -32M171 0C185 -14 161 -13 175 -29"
+        />
+      </g>
       <ellipse cx="154" cy="145" rx="82" ry="7" fill={ink} />
       <path d="M194 97Q233 80 229 111Q224 131 192 124" fill="none" strokeWidth="10" />
       <path d="M194 97Q233 80 229 111Q224 131 192 124" fill="none" strokeWidth="3.6" stroke={red} />
@@ -542,6 +562,63 @@ export function CoffeeHorizon({ edition }: { edition: "opening" | "closing" }) {
         />
         <path d="M0 239C238 367 383 223 578 262S939 383 1133 284S1367 266 1440 185V340H0Z" fill="#ffb147" />
       </g>
+    </svg>
+  );
+}
+
+export function Taste({ fruit }: { fruit: "apple" | "hazelnut" }) {
+  return (
+    <svg
+      {...line}
+      aria-hidden="true"
+      data-illustration="daybreak-taste"
+      viewBox="0 0 52 55"
+      strokeWidth={3}
+    >
+      {fruit === "apple" ? (
+        <>
+          <path
+            d="M24 15C3 7 -2 35 12 48Q16 54 26 50Q34 54 40 48C54 30 48 7 24 15Z"
+            fill={red}
+            stroke={cream}
+          />
+          <path d="M13 25Q14 21 18 21M25 17Q25 10 19 6" fill="none" stroke={cream} />
+          <path d="M25 15Q29 0 44 4Q38 16 25 15Z" fill="#9ac67a" stroke={cream} />
+        </>
+      ) : (
+        <>
+          <path d="M20 19Q17 2 3 4Q4 21 20 19Z" fill="#9ac67a" stroke={cream} />
+          <path d="M22 14Q29 2 42 6Q37 14 22 14Z" fill="#9ac67a" stroke={cream} />
+          <path d="M5 36Q11 7 30 12Q47 16 45 33Q44 45 32 51Q14 52 5 36Z" fill={pale} stroke={cream} />
+          <path d="M8 28Q20 -1 39 18C28 18 19 23 8 28Z" fill={brown} />
+          <path d="M16 34Q19 41 27 44" fill="none" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+export function QuestionCup() {
+  return (
+    <svg
+      {...line}
+      aria-hidden="true"
+      data-illustration="daybreak-question"
+      viewBox="0 0 86 86"
+      fill="none"
+      strokeWidth="4.2"
+    >
+      <path
+        data-steam-query=""
+        pathLength={1}
+        d="M23 16C21 -2 57 -3 53 15C51 25 38 19 38 29"
+        strokeWidth="7"
+      />
+      <circle cx="38" cy="38" r="3.8" stroke="none" fill={ink} />
+      <path d="M60 51Q85 42 77 60Q72 68 58 64" fill={yellow} />
+      <path d="M5 77H79Q76 84 66 84H14Q8 84 5 77Z" fill={red} />
+      <path d="M11 47H65Q63 76 47 76H28Q15 74 11 47Z" fill={yellow} />
+      <path d="M26 55V58M48 55V58M32 62Q37 69 43 62" />
     </svg>
   );
 }

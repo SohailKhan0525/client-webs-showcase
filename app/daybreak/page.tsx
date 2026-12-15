@@ -15,11 +15,22 @@ import {
   CoffeeSeal,
   Bean,
   Stars,
+  Taste,
 } from "./Art";
-import { Menu, Match, Recipe, Pastries, TicketProvider, HousePick, CoffeeQuestions } from "./Choices";
+import {
+  Menu,
+  Match,
+  Recipe,
+  Pastries,
+  TicketProvider,
+  HousePick,
+  SpritzMeasures,
+  CoffeeQuestions,
+} from "./Choices";
 import CafeNav from "./CafeNav";
 import Choreography from "./Choreography";
-import { linkedin } from "../shared";
+import { personalPortfolio, linkedin } from "../shared";
+import { mini } from "../projects";
 import style from "./daybreak.module.css";
 
 export const metadata: Metadata = sharePage(
@@ -50,19 +61,31 @@ export default function Daybreak() {
       </header>
       <main>
         <section className={style.hero} id="morning" aria-labelledby="morning-title">
+          <div className={style.morningLight} data-light="iced" aria-hidden="true" />
+          <div className={style.morningLight} data-light="citrus" aria-hidden="true" />
           <div className={style.horizon}>
             <CoffeeHorizon edition="opening" />
           </div>
           <div className={style.frame}>
             <div className={style.heroContent}>
               <div className={style.morningLabel} data-label="">
-                <Stars /> Coffee &amp; bakes <Stars />
+                <Stars />
+                <span className={style.sign}>
+                  <span data-name="iced" aria-hidden="true">
+                    Iced oat latte
+                  </span>
+                  <span data-name="citrus" aria-hidden="true">
+                    Sunrise spritz
+                  </span>
+                  <span data-name="house">Coffee &amp; bakes</span>
+                </span>
+                <Stars />
               </div>
               <h1 id="morning-title">
                 <span data-headline="">Good days</span>
                 <span data-headline="">
                   start{" "}
-                  <span className={style.here}>
+                  <span className={style.here} data-accent="">
                     here<span>.</span>
                     <svg viewBox="0 0 230 18" aria-hidden="true" className={style.swoop}>
                       <path
@@ -91,7 +114,7 @@ export default function Daybreak() {
             </div>
             <div className={style.heroArt} data-depth="">
               <Sunrise />
-              <Cup />
+              <Cup story />
               <span data-beanstamp="" className={style.hopA}>
                 <Bean />
               </span>
@@ -122,21 +145,10 @@ export default function Daybreak() {
                 </h2>
                 <p>
                   A bright, bubbly twist on your morning espresso. Fill a tall glass with ice, add orange
-                  soda, then pour a double shot over the back of a spoon for that sunset swirl.
+                  soda, then float the espresso over the back of a spoon for that sunset swirl.
                 </p>
                 <p>Finish with a wheel of fresh orange.</p>
-                <dl className={style.ingredients}>
-                  {[
-                    ["2 shots", "Espresso"],
-                    ["120 ml", "Orange soda"],
-                    ["1 slice", "Orange"],
-                  ].map(([amount, ingredient]) => (
-                    <div key={ingredient}>
-                      <dt>{ingredient}</dt>
-                      <dd>{amount}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <SpritzMeasures />
                 <HousePick />
               </div>
             </div>
@@ -165,11 +177,11 @@ export default function Daybreak() {
               </p>
               <ul className={style.notes} aria-label="Tasting notes">
                 <li>
-                  <Bean />
+                  <Taste fruit="hazelnut" />
                   Toasted hazelnut
                 </li>
                 <li>
-                  <Bean />
+                  <Taste fruit="apple" />
                   Red apple
                 </li>
               </ul>
@@ -194,11 +206,19 @@ export default function Daybreak() {
         <div className={style.frame}>
           <div>
             <Wordmark />
-            <p>A café concept by Mohd Zaheer Uddin.</p>
+            <p>
+              Site by{" "}
+              <a href={personalPortfolio} target="_blank" rel="noopener noreferrer">
+                Mohd Zaheer Uddin <ArrowUpRight size={14} aria-hidden />
+              </a>
+            </p>
           </div>
-          <a className={style.button} href={linkedin} target="_blank" rel="noopener noreferrer">
-            Message Zaheer on LinkedIn <ArrowUpRight size={18} aria-hidden />
-          </a>
+          <div className={style.credit}>
+            <span>Website projects from {mini.price}</span>
+            <a href={linkedin} target="_blank" rel="noopener noreferrer">
+              Message on LinkedIn <ArrowUpRight size={16} aria-hidden />
+            </a>
+          </div>
           <a href="#daybreak" className={style.top} aria-label="Back to top">
             <ArrowUp size={20} aria-hidden />
           </a>

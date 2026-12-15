@@ -41,3 +41,23 @@ The free [designs.here components](https://github.com/designs-here/designs.here/
 - **tabs** gives the loupe an underline sliding between three details with keyboard navigation. **option-cards** turns the finish list into a radio group with enlarged textured dial samples. **input-affix** and **slider** pair a width field and unit with the measuring scale and live conversion. **toast** confirms a copied finish. **footer-glow** backlights the signature with the selected colour.
 
 Preserve the eight scenes and their scroll distances. Verify the two light settings, all three finishes, keyboard and touch controls, range edges, component navigation, clipboard state, dialog, Escape, focus restoration, contrast and narrow layouts on a local development build.
+
+## Solstice in motion • fifth edition
+
+A visitor should see all three finishes without making a selection, then be able to take apart the design through seven small visual studies. Keep the 38 mm case at the same scale across finishes, let the light move over the dial and bring each scene to rest.
+
+- [Grand Seiko’s Light & Shadow](https://www.grand-seiko.com/ph-en/worldofgrandseiko/aboutgrandseiko/the-spirit-of-japanese-craftsmanship/light-shadow/index) informed the shifting contrasts between polished surfaces and satin grain. [Rolex dial-making](https://newsroom.rolex.com/watchmaking/features/dials) informed the angled light following the engraved rays and the sketch-to-case reveal.
+- [Aceternity Lens](https://ui.aceternity.com/components/lens) inspired a second, magnified vector crop that can travel across each surface. [Mechanical Watch by Bartosz Ciechanowski](https://ciechanow.ski/mechanical-watch/) inspired an extra turn of the meshed wheels, showing how those tooth counts translate to angular displacement. Retain the earlier designs.here interactions and draw the new elements in the same original coordinates.
+
+| Scene | Interaction and movement |
+| --- | --- |
+| Solstice | Present Forêt, Minuit, Bordeaux and return to Forêt within 4.8 s. Swing the orbital light and case at different speeds, carry a glint along the bezel, rotate the sunray reflection and let the dial and setting change together. Repeat after a complete exit and return. Honour a shared finish and yield immediately to manual controls. |
+| Proportion | Trace the dimension lines, reveal a partial rendering inside the drafted face and let the visitor drag the transition or use arrow keys. |
+| Under the loupe | Retain the three macro studies and add a movable 2× lens with keyboard and touch access. |
+| Movement | Keep the linked scroll rotation. Mark a spoke on each wheel and let a visitor advance the large wheel one turn to see the smaller move one and a half turns in reverse. |
+| Finishes | Set the watch inside a graduated gold halo and rotate the case into position on each choice. Keep colour comparison and reference numbers. |
+| Fit guide | Offer a range of skin tones beside the wrist-width preview. Keep the scales and live proportions. |
+| Specifications | Trace a side elevation and pair the six rows with an imperial conversion and selected dial name. |
+| Selection | Bring the watch into the light on scroll. Offer a locally generated portrait print in the selected colour and preserve the sharing fallback. Credit the designer and link to the personal portfolio and LinkedIn in the footer. |
+
+Test mobile and desktop widths, deep links, interruption, re-entry and every new control. Verify the exported artwork separately from the page. No additional imagery or runtime packages.

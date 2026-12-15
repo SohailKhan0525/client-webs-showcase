@@ -28,7 +28,8 @@ export function Detail({
   );
 }
 
-export function Blueprint() {
+export function Blueprint({ split }: { split: number }) {
+  const edge = -136 + (272 * split) / 100;
   return (
     <svg
       data-illustration="meridian-blueprint"
@@ -67,6 +68,25 @@ export function Blueprint() {
       ))}
       <path d="M4 3L-53 -36L-4-4M3 4L69-61L-4-4M-58 77L16-21" />
       <circle r="4" />
+      <defs>
+        <clipPath id="meridian-section">
+          <rect x="-137" y="-137" width={edge + 137} height="274" />
+        </clipPath>
+        <clipPath id="meridian-round">
+          <circle r="136.5" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#meridian-section)" stroke="none">
+        <g clipPath="url(#meridian-round)">
+          <use href="#meridian-object" transform="scale(.5) rotate(-23)" />
+        </g>
+      </g>
+      <g transform={`translate(${edge} 0)`}>
+        <path d="M0-145V145" stroke="#664716" strokeWidth="2.5" />
+        <path d="M0-145V145" stroke="#ffe5b1" strokeWidth="1.1" />
+        <circle r="14" fill="#143328" stroke="#f7d296" strokeWidth="1.5" />
+        <path d="M-3-3l-4 3 4 3M3-3l4 3-4 3" stroke="#ffe5b1" strokeWidth="1.5" />
+      </g>
       <g data-draft="">
         <path pathLength="1" d="M-136 159H136M160-150V150M-136 155v8m272-8v8M156-150h8m-8 300h8" />
         <path pathLength="1" d="M-170 -150H-136M-170 150H-136M-153 -150V150" opacity=".45" />
@@ -94,40 +114,47 @@ function Gear({ teeth, r, name }: { teeth: number; r: number; name: string }) {
     .join(" ");
   return (
     <g data-gear={name}>
-      <polygon
-        points={tooth}
-        stroke="#140d04"
-        fill="#522d17"
-        transform="translate(2 3)"
-        strokeWidth="2.5"
-      />
-      <polygon points={tooth} fill="url(#miGold)" stroke="#fce0a2" strokeWidth=".65" />
-      <circle r={r - 8} stroke="#3a2316" strokeWidth="1.4" />
-      <circle r={r - 13} stroke="#fce0a2" fill="#0f1814" />
-      <circle r={r - 17} stroke="#79512b" strokeWidth="6" />
-      <circle r={r - 18} stroke="url(#miRim)" strokeWidth="6" />
-      <circle r={r - 22} stroke="#cf9759" strokeWidth=".85" />
-      <circle r={r - 26} stroke="#c8ab72" strokeOpacity=".4" strokeWidth=".5" strokeDasharray="1 5" />
-      {Array.from({ length: 6 }, (_, i) => (
-        <g key={i} transform={`rotate(${60 * i})`}>
-          <path
-            d={`M-16-20Q-6-26-8 -${r - 37}Q-8-${r - 45}-15 -${r - 16}H15Q8-${r - 45} 8 -${r - 37}Q6-26 16-20Z`}
-            stroke="#241910"
-            strokeWidth=".9"
-            fill="url(#miRim)"
-          />
-          <path d={`M-7-26V -${r - 21}`} stroke="#ffefbc" />
-          <circle cy={-r + 11} r="3.5" fill="#462c1b" stroke="#ffefbc" />
-          <circle cy={-r + 11} r="2" fill="#dca360" stroke="none" />
+      <g className={name === "large" ? styles.driver : styles.follower}>
+        <polygon
+          points={tooth}
+          stroke="#140d04"
+          fill="#522d17"
+          transform="translate(2 3)"
+          strokeWidth="2.5"
+        />
+        <polygon points={tooth} fill="url(#miGold)" stroke="#fce0a2" strokeWidth=".65" />
+        <circle r={r - 8} stroke="#3a2316" strokeWidth="1.4" />
+        <circle r={r - 13} stroke="#fce0a2" fill="#0f1814" />
+        <circle r={r - 17} stroke="#79512b" strokeWidth="6" />
+        <circle r={r - 18} stroke="url(#miRim)" strokeWidth="6" />
+        <circle r={r - 22} stroke="#cf9759" strokeWidth=".85" />
+        <circle r={r - 26} stroke="#c8ab72" strokeOpacity=".4" strokeWidth=".5" strokeDasharray="1 5" />
+        {Array.from({ length: 6 }, (_, i) => (
+          <g key={i} transform={`rotate(${60 * i})`}>
+            <path
+              d={`M-16-20Q-6-26-8 -${r - 37}Q-8-${r - 45}-15 -${r - 16}H15Q8-${r - 45} 8 -${r - 37}Q6-26 16-20Z`}
+              stroke="#241910"
+              strokeWidth=".9"
+              fill="url(#miRim)"
+            />
+            <path d={`M-7-26V -${r - 21}`} stroke="#ffefbc" />
+            <circle cy={-r + 11} r="3.5" fill="#462c1b" stroke="#ffefbc" />
+            <circle cy={-r + 11} r="2" fill="#dca360" stroke="none" />
+          </g>
+        ))}
+        <circle r="27" stroke="#2f1f0e" fill="url(#miGold)" />
+        <circle r="22" stroke="#fff0bd" fill="#6e461e" />
+        <circle r="20" stroke="#1c160f" fill="url(#miRim)" />
+        <circle r="14" fill="#391520" stroke="#804d37" />
+        <circle r="11" stroke="#ffd1a6" fill="url(#miJewel)" />
+        <circle r="5" fill="url(#miGold)" stroke="#170e06" />
+        <path d="M-3 0H3" stroke="#452919" transform="rotate(33)" />
+        <g transform={`translate(0 ${28 - r})`}>
+          <circle r="6" fill="#4c301c" stroke="#ffd798" />
+          <circle r="4.5" fill="url(#miJewel)" stroke="none" />
+          <path d="M-3 10L0 14L3 10" stroke="#291a0a" fill="#ffebb7" />
         </g>
-      ))}
-      <circle r="27" stroke="#2f1f0e" fill="url(#miGold)" />
-      <circle r="22" stroke="#fff0bd" fill="#6e461e" />
-      <circle r="20" stroke="#1c160f" fill="url(#miRim)" />
-      <circle r="14" fill="#391520" stroke="#804d37" />
-      <circle r="11" stroke="#ffd1a6" fill="url(#miJewel)" />
-      <circle r="5" fill="url(#miGold)" stroke="#170e06" />
-      <path d="M-3 0H3" stroke="#452919" transform="rotate(33)" />
+      </g>
     </g>
   );
 }
@@ -175,7 +202,15 @@ export function Gears() {
   );
 }
 
-export function Wrist({ width }: { width: number }) {
+export const skinTones = [
+  { name: "Light", shades: ["#ae836b", "#f1c8af", "#ffdfcd", "#e8b9a4", "#ad776a"] },
+  { name: "Sand", shades: ["#9b775f", "#e5c4a3", "#f8debf", "#d2aa8b", "#98745f"] },
+  { name: "Honey", shades: ["#76482e", "#b77b52", "#d1966d", "#a56a41", "#7f4933"] },
+  { name: "Umber", shades: ["#4c271e", "#7e4938", "#9d6250", "#6b3825", "#46261d"] },
+  { name: "Deep", shades: ["#271819", "#492c25", "#734534", "#4d2b20", "#2a1716"] },
+];
+
+export function Wrist({ width, tone }: { width: number; tone: number }) {
   const radius = (38 / width) * 152;
   return (
     <svg
@@ -187,7 +222,7 @@ export function Wrist({ width }: { width: number }) {
     >
       <defs>
         <linearGradient id="miWrist" x1="0" y1="0" x2="0" y2="1">
-          {["#9b775f", "#e5c4a3", "#f8debf", "#d2aa8b", "#98745f"].map((tone, i) => (
+          {skinTones[tone].shades.map((tone, i) => (
             <stop key={i} offset={i / 4} stopColor={tone} />
           ))}
         </linearGradient>
@@ -204,7 +239,7 @@ export function Wrist({ width }: { width: number }) {
       >
         <use href="#meridian-object" transform="rotate(-23)" />
       </svg>
-      <g data-measure="" stroke="#765d3a">
+      <g data-measure="" stroke={tone < 2 ? "#765d3a" : "#fff0c8"}>
         {Array.from({ length: 31 }, (_, i) => (
           <path key={i} d={`M-207 ${i * 10 - 150} h ${i % 5 ? 5 : 14}`} />
         ))}
@@ -260,12 +295,12 @@ export function Ephemeris() {
   );
 }
 
-export function ProfileSketch() {
+export function ProfileSketch({ imperial }: { imperial: boolean }) {
   return (
     <svg
-      viewBox="0 0 345 88"
+      viewBox="0 0 356 88"
       role="img"
-      aria-label="Side elevation showing a 9 mm tall domed case"
+      aria-label={`Side elevation showing a ${imperial ? "0.35 in" : "9 mm"} tall domed case`}
       data-illustration="meridian-profile"
       stroke="currentColor"
       fill="none"
@@ -274,13 +309,17 @@ export function ProfileSketch() {
       <g opacity=".5" strokeDasharray="4 3" strokeWidth=".6">
         <path d="M4 46h299M143 14v64M12 21h302M12 70h302" />
       </g>
-      <path d="M34 35Q58 21 106 21H180Q226 21 252 35Z M32 35h222v4H32zM27 39H259v5H27zM29 44h228v10H29zM29 54Q10 55 9 65Q30 61 46 61H241Q263 61 278 65Q278 55 257 54Z M50 61L64 70H222L235 61M38 48H248" />
+      <path
+        data-outline=""
+        pathLength="1"
+        d="M34 35Q58 21 106 21H180Q226 21 252 35Z M32 35h222v4H32zM27 39H259v5H27zM29 44h228v10H29zM29 54Q10 55 9 65Q30 61 46 61H241Q263 61 278 65Q278 55 257 54Z M50 61L64 70H222L235 61M38 48H248"
+      />
       <path d="M29 45L13 48L9 65M257 45L273 48L278 65M59 66H227M283 21v49M278 21h10m-10 49h10" />
       <circle cx="143" cy="46" r="19" fill="var(--paper)" strokeWidth="2" />
       <circle cx="143" cy="46" r="16" />
       <path transform="translate(143 46) scale(.5)" d={mark} strokeWidth="2.5" />
       <text x="292" y="50" fontSize="12" letterSpacing="1" fill="currentColor" stroke="none">
-        9 MM
+        {imperial ? "0.35 IN" : "9 MM"}
       </text>
     </svg>
   );

@@ -8,6 +8,9 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
+  ArrowRightLeft,
+  Copy,
+  AudioLines,
   Check,
   Download,
   Expand,
@@ -19,19 +22,33 @@ import {
   Square,
   X,
 } from "lucide-react";
-import { linkedin } from "../shared";
+import { linkedin, personalPortfolio } from "../shared";
+import { mini } from "../projects";
 import { Synth, notes, patches, renderLoop, type Patch } from "./audio";
-import { Horizon, Matrix, Ridges } from "./Stage";
+import { Horizon, Matrix, Ridges, RecordSleeve } from "./Stage";
 import { Beams } from "./Beams";
 import { ListeningRoom } from "./ListeningRoom";
 import { LiveChrome, LiveSpectrum } from "./Visualizer";
-import { Clock, Mark, Orbit, Oscillator, Spectrum, Tape, Dial } from "./Signals";
-import { useStudioMotion } from "./Motion";
+import { Clock, Mark, Orbit, Oscillator, Spectrum, Tape, Dial, PianoRoll } from "./Signals";
+import { useStageSequence, useStudioMotion } from "./Motion";
 import s from "./phase.module.css";
 
 const shortcuts = "ASDFGHJK";
 const descriptions = ["Glass bells", "Bright pulses", "Soft echoes"];
-const colors = ["#a8adff", "#88e8f7", "#e9acff"];
+const colors = ["#a8adff", "#83f3ee", "#ffb78e"];
+const hues = ["0deg", "-64deg", "135deg"];
+function lights(index: number) {
+  return { "--accent": colors[index], "--hue": hues[index] } as CSSProperties;
+}
+const guideLinks = [
+  ["Play the keyboard", "#keys"],
+  ["Write a loop", "#keys"],
+  ["Edit the pattern", "#steps"],
+  ["Enter listening room", "dialog"],
+  ["Check your notes", "#steps"],
+  ["Set the tempo", "#time"],
+  ["Export your loop", "#export"],
+];
 const faq = [
   [
     "How do I play the keyboard?",
@@ -43,7 +60,7 @@ const faq = [
   ],
   [
     "How does the sequencer work?",
-    "Time moves from left to right, one eighth note per column. Select a pitch in any column or switch it off to leave a rest. With keyboard focus in the grid, use the arrow keys to move and Space or Enter to toggle a note.",
+    "Time moves from left to right, one eighth note per column. Select a pitch in any column or switch it off to leave a rest. With keyboard focus in the grid, use the arrow keys to move and Space or Enter to toggle a note. Use Repeat bar 1 to copy the first eight steps to the second bar. Undo restores your previous pattern.",
   ],
   [
     "What happens in the listening room?",
@@ -54,8 +71,12 @@ const faq = [
     "Select Play loop, make sure the grid has at least one active note, and check your device volume and browser tab. This instrument needs a browser with Web Audio support.",
   ],
   [
+    "How can I match a beat?",
+    "Tap tempo at least twice in time with the beat. Phase averages up to four intervals, from 60 to 160 BPM. Wait two seconds to start a new count. Add swing to delay every other note.",
+  ],
+  [
     "Where does my music go?",
-    "Your edits stay in this tab until you reload or leave the page. Each sound keeps its own edits. Download a WAV before leaving to keep your loop as audio.",
+    "Your edits stay in this tab until you reload or leave the page. Each sound keeps its own edits. Choose one, two or four repeats and download a WAV before leaving to keep your loop as audio.",
   ],
 ];
 
@@ -109,6 +130,8 @@ export default function Studio() {
   const playHere = playing && !listening;
   const [pressed, setPressed] = useState(-1);
   const [cell, setCell] = useState([0, 0]);
+  const [beforePattern, setBeforePattern] = useState<number[] | null>(null);
+  const [repeats, setRepeats] = useState<1 | 2 | 4>(1);
   const [download, setDownload] = useState<"idle" | "rendering" | "done" | "error">("idle");
   const [audioError, setAudioError] = useState(false);
   const pressTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -116,6 +139,9 @@ export default function Studio() {
   const silent = patch.steps.every((v) => v < 0);
   const trigger = () => (engine.current ??= new Synth());
 
+  const { preview, takeControl } = useStageSequence(scope);
+  const look = preview ?? selected;
+  const onStage = sounds[look];
   useStudioMotion(scope);
   useEffect(() => {
     function stopHidden() {
@@ -151,7 +177,7 @@ export default function Studio() {
   useEffect(() => {
     engine.current?.update(patch);
     setDownload((prev) => (prev === "rendering" ? prev : "idle"));
-  }, [patch]);
+  }, [patch, repeats]);
 
   // Stop the local session immediately even if the portfolio is still loading.
   function leaveStudio() {
@@ -161,15 +187,22 @@ export default function Studio() {
   }
 
   function choose(i: number) {
-    if (selected !== i) setTake(null);
+    takeControl();
+    if (selected !== i) {
+      setTake(null);
+      setBeforePattern(null);
+    }
     setSelected(i);
   }
 
   function change(delta: Partial<Patch>) {
+    takeControl();
     setSounds((prev) => prev.map((sound, i) => (i === selected ? { ...sound, ...delta } : sound)));
   }
 
-  async function toggle() {
+  const toggle = () => toggleSound(patch);
+  async function toggleSound(sound: Patch) {
+    takeControl();
     setAudioError(false);
     if (playing) {
       trigger().stop();
@@ -179,7 +212,7 @@ export default function Studio() {
     }
     setPlaying(true);
     try {
-      await trigger().start(patch, setStep);
+      await trigger().start(sound, setStep);
     } catch {
       setAudioError(true);
       setPlaying(false);
@@ -187,6 +220,7 @@ export default function Studio() {
   }
 
   async function note(index: number) {
+    takeControl();
     setAudioError(false);
     setPressed(index);
     clearTimeout(pressTimer.current);
@@ -201,6 +235,7 @@ export default function Studio() {
   function playKey(pitch: number) {
     if (pitch !== -1) void note(pitch);
     if (!take?.writing) return;
+    setBeforePattern(null);
     const steps = patch.steps.slice();
     steps[take.count] = pitch;
     change({ steps });
@@ -208,8 +243,9 @@ export default function Studio() {
     setTake({ ...take, count, writing: count < 16 });
   }
 
-  function setSequence(steps: number[]) {
+  function setSequence(steps: number[], remember = false) {
     setTake(null);
+    setBeforePattern(remember ? patch.steps : null);
     change({ steps });
   }
 
@@ -233,11 +269,12 @@ export default function Studio() {
   async function save() {
     setDownload("rendering");
     try {
-      const blob = await renderLoop(patch);
+      const blob = await renderLoop(patch, repeats);
       const url = URL.createObjectURL(blob);
       const file = document.createElement("a");
       file.href = url;
-      file.download = "Phase-" + patch.name + "-" + patch.bpm + "bpm.wav";
+      file.download =
+        "Phase-" + patch.name + "-" + patch.bpm + "bpm" + (repeats === 1 ? "" : "-" + repeats + "x") + ".wav";
       document.body.appendChild(file);
       file.click();
       file.remove();
@@ -267,12 +304,11 @@ export default function Studio() {
       data-playing={playing}
       data-listening={listening}
       ref={scope}
-      style={
-        { "--accent": colors[selected], "--hue": ["0deg", "-42deg", "42deg"][selected] } as CSSProperties
-      }
+      style={lights(selected)}
     >
       <header
         className={s.header}
+        style={lights(look)}
         onKeyDown={(e) => {
           if (e.key === "Escape" && open) {
             setOpen(false);
@@ -323,7 +359,7 @@ export default function Studio() {
       </header>
 
       <main>
-        <section id="intro" className={s.hero}>
+        <section id="intro" data-look={look} className={s.hero} style={lights(look)}>
           <div className={s.sky}>
             <Orbit />
           </div>
@@ -356,7 +392,10 @@ export default function Studio() {
                   <button
                     type="button"
                     className={s.primary}
-                    onClick={toggle}
+                    onClick={() => {
+                      choose(look);
+                      void toggleSound(onStage);
+                    }}
                     disabled={!playing && silent}
                   >
                     {playIcon}
@@ -364,11 +403,11 @@ export default function Studio() {
                       ? "Stop"
                       : silent
                         ? "Loop empty"
-                        : sounds[selected] === patches[selected]
+                        : onStage === patches[look]
                           ? "Play demo"
                           : "Play loop"}
                   </button>
-                  <a href="#keys" className={s.secondary}>
+                  <a href="#keys" className={s.secondary} onClick={() => choose(look)}>
                     Open studio <ArrowDown size={17} />
                   </a>
                 </div>
@@ -384,7 +423,7 @@ export default function Studio() {
                       transform: "scale(" + (step < 0 ? 1 : 1 + 0.003 * (patch.steps[step] + 1)) + ")",
                     }}
                   >
-                    <LiveChrome variant={selected} engine={engine} playing={playHere} />
+                    <LiveChrome variant={look} engine={engine} playing={playHere} />
                   </div>
                 </div>
               </div>
@@ -394,26 +433,24 @@ export default function Studio() {
                 <i style={{ transform: "scaleX(" + (step < 0 ? 0 : (step + 1) / 16) + ")" }} />
               </div>
               <div className={s.now}>
-                <span className={s.small}>{playing ? "Live spectrum" : "Selected sound"}</span>
-                <strong>
-                  {patch.name}
-                  <small>0{selected + 1} / 03</small>
+                <span className={s.small}>
+                  {playing ? "Live spectrum" : preview !== null ? "On stage" : "Selected sound"}
+                </span>
+                <strong key={onStage.name}>
+                  {onStage.name}
+                  <small>0{look + 1} / 03</small>
                 </strong>
               </div>
               <div className={s.tape}>
-                <Tape steps={patch.steps} index={step} />
+                <Tape steps={onStage.steps} index={step} />
                 <LiveSpectrum engine={engine} playing={playHere} />
               </div>
-              <span className={s.bpm}>{patch.bpm} BPM</span>
+              <span className={s.bpm}>{onStage.bpm} BPM</span>
               <div className={s.cycle}>
-                <button
-                  type="button"
-                  aria-label="Previous preset"
-                  onClick={() => choose((selected + 2) % 3)}
-                >
+                <button type="button" aria-label="Previous preset" onClick={() => choose((look + 2) % 3)}>
                   <ArrowLeft size={20} />
                 </button>
-                <button type="button" aria-label="Next preset" onClick={() => choose((selected + 1) % 3)}>
+                <button type="button" aria-label="Next preset" onClick={() => choose((look + 1) % 3)}>
                   <ArrowRight size={20} />
                 </button>
                 <button
@@ -422,7 +459,10 @@ export default function Studio() {
                   aria-label="Open listening room"
                   title="Open listening room"
                   className={s.expand}
-                  onClick={() => setListening(true)}
+                  onClick={() => {
+                    choose(look);
+                    setListening(true);
+                  }}
                 >
                   <Expand size={18} />
                   <span>Listening room</span>
@@ -561,7 +601,9 @@ export default function Studio() {
             <div className={s.keyDisplay}>
               <i />
               {patch.name}
-              <span />
+              <div className={s.scoreWindow}>
+                <PianoRoll steps={patch.steps} step={step} cursor={writing ? take?.count : undefined} />
+              </div>
               {pressed !== -1 ? notes[pressed] : (notes[patch.steps[step]] ?? "C major")}
             </div>
             <div
@@ -600,6 +642,55 @@ export default function Studio() {
                 <h2>Build a loop.</h2>
               </div>
               <p>Choose one note per column. Tap a lit note again to leave a rest.</p>
+            </div>
+            <div className={s.remix} role="group" aria-label="Pattern tools">
+              <div className={s.nudge}>
+                <button
+                  type="button"
+                  disabled={silent}
+                  onClick={() => setSequence([...patch.steps.slice(1), patch.steps[0]], true)}
+                  aria-label="Shift pattern left"
+                  title="Shift pattern left"
+                >
+                  <ArrowLeft size={17} />
+                </button>
+                <span>Shift</span>
+                <button
+                  type="button"
+                  disabled={silent}
+                  onClick={() => setSequence([patch.steps[15], ...patch.steps.slice(0, 15)], true)}
+                  aria-label="Shift pattern right"
+                  title="Shift pattern right"
+                >
+                  <ArrowRight size={17} />
+                </button>
+              </div>
+              <button
+                type="button"
+                disabled={silent}
+                onClick={() => setSequence(patch.steps.slice().reverse(), true)}
+              >
+                <ArrowRightLeft size={16} /> Reverse
+              </button>
+              <button
+                type="button"
+                disabled={silent}
+                onClick={() =>
+                  setSequence(
+                    Array.from({ length: 16 }, (_, i) => patch.steps[i % 8]),
+                    true,
+                  )
+                }
+              >
+                <Copy size={15} /> Repeat bar 1
+              </button>
+              <button
+                type="button"
+                disabled={!beforePattern}
+                onClick={() => beforePattern && setSequence(beforePattern)}
+              >
+                <Undo2 size={16} /> Undo
+              </button>
             </div>
             <div
               data-editor=""
@@ -646,7 +737,7 @@ export default function Studio() {
               <button
                 type="button"
                 className={s.clear}
-                onClick={() => setSequence(Array(16).fill(-1))}
+                onClick={() => setSequence(Array(16).fill(-1), true)}
                 disabled={silent}
               >
                 Clear notes
@@ -656,6 +747,7 @@ export default function Studio() {
                 className={s.clear}
                 onClick={() => {
                   setTake(null);
+                  setBeforePattern(null);
                   change(patches[selected]);
                 }}
               >
@@ -670,7 +762,7 @@ export default function Studio() {
               <span className={s.kicker}>04 / Tone</span>
               <h2>Shape the sound.</h2>
               <div className={s.diagram}>
-                <Oscillator wave={patch.wave} />
+                <Oscillator wave={patch.wave} decay={patch.decay} cutoff={patch.cutoff} />
               </div>
               <Waveform value={patch.wave} choose={(wave) => change({ wave })} />
               <Range
@@ -694,12 +786,18 @@ export default function Studio() {
             </section>
             <section id="time">
               <span className={s.kicker}>05 / Timing</span>
-              <h2>Set the pace.</h2>
+              <div className={s.tempoHead}>
+                <h2>Set the pace.</h2>
+                <TapTempo key={patch.name} change={(bpm) => change({ bpm })} />
+              </div>
               <div className={s.diagram}>
                 {playing && step >= 0 && (
-                  <i aria-hidden="true" style={{ left: ((step + 0.5) / 16) * 100 + "%" }} />
+                  <i
+                    aria-hidden="true"
+                    style={{ left: (4 + 24.5 * (step + (step % 2) * patch.swing)) / 4 + "%" }}
+                  />
                 )}
-                <Clock swing={patch.swing} />
+                <Clock swing={patch.swing} echo={patch.echo} />
               </div>
               <Range
                 name="Tempo"
@@ -736,30 +834,31 @@ export default function Studio() {
               <Beams />
             </div>
             <div data-rule="" className={s.rule} />
-            <div className={s.record} data-sleeve="" data-illustration="record" aria-hidden="true">
-              <div className={s.vinyl}>
-                <i>
-                  <b>{patch.name}</b>
-                  <span>◦</span>
-                  <Mark />
-                </i>
-              </div>
-            </div>
+            <RecordSleeve patch={patch} selected={selected} />
             <div className={s.sectionTop}>
               <div>
                 <span className={s.kicker}>06 / Export</span>
                 <h2>Keep your loop.</h2>
                 <p>
-                  {patch.name} · {(480 / patch.bpm).toFixed(2)} s · 44.1 kHz · 16-bit stereo
+                  {patch.name} · {((480 * repeats) / patch.bpm).toFixed(2)} s · 44.1 kHz · 16-bit stereo
                 </p>
+                <div role="group" aria-label="Export repeats" className={s.repeats}>
+                  Repeats
+                  {([1, 2, 4] as const).map((n) => (
+                    <button
+                      type="button"
+                      key={n}
+                      disabled={download === "rendering"}
+                      aria-pressed={repeats === n}
+                      onClick={() => setRepeats(n)}
+                    >
+                      {n}×
+                    </button>
+                  ))}
+                </div>
               </div>
               <div className={s.actions}>
-                <button
-                  type="button"
-                  className={s.secondary}
-                  onClick={toggle}
-                  disabled={!playing && silent}
-                >
+                <button type="button" className={s.secondary} onClick={toggle} disabled={!playing && silent}>
                   {playIcon}
                   {playLabel}
                 </button>
@@ -806,6 +905,25 @@ export default function Studio() {
                       <ChevronDown size={21} />
                     </summary>
                     <p>{a}</p>
+                    {guideLinks[i][1] === "dialog" ? (
+                      <button
+                        className={s.guideJump}
+                        type="button"
+                        aria-haspopup="dialog"
+                        onClick={() => {
+                          takeControl();
+                          setListening(true);
+                        }}
+                      >
+                        {guideLinks[i][0]}
+                        <Expand size={14} />
+                      </button>
+                    ) : (
+                      <a className={s.guideJump} href={guideLinks[i][1]}>
+                        {guideLinks[i][0]}
+                        <ArrowUpRight size={15} />
+                      </a>
+                    )}
                   </details>
                 </div>
               ))}
@@ -834,9 +952,17 @@ export default function Studio() {
             <Mark />
             Phase
           </a>
-          <p>Interactive concept by Mohd Zaheer Uddin</p>
+          <p>
+            Site by{" "}
+            <a href={personalPortfolio} target="_blank" rel="noopener noreferrer">
+              Mohd Zaheer Uddin <ArrowUpRight size={13} />
+            </a>
+          </p>
           <a className={s.contact} href={linkedin} target="_blank" rel="noopener noreferrer">
-            Message on LinkedIn <ArrowUpRight size={16} />
+            Website projects from {mini.price}{" "}
+            <span>
+              Message on LinkedIn <ArrowUpRight size={15} />
+            </span>
           </a>
           <a className={s.back} href="#intro" aria-label="Back to top">
             <ArrowUp size={18} />
@@ -844,6 +970,39 @@ export default function Studio() {
         </div>
       </footer>
     </div>
+  );
+}
+
+function TapTempo({ change }: { change: (bpm: number) => void }) {
+  const [readout, setReadout] = useState("");
+  const taps = useRef<number[]>([]);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  function tap() {
+    const time = performance.now();
+    const recent = taps.current;
+    if (time - recent[recent.length - 1] > 1700) recent.length = 0;
+    recent.push(time);
+    if (recent.length > 5) recent.shift();
+    if (recent.length > 1) {
+      const bpm = Math.max(60, Math.min(160, Math.round((60000 * (recent.length - 1)) / (time - recent[0]))));
+      change(bpm);
+      setReadout(bpm + " BPM");
+    } else setReadout("Tap again");
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setReadout(""), 1700);
+  }
+  return (
+    <button
+      type="button"
+      aria-label="Tap tempo"
+      title="Tap twice or more to set the tempo"
+      onClick={tap}
+      data-active={!!readout}
+    >
+      <AudioLines size={16} />
+      <span role="status">{readout || "Tap tempo"}</span>
+    </button>
   );
 }
 

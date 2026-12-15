@@ -8,6 +8,7 @@ type Source = { playing: boolean; engine: RefObject<Synth | null> };
 
 export function LiveChrome({ variant, engine, playing }: Source & { variant: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const initial = useRef(variant);
   const [gpu, setGPU] = useState(false);
   const update = useRef<(preset: number, active: boolean) => void>(() => {});
   useEffect(() => {
@@ -24,14 +25,16 @@ export function LiveChrome({ variant, engine, playing }: Source & { variant: num
       y = 0,
       targetX = 0,
       targetY = 0,
-      profile = 0,
-      target = 0;
+      profile = initial.current,
+      target = initial.current,
+      startProfile = initial.current,
+      morphStart = 0;
     let frame = 0,
       last = 0,
       lastMove = 0,
       phase = 0,
       level = 0,
-      reveal = 0;
+      firstFrame = 0;
     let maxSize = 1024,
       slowFrames = 0;
     let size = 0;
@@ -42,25 +45,29 @@ export function LiveChrome({ variant, engine, playing }: Source & { variant: num
         frame = requestAnimationFrame(draw);
         return;
       }
-      const dt = Math.min(0.06, (t - last) / 1000);
+      const dt = Math.min(0.12, (t - last) / 1000);
       if (last && t - last > 66 && t - last < 500 && ++slowFrames >= 4) maxSize = 672;
-      const k = 1 - Math.exp(-dt * 8.8);
+      const k = 1 - Math.exp(-dt * 7.6);
       x += (targetX - x) * k;
       y += (targetY - y) * k;
-      profile += (target - profile) * k;
+      const progress = Math.min(1, Math.max(0, (t - morphStart) / 930));
+      const eased = progress * progress * (3 - 2 * progress);
+      profile = startProfile + (target - startProfile) * eased;
       let energy = 0;
       if (playing && engine.current?.read(bins)) {
         for (let i = 1; i < 33; i++) energy += bins[i] / (32 * 168);
       }
       level += (Math.min(energy * 1.6, 1) - level) * (1 - Math.exp(-dt * 16));
-      phase += dt * ((playing ? 0.65 + level * 1.7 : 0) + Math.max(0, 1.5 - reveal) * 1.4);
-      renderer.paint(Math.min(size, maxSize), phase, level, profile, x, y);
+      firstFrame ||= t;
+      const reveal = Math.min((t - firstFrame) / 1000, 1.5);
+      if (playing) phase += dt * (0.65 + level * 1.7);
+      const entrance = 1.4 * (1.5 * reveal - 0.5 * reveal * reveal);
+      renderer.paint(Math.min(size, maxSize), phase + entrance, level, profile, x, y);
       if (!last) setGPU(true);
       last = t;
-      reveal += dt;
       if (
         playing ||
-        reveal < 1.6 ||
+        reveal < 1.5 ||
         t - lastMove < 900 ||
         level > 0.002 ||
         Math.abs(target - profile) > 0.001
@@ -98,7 +105,11 @@ export function LiveChrome({ variant, engine, playing }: Source & { variant: num
     view.observe(node);
     bounds.observe(node);
     update.current = (preset, active) => {
-      target = preset;
+      if (target !== preset) {
+        startProfile = profile;
+        target = preset;
+        morphStart = performance.now();
+      }
       playing = active;
       queue();
     };

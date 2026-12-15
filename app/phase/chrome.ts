@@ -15,11 +15,24 @@ vec3 shape(float u, float v) {
     + (.047 + amplitude * .019) * sin(9. * u - 4. * v + .45 * sin(2. * v - 2. * u) + t)
     + .011 * cos(18. * u - 8. * v + .7 * sin(2. * u + v) + t * 2.)
     + .011 * sin(6. * v + 5. * u + 1. + t) + amplitude * .031 * sin(5. * u + t);
+  // Crossfade the centreline and tube profiles together. Each surface is
+  // periodic in both angles, including the interpolations between voices.
+  float petal = max(0., profileIndex - 1.);
+  float fold = max(0., 1. - abs(profileIndex - 1.));
+  float a = 5. * u + .24 * sin(t);
+  float b = 3. * u - .41 + .23 * sin(.7 * t);
+  bend = mix(bend, .148 * cos(a), petal);
+  bend = mix(bend, .112 * cos(b), fold);
+  radius = mix(radius, .347 + .065 * cos(a) + .053 * sin(3. * v - a + .7 * t)
+    + .009 * sin(7. * v + a) + .035 * amplitude, petal);
+  radius = mix(radius, .361 + .075 * cos(2. * v - b + t) + .017 * cos(9. * v - 3. * u)
+    + .038 * amplitude, fold);
   float r = 1. + bend + radius * cos(v);
   vec3 p = vec3(cos(u) * r, sin(u) * r, radius * sin(v) +
      (.062 + amplitude * .04) * sin(4. * u + 1.2 - t) + .018 * sin(7. * u + t) );
-  float tilt = .92 + .06 * profileIndex + .18 * look.y + .057 * sin(.6 * t);
-  float angle = -.69 - .2 * profileIndex + .23 * look.x + .067 * sin(.92 * t);
+  p.z += .165 * petal * sin(a) + .414 * fold * sin(b);
+  float tilt = .92 - .50 * petal - .34 * fold + .18 * look.y + .057 * sin(.6 * t);
+  float angle = -.69 + .48 * petal + 1.24 * fold + .23 * look.x + .067 * sin(.92 * t);
   p.yz = mat2(cos(tilt), sin(tilt), -sin(tilt), cos(tilt)) * p.yz;
   p.xy = mat2(cos(angle), sin(angle), -sin(angle), cos(angle)) * p.xy;
   return p;
@@ -34,7 +47,7 @@ void main() {
   depth = p.z;
   ambient = .8 + .2 * cos(v) + .07 * sin(v);
   // Keep a safety margin for displaced crests at the most oblique view.
-  float scale = .609 - .032 * profileIndex;
+  float scale = .609 - .021 * profileIndex;
   gl_Position = vec4(p.x * scale, -p.y * scale, -p.z * .45, 1.);
 }`;
 
@@ -43,7 +56,7 @@ precision highp float;
 in vec3 normal;
 in float depth, ambient;
 out vec4 color;
-uniform float amplitude;
+uniform float amplitude, profileIndex;
 float line(float x, float spread) { return 1. / (1. + x * x * spread * spread); }
 void main() {
   vec3 n = normalize(normal);
@@ -62,7 +75,10 @@ void main() {
   float shade = 3. + white + 141. * halo + 15. * blue;
   vec3 iridescence = vec3(violet * 111. + 37. * glow, halo * 28. + glow * 130. + 31. * blue + violet * 34.,
      6. + halo * 110. + glow * 240. + 276. * blue + violet * 182.);
-  color = vec4(light * (shade + iridescence * (1. + .2 * amplitude)) / 255., 1.);
+  vec3 alloy = light * (shade + iridescence * (1. + .2 * amplitude)) / 255.;
+  vec3 aqua = mix(alloy.gbr, alloy.gbb, .58);
+  vec3 copper = mix(alloy.brg, alloy.bgr, .36);
+  color = vec4(mix(mix(alloy, aqua, min(profileIndex, 1.)), copper, max(profileIndex - 1., 0.)), 1.);
 }`;
 
 export function initChrome(canvas: HTMLCanvasElement) {

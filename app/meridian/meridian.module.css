@@ -2055,3 +2055,334 @@
     padding: 14px 12px;
   }
 }
+
+/* The colour and reference arrive together, without changing the layout. */
+.reference {
+  display: inline-block;
+  animation: caption 0.58s both;
+}
+.heroSwitcher button[aria-pressed="true"]::after {
+  animation-duration: 0.85s;
+}
+
+/* The case drawing and the polished dial share a centre and a scale. */
+.divider {
+  position: relative;
+}
+.divider input {
+  position: absolute;
+  top: 10%;
+  left: 17.62%;
+  height: 80%;
+  width: 64.76%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.divider:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+}
+.blueprint figcaption,
+.gears figcaption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+.gears figcaption {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.driver,
+.follower {
+  transition: transform 2.3s cubic-bezier(0.3, 0.07, 0.27, 1);
+}
+.driver {
+  transform: rotate(calc(360deg * var(--turns)));
+}
+.follower {
+  transform: rotate(calc(-540deg * var(--turns)));
+}
+.route .wind,
+.route .loupeControl,
+.route .print {
+  gap: 9px;
+  min-height: 44px;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.route .wind,
+.route .loupeControl {
+  padding: 9px 18px;
+  background: #04110eed;
+  color: var(--gold);
+  border: 1px solid #ffde9d77;
+  border-radius: 100px;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.route .wind:hover,
+.route .loupeControl:hover,
+.route .loupeControl[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--gold);
+}
+.wind svg {
+  transform: rotate(calc(360deg * var(--turns)));
+  transition: transform 2.3s cubic-bezier(0.3, 0.07, 0.27, 1);
+}
+.route .loupeControl {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1;
+  box-shadow: 0 3px 20px #01080655;
+}
+.macro[data-zoom="true"] [data-lens] {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.magnifier {
+  --r: clamp(72px, 9.8vw, 178px);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: circle(var(--r) at var(--loupe-x) var(--loupe-y));
+  animation: inspect 0.38s ease-out;
+}
+.magnifier svg {
+  transform-origin: var(--loupe-x) var(--loupe-y);
+  transform: scale(2);
+}
+.magnifier:after {
+  position: absolute;
+  content: "";
+  left: var(--loupe-x);
+  top: var(--loupe-y);
+  transform: translate(-50%, -50%);
+  width: calc(2 * var(--r));
+  height: calc(2 * var(--r));
+  border-radius: 50%;
+  border: 2px solid #ffedbf;
+  background: linear-gradient(136deg, #fff7dd75, transparent 32%, transparent 69%, #fff5ce40);
+  box-shadow:
+    inset 0 0 0 3px #271a09aa,
+    inset 0 0 0 4px #ffdd8b,
+    inset 0 0 28px #190c0677;
+}
+@keyframes inspect {
+  from {
+    clip-path: circle(0px at var(--loupe-x) var(--loupe-y));
+  }
+}
+
+.profile {
+  display: grid;
+  place-items: center;
+}
+.chapterRing {
+  position: absolute;
+  width: 119%;
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(#ffdf9d96 0 0.12deg, transparent 0.17deg 2deg);
+  border-radius: 50%;
+  mask-image: radial-gradient(closest-side, transparent 89%, #000 89.2% 94%, transparent 94.5%);
+  animation: settleRing 1.3s ease;
+}
+.profile:before,
+.profile:after {
+  content: "";
+  position: absolute;
+  aspect-ratio: 1;
+  width: 116%;
+  border-radius: 50%;
+  border: 1px solid #ffe1a340;
+}
+.profile:after {
+  width: 105%;
+  z-index: -1;
+}
+.profile svg {
+  animation: roll 0.88s cubic-bezier(0.22, 0.66, 0.12, 1);
+}
+@keyframes settleRing {
+  from {
+    transform: rotate(-24deg);
+    opacity: 0.3;
+  }
+}
+@keyframes roll {
+  from {
+    transform: scale(0.96) rotate(-7deg);
+  }
+}
+.finishCode {
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+}
+
+.tones,
+.units {
+  display: flex;
+  align-items: center;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.tones {
+  justify-content: center;
+  margin-top: 24px;
+}
+.tones > span {
+  color: #695333;
+  font-size: 0.69rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 550;
+  margin-right: 16px;
+}
+.tones label,
+.units label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.tones input,
+.units input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.tones label span {
+  pointer-events: none;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  border: 1px solid #69472240;
+  transition: transform 0.22s;
+}
+.tones input:checked + span {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+.tones label:hover span {
+  transform: scale(1.08);
+}
+.tones label:has(:focus-visible),
+.units label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.units {
+  margin-top: 24px;
+  width: fit-content;
+  border: 1px solid #9b7c51;
+  border-radius: 50px;
+}
+.units label {
+  padding-inline: 24px;
+  font-size: 0.84rem;
+  border-radius: 50px;
+  font-weight: 500;
+  color: var(--ink);
+  transition:
+    color 0.27s,
+    background 0.27s;
+}
+.units label:has(:checked) {
+  color: var(--cream);
+  background: var(--ink);
+}
+.sideView {
+  margin-top: 32px;
+}
+.specs {
+  font-variant-numeric: tabular-nums;
+}
+.route .print {
+  margin-top: 18px;
+  color: var(--gold);
+  transition: color 0.25s;
+}
+.print span {
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  border: 1px solid #efd09091;
+  padding: 2px 4px;
+}
+.print:hover {
+  color: var(--cream);
+}
+.print:disabled {
+  opacity: 0.72;
+}
+.footer .byline,
+.footer .enquiries a {
+  width: fit-content;
+  line-height: 1.3;
+  color: var(--gold);
+}
+.footer .byline:hover,
+.footer .enquiries a:hover {
+  color: var(--cream);
+}
+.footer .byline svg,
+.enquiries a svg {
+  transition: transform 0.24s;
+}
+.byline:hover svg,
+.enquiries a:hover svg {
+  transform: translate(2px, -2px);
+}
+@media (max-width: 1000px) {
+  .finishCode {
+    display: none;
+  }
+  .tones > span {
+    margin-right: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .tones {
+    margin-top: 12px;
+  }
+  .finishCode {
+    display: inline;
+  }
+  .route .loupeControl {
+    right: 18px;
+    bottom: 18px;
+  }
+  .palette .profile {
+    overflow: visible;
+    mask-image: linear-gradient(black 82%, transparent);
+  }
+  .units {
+    margin-top: 18px;
+  }
+  .print {
+    margin-top: 8px;
+  }
+  .enquiries {
+    border-top: 1px solid #ffda9740;
+    padding-top: 18px;
+    width: 100%;
+  }
+}
+@media (max-width: 370px) {
+  .tones label {
+    min-width: 37px;
+  }
+  .finishCode {
+    display: none;
+  }
+}

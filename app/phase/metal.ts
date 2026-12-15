@@ -12,8 +12,8 @@ export function renderMetal(canvas: HTMLCanvasElement | OffscreenCanvas, size: n
   const image = ctx.createImageData(size, size);
   const depth = new Float32Array(size * size).fill(-5);
   const data = image.data;
-  const tilt = 0.92 + variant * 0.06;
-  const angle = -0.69 - variant * 0.2;
+  const tilt = [0.92, 0.58, 0.42][variant];
+  const angle = [-0.69, 0.55, -0.21][variant];
   const c1 = cos(tilt),
     s1 = sin(tilt),
     c2 = cos(angle),
@@ -26,16 +26,31 @@ export function renderMetal(canvas: HTMLCanvasElement | OffscreenCanvas, size: n
     const u = (tau * i) / U;
     const su = sin(u),
       cu = cos(u);
-    const major = 1 + 0.035 * sin(u * 3 + 0.3) + 0.025 * cos(4 * u);
-    const ridge = 0.062 * sin(u * 4 + 1.2) + 0.018 * sin(7 * u);
+    const a = 5 * u,
+      b = 3 * u - 0.41;
+    const major =
+      1 +
+      (variant === 2
+        ? 0.148 * cos(a)
+        : variant === 1
+          ? 0.112 * cos(b)
+          : 0.035 * sin(u * 3 + 0.3) + 0.025 * cos(4 * u));
+    const ridge =
+      0.062 * sin(u * 4 + 1.2) +
+      0.018 * sin(7 * u) +
+      (variant === 2 ? 0.165 * sin(a) : variant === 1 ? 0.414 * sin(b) : 0);
     for (let j = 0; j < V; j++) {
       const v = (tau * j) / V;
       const ring =
-        0.41 +
-        0.02 * cos(3 * u - 1.9) +
-        0.047 * sin(9 * u - 4 * v + 0.45 * sin(2 * v - 2 * u)) +
-        0.011 * cos(18 * u - 8 * v + 0.7 * sin(2 * u + v)) +
-        0.011 * sin(6 * v + 5 * u + 1);
+        variant === 2
+          ? 0.347 + 0.065 * cos(a) + 0.053 * sin(3 * v - a) + 0.009 * sin(7 * v + a)
+          : variant === 1
+            ? 0.361 + 0.075 * cos(2 * v - b) + 0.017 * cos(9 * v - 3 * u)
+            : 0.41 +
+              0.02 * cos(3 * u - 1.9) +
+              0.047 * sin(9 * u - 4 * v + 0.45 * sin(2 * v - 2 * u)) +
+              0.011 * cos(18 * u - 8 * v + 0.7 * sin(2 * u + v)) +
+              0.011 * sin(6 * v + 5 * u + 1);
       const r = major + ring * cos(v);
       const x = cu * r,
         y = su * r,

@@ -1,0 +1,337 @@
+.offer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #070d26;
+  color: #fff;
+}
+.landscape {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 83%;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent 0%, #000 18%);
+}
+.landscape svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.copy {
+  padding: clamp(32px, 4.1vw, 68px);
+  padding-right: 0;
+  width: 53%;
+}
+.copy > h3 {
+  display: flex;
+  gap: 0.23em;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: clamp(38px, 4vw, 68px);
+}
+.copy h3 span {
+  font:
+    italic 400 0.88em "Instrument Serif",
+    serif;
+  letter-spacing: -0.018em;
+  color: #d8e2ff;
+}
+.copy h3 strong {
+  font-weight: 600;
+  color: #ffcbb8;
+  letter-spacing: -0.06em;
+}
+.copy > p {
+  margin: 16px 0 28px;
+  color: #d4ddf8;
+  max-width: 39ch;
+}
+.links,
+.end {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.links button,
+.editor button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.links a,
+.links button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 60px;
+  transition: 0.25s;
+}
+.links .choose,
+.end .save {
+  padding-inline: 20px;
+  background: #fff;
+  color: #0b1030;
+}
+.links .choose:hover {
+  background: #d7e2ff;
+}
+.make:hover,
+.invite a:hover,
+.use:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.invite {
+  padding: 20px 0 40px;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+.invite a {
+  color: #2041e0;
+  font-weight: 590;
+}
+.invite svg {
+  display: inline-block;
+  vertical-align: -3px;
+}
+.editor {
+  margin: auto;
+  width: min(920px, 94vw);
+  max-width: none;
+  max-height: 93dvh;
+  background: white;
+  color: var(--ink);
+  padding: 0;
+  border: none;
+  border-radius: 24px;
+  box-shadow: 0 28px 120px #00134c44;
+  overscroll-behavior: contain;
+}
+.editor[open] {
+  animation: lift 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes lift {
+  from {
+    opacity: 0.1;
+    transform: translateY(15px) scale(0.98);
+  }
+}
+.editor::backdrop {
+  background: #030826ce;
+  backdrop-filter: blur(6px);
+}
+.inner {
+  padding: clamp(20px, 3vw, 38px);
+}
+.inner .head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.inner .head h3 {
+  font-size: clamp(28px, 3.4vw, 48px);
+}
+.inner .head button {
+  background: #eef3ff;
+  width: 40px;
+  min-height: 40px;
+  flex-shrink: 0;
+}
+.inner p {
+  font-size: 15px;
+  margin-top: 8px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 4%;
+  align-items: center;
+  margin: 28px 0 18px;
+}
+.layout canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: #10183d;
+}
+.size,
+.notice {
+  font-size: 13px;
+  color: #565c70;
+  margin-top: 9px;
+}
+.size {
+  letter-spacing: 0.05em;
+}
+.fields {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+}
+.fields label {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.fields label span {
+  font-weight: 420;
+  color: var(--muted);
+}
+.fields input {
+  display: block;
+  margin-top: 6px;
+  font-weight: 430;
+  font-size: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #adb6cb;
+  border-radius: 10px;
+}
+.fields input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.end {
+  justify-content: flex-end;
+  border-top: 1px solid #dee2ed;
+  padding-top: 20px;
+}
+.end .save {
+  background: #1229d4;
+  color: white;
+}
+.end button:disabled {
+  opacity: 0.53;
+  cursor: default;
+  text-decoration: none;
+}
+.end .save:hover:not(:disabled) {
+  background: #091882;
+}
+.notice {
+  text-align: right;
+  min-height: 20px;
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .copy {
+    width: 55%;
+  }
+  .copy > p {
+    max-width: 32ch;
+  }
+  .links {
+    gap: 14px;
+  }
+  .links button,
+  .links a {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .links .choose {
+    padding-inline: 14px;
+  }
+  .landscape {
+    width: 91%;
+    mask-image: linear-gradient(90deg, transparent 4%, #0004 41%, #000 65%);
+  }
+}
+@media (max-width: 760px) {
+  .offer {
+    border-radius: 19px;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .copy {
+    padding: clamp(22px, 6vw, 40px);
+    padding-bottom: 0;
+    width: auto;
+  }
+  .copy > h3 {
+    font-size: clamp(29px, 8vw, 49px);
+  }
+  .copy > p {
+    margin: 10px 0 20px;
+  }
+  .links {
+    gap: 5px 18px;
+  }
+  .links button,
+  .links a {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .links .choose {
+    padding-inline: 15px;
+  }
+  .landscape {
+    position: relative;
+    width: 172%;
+    height: clamp(176px, 64vw, 358px);
+    margin-top: -15px;
+    margin-left: -72%;
+    mask-image: linear-gradient(transparent, black 30%);
+  }
+  .invite {
+    padding: 18px 0 31px;
+  }
+  .invite span {
+    display: block;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    margin: 15px 0;
+  }
+  .fields {
+    gap: 10px;
+  }
+  .end {
+    gap: 0 16px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-top: 14px;
+  }
+  .end .save {
+    padding-inline: 13px;
+  }
+  .notice {
+    text-align: left;
+  }
+  .inner p {
+    font-size: 14px;
+  }
+  .layout canvas {
+    max-width: 440px;
+    margin: auto;
+  }
+  .size {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  .end {
+    flex-direction: column-reverse;
+  }
+  .end button {
+    width: 100%;
+  }
+  .links > :is(.make, .choose) {
+    width: 100%;
+  }
+  .copy > p {
+    font-size: 15px;
+  }
+  .notice {
+    text-align: center;
+  }
+}

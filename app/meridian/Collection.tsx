@@ -10,9 +10,10 @@ import {
   type ReactNode,
 } from "react";
 import Comparison from "./Comparison";
-import { Columns2, ArrowLeft, ArrowRight, Check, Link2, Sun, Moon } from "lucide-react";
+import { Columns2, ArrowLeft, ArrowRight, Check, Link2, Sun, Moon, Download } from "lucide-react";
 import Watch, { finishes } from "./Watch";
-import { Detail, Wrist, Eclipse, Lume } from "./Drawings";
+import { Loupe } from "./Studies";
+import { Detail, Wrist, Eclipse, Lume, ProfileSketch, skinTones } from "./Drawings";
 import { useCollectionMotion } from "./motion";
 import styles from "./meridian.module.css";
 
@@ -24,7 +25,7 @@ export function Collection({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState(0);
   const selected = finishes[index];
   const [comparing, setComparing] = useState(false);
-  useCollectionMotion(root);
+  useCollectionMotion(root, setIndex);
 
   useEffect(() => {
     function readSelection() {
@@ -149,7 +150,7 @@ export function HeroWatch() {
   const selected = finishes[index];
   return (
     <>
-      <div className={styles.portrait} data-night={night}>
+      <div className={styles.portrait} data-night={night} data-finish={selected.id}>
         <Eclipse />
         <div data-watch="">
           <Watch finish={index} objectId="meridian-object" />
@@ -177,8 +178,10 @@ export function HeroWatch() {
             </button>
           ))}
         </div>
-        <span data-titles="" aria-live="polite">
-          {selected.label} <span className={styles.ref}>/ Ref. S38.{selected.ref}</span>
+        <span data-titles="">
+          <span key={selected.id} className={styles.reference}>
+            {selected.label} <span className={styles.ref}>/ Ref. S38.{selected.ref}</span>
+          </span>
         </span>
       </div>
       <fieldset className={styles.lightMode} aria-label="Watch lighting">
@@ -233,13 +236,7 @@ export function DialStudy() {
   const detail = details[index];
   return (
     <section id="dial" className={styles.study}>
-      <div className={styles.macro}>
-        <div data-lens="">
-          <div key={index} className={styles.closeUp}>
-            <Detail label={detail.title} crop={detail.crop} angle={detail.angle} />
-          </div>
-        </div>
-      </div>
+      <Loupe detail={detail} />
       <div className={styles.studyText}>
         <p className={styles.eyebrow}>02 / Under the loupe</p>
         <div
@@ -337,7 +334,9 @@ export function Palette() {
                 />
                 <span>
                   {item.label}
-                  <small>{item.name}</small>
+                  <small>
+                    {item.name} <span className={styles.finishCode}> / S38.{item.ref}</span>
+                  </small>
                 </span>
                 <i aria-hidden="true" />
               </label>
@@ -345,7 +344,8 @@ export function Palette() {
           </fieldset>
           <CompareButton />
         </div>
-        <figure className={styles.profile}>
+        <figure className={styles.profile} key={index}>
+          <span className={styles.chapterRing} aria-hidden="true" />
           <Detail label={finishes[index].name + " watch face"} crop="-317 -298 634 596" fit="meet" />
         </figure>
       </div>
@@ -354,6 +354,7 @@ export function Palette() {
 }
 
 export function FitGuide() {
+  const [tone, setTone] = useState(1);
   const [width, setWidth] = useState(55);
   const [entry, setEntry] = useState("55");
   function measure(next: number) {
@@ -364,7 +365,22 @@ export function FitGuide() {
     <section className={styles.fit} id="fit">
       <div className={styles.split}>
         <figure>
-          <Wrist width={width} />
+          <Wrist width={width} tone={tone} />
+          <fieldset className={styles.tones} aria-label="Skin tone">
+            <span aria-hidden="true">Skin tone</span>
+            {skinTones.map(({ name, shades }, i) => (
+              <label key={name}>
+                <input
+                  type="radio"
+                  name="skin-tone"
+                  aria-label={name}
+                  checked={tone === i}
+                  onChange={() => setTone(i)}
+                />
+                <span style={{ background: `linear-gradient(145deg,${shades[2]},${shades[3]})` }} />
+              </label>
+            ))}
+          </fieldset>
         </figure>
         <div>
           <p className={styles.eyebrow}>05 / Fit guide</p>
@@ -421,7 +437,7 @@ export function FitGuide() {
           <output className={styles.fitSummary} htmlFor="wrist-width">
             <strong>{Math.round(3800 / width)}%</strong>
             <span>
-              Case coverage at {width} mm ({(width / 25.4).toFixed(2)} in).
+              Case coverage at {width}&nbsp;mm ({(width / 25.4).toFixed(2)}&nbsp;in).
               <br />
               Illustrative proportions only.
             </span>
@@ -432,9 +448,75 @@ export function FitGuide() {
   );
 }
 
+export function Specifications() {
+  const { index } = useContext(SelectionContext);
+  const [imperial, setImperial] = useState(false);
+  const size = (mm: number) => (imperial ? (mm / 25.4).toFixed(2) + " in" : mm + " mm");
+  const specifications = [
+    ["Case", size(38) + " diameter · " + size(42) + " lug to lug"],
+    ["Profile", size(9) + " thick · domed crystal"],
+    ["Dial", finishes[index].label + " sunburst · applied gold markers"],
+    ["Movement", "Self-winding · central seconds"],
+    ["Bracelet", "Three links · tapers to " + size(18)],
+    ["Clasp", "Concealed double fold"],
+  ];
+  return (
+    <section id="specifications" className={styles.paper}>
+      <div className={styles.split}>
+        <div>
+          <p className={styles.eyebrow}>06 / Specifications</p>
+          <h2>
+            The finer <em>details.</em>
+          </h2>
+          <p className={styles.detail}>
+            Proposed dimensions and materials for the Solstice {finishes[index].label}.
+          </p>
+          <figure className={styles.sideView}>
+            <ProfileSketch imperial={imperial} />
+          </figure>
+          <fieldset className={styles.units} aria-label="Measurement units">
+            {["Millimetres", "Inches"].map((unit, i) => (
+              <label key={unit}>
+                <input
+                  type="radio"
+                  name="units"
+                  onChange={() => setImperial(Boolean(i))}
+                  checked={imperial === Boolean(i)}
+                />
+                {unit}
+              </label>
+            ))}
+          </fieldset>
+        </div>
+        <dl className={styles.specs}>
+          {specifications.map(([key, value]) => (
+            <div key={key}>
+              <dt>{key}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
 export function Selection() {
   const { index } = useContext(SelectionContext);
   const [status, setStatus] = useState("");
+  const [printing, setPrinting] = useState(false);
+  async function save() {
+    setPrinting(true);
+    setStatus("");
+    try {
+      const { savePrint } = await import("./Print");
+      await savePrint(index);
+    } catch {
+      setStatus("error");
+    } finally {
+      setPrinting(false);
+    }
+  }
   const selected = finishes[index];
   useEffect(() => setStatus(""), [index]);
   useEffect(() => {
@@ -456,7 +538,7 @@ export function Selection() {
   return (
     <section className={styles.selection} id="selection">
       <span data-border="" className={styles.line} />
-      <figure className={styles.lastWatch}>
+      <figure className={styles.lastWatch} data-selection="">
         <Detail label={selected.name + " dial"} crop="-350 -312 700 624" angle={-54} fit="meet" />
       </figure>
       <div className={styles.confirm}>
@@ -483,13 +565,21 @@ export function Selection() {
             Change finish
           </a>
         </div>
+        <button type="button" disabled={printing} className={styles.print} onClick={save}>
+          <Download size={16} /> {printing ? "Preparing portrait…" : "Save watch portrait"} <span>PNG</span>
+        </button>
         <div role="status">
           {status === "copied" && (
             <p className={styles.toast}>
               <Check size={19} /> {selected.label} selection link copied.
             </p>
           )}
-          {status && status !== "copied" && (
+          {status === "error" && (
+            <p className={styles.detail}>
+              This browser could not save the portrait. Try copying your selection link.
+            </p>
+          )}
+          {status && status !== "copied" && status !== "error" && (
             <>
               <p className={styles.detail}>Copy this link to share the selected finish.</p>
               <input

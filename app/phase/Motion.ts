@@ -1,9 +1,61 @@
-import type { RefObject } from "react";
+import { useRef, useState, type RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+// The opening score never writes a sound or starts the synth. A gesture that
+// edits or plays the instrument takes permanent precedence over the preview.
+export function useStageSequence(scope: RefObject<HTMLDivElement | null>) {
+  const [preview, setPreview] = useState<number | null>(2);
+  const interrupted = useRef(false);
+  const score = useRef<gsap.core.Timeline | null>(null);
+  useGSAP(
+    () => {
+      const stage = scope.current?.querySelector("#intro");
+      if (!stage) return;
+      let started = 0;
+      const show = gsap
+        .timeline({
+          paused: true,
+          // A delayed frame mustn't prolong the show on busy devices.
+          onUpdate() {
+            const elapsed = (performance.now() - started) / 1000;
+            if (elapsed - this.time() > 0.12 && this.time() < this.duration()) {
+              this.time(elapsed, false);
+            }
+          },
+        })
+        .call(() => setPreview(2), [], 0)
+        .call(() => setPreview(1), [], 1.35)
+        .call(() => setPreview(null), [], 2.8);
+      score.current = show;
+      const observer = new IntersectionObserver(([entry]) => {
+        if (interrupted.current) return;
+        if (entry.isIntersecting) {
+          started = performance.now();
+          show.restart();
+        } else {
+          show.pause();
+          setPreview(null);
+        }
+      });
+      observer.observe(stage);
+      return () => {
+        observer.disconnect();
+        score.current = null;
+      };
+    },
+    { scope },
+  );
+  function takeControl() {
+    interrupted.current = true;
+    score.current?.pause();
+    setPreview(null);
+  }
+  return { preview, takeControl };
+}
 
 export function useStudioMotion(scope: RefObject<HTMLDivElement | null>) {
   useGSAP(
@@ -50,6 +102,14 @@ export function useStudioMotion(scope: RefObject<HTMLDivElement | null>) {
             ease: "power3.out",
             transformOrigin: "50% 50%",
           });
+          gsap.from("[data-jacket]", {
+            xPercent: compact ? 20 : 54,
+            scale: 0.78,
+            opacity: 0.3,
+            duration: 1.05,
+            ease: "power3.out",
+            scrollTrigger: once("#export"),
+          });
           gsap.from("[data-sleeve]", {
             rotation: -36,
             scale: 0.85,
@@ -70,6 +130,14 @@ export function useStudioMotion(scope: RefObject<HTMLDivElement | null>) {
             transformOrigin: "50% 50%",
             ease: "none",
             scrollTrigger: scrub("#sounds", "top 40%"),
+          });
+          gsap.from("[data-score-note]", {
+            scaleX: 0,
+            transformOrigin: "left",
+            duration: 0.48,
+            stagger: 0.03,
+            ease: "power2.out",
+            scrollTrigger: once("[data-keyboard]"),
           });
           gsap.from("[data-key]", {
             y: compact ? 5 : 9,
