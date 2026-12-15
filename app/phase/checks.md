@@ -1,0 +1,34 @@
+# Phase verification
+
+Tested 15 December 2026 in Chromium 158 through Python Playwright against the Next.js development server at /phase. Browser screenshots were inspected temporarily and removed. These notes record the measured states.
+
+## Layout and navigation
+
+The browser reported document widths equal to viewport widths at 1440 × 900, 768 × 1000, 390 × 844 and 320 × 660. The desktop and tablet hero kept the instrument and chrome ring side by side. On phones the artwork moved below the actions and the step editor split into two groups of eight columns. Resizing re-rendered the worker canvas. At 1440 the ring was drawn at 1216 × 1216 pixels. No hydration messages or browser errors were observed.
+
+The mobile menu moved focus to Sounds. Escape closed the menu and returned focus to its trigger. Studio navigated to the keyboard below the sticky header. The first guide disclosure opened. No interactive descendants were found in marked illustrations. With JavaScript disabled the headline, portfolio route and LinkedIn link remained available. Playing and exporting require JavaScript and Web Audio.
+
+## Motion evidence
+
+At 1440 × 900, computed transforms and SVG offsets were sampled on arrival, at intermediate scroll positions and after settlement.
+
+| Section | Observed motion |
+| --- | --- |
+| Intro | The ring matrix progressed from scale/rotation components 0.975 and −0.049 to identity. The title reached full opacity. |
+| Sounds | Vertical scale advanced from 0.18 through 0.463 to 1 and reversed to 0.270. |
+| Keyboard | First key moved from 9 px to 5.48 px to zero. |
+| Sequencer | First column scale progressed from 0.86 through 0.942 and 0.976 to 1. |
+| Tone | SVG dash offset moved from 1 through 0.66 and 0.16 to zero. Reverse scroll returned it to 0.5. |
+| Timing | Timing ticks expanded from scale 0.10 through 0.457 to 1. |
+| Export | Divider grew from 0 through 0.366 to full width. |
+| Guide | Rules progressed from scale 0 through 0.281 and 0.487 to 1. |
+
+Reduced motion removed the ring and spectrum transforms and restored the complete trace. After a client navigation to the portfolio and back there was one sculpture canvas, zero active audio contexts, and the spectrum still scrubbed from 0.18 to 0.583. The trigger registry was not exposed globally.
+
+## Audio and controls
+
+There was no active AudioContext on load. Playing advanced the current step from 02 to 04, the next preset changed to Cascade, and stopping removed the current step. A focused K press lit C5. ArrowUp and Enter activated step 1 at C5. Clearing disabled the download button, and reset restored it. Selecting a square wave and advancing the tempo to 129 generated a valid WAV with 164093 frames, 44.1 kHz, 16-bit stereo. Navigating away while playing closed the audio context.
+
+Separate Web Audio checks measured nonzero stereo signal for each preset and silence for all rests. Exports lasted 5.00, 3.75 and 6.32 seconds respectively. Signal levels and channels were measured in headless Chromium. No listening test or physical mobile-device test was performed.
+
+A short development-mode playback check at 390 × 844 with 3× CPU throttling recorded a largest main-thread task of 223 ms and a rounded JS heap reading of 68 MB before and after the short test. These are development observations, not production benchmarks. The sculpture worker exits after its frame. There is no idle animation loop.

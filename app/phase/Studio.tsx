@@ -1,0 +1,665 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
+  Check,
+  Download,
+  Menu,
+  Play,
+  Plus,
+  RotateCcw,
+  Square,
+  X,
+} from "lucide-react";
+import { linkedin } from "../shared";
+import { Synth, notes, patches, renderLoop, type Patch } from "./audio";
+import Sculpture from "./Sculpture";
+import { Clock, Mark, Orbit, Oscillator, Spectrum, Tape } from "./Signals";
+import { useStudioMotion } from "./Motion";
+import s from "./phase.module.css";
+
+const shortcuts = "ASDFGHJK";
+const descriptions = ["Glass bells", "Bright pulses", "Soft echoes"];
+const colors = ["#a8adff", "#88e8f7", "#e9acff"];
+const faq = [
+  [
+    "How do I play the keyboard?",
+    "Tap a note in the keyboard section, or tab to a key and use A, S, D, F, G, H, J and K to play the octave. You can play over a running loop.",
+  ],
+  [
+    "How does the sequencer work?",
+    "Time moves from left to right, one eighth note per column. Select a pitch in any column or switch it off to leave a rest. With keyboard focus in the grid, use the arrow keys to move and Space or Enter to toggle a note.",
+  ],
+  [
+    "Why can’t I hear my loop?",
+    "Select Play loop, make sure the grid has at least one active note, and check your device volume and browser tab. This instrument needs a browser with Web Audio support.",
+  ],
+  [
+    "Where does my music go?",
+    "Your edits stay in this tab until you reload or leave the page. Each sound keeps its own edits. Download a WAV before leaving to keep your loop as audio.",
+  ],
+];
+
+type RangeProps = {
+  name: string;
+  value: number;
+  unit: string;
+  min: number;
+  max: number;
+  step: number;
+  update: (value: number) => void;
+};
+
+function Range({ name, value, unit, min, max, step, update }: RangeProps) {
+  return (
+    <label className={s.range}>
+      <span>
+        {name}
+        <span>
+          {value}
+          {unit}
+        </span>
+      </span>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        aria-label={name}
+        aria-valuetext={value + unit}
+        onChange={(event) => update(event.target.valueAsNumber)}
+        style={{ "--fill": ((value - min) * 100) / (max - min) + "%" } as CSSProperties}
+      />
+    </label>
+  );
+}
+
+export default function Studio() {
+  const scope = useRef<HTMLDivElement>(null);
+  const engine = useRef<Synth | null>(null);
+  const menu = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const [sounds, setSounds] = useState(patches);
+  const [selected, setSelected] = useState(0);
+  const [step, setStep] = useState(-1);
+  const [playing, setPlaying] = useState(false);
+  const [pressed, setPressed] = useState(-1);
+  const [cell, setCell] = useState([0, 0]);
+  const [download, setDownload] = useState<"idle" | "rendering" | "done" | "error">("idle");
+  const [audioError, setAudioError] = useState(false);
+  const pressTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const patch = sounds[selected];
+  const silent = patch.steps.every((v) => v < 0);
+  const trigger = () => (engine.current ??= new Synth());
+
+  useStudioMotion(scope);
+  useEffect(() => {
+    function stopHidden() {
+      if (!document.hidden) return;
+      engine.current?.stop();
+      setPlaying(false);
+      setStep(-1);
+    }
+    document.addEventListener("visibilitychange", stopHidden);
+    return () => {
+      document.removeEventListener("visibilitychange", stopHidden);
+      clearTimeout(pressTimer.current);
+      engine.current?.dispose();
+      engine.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const header = scope.current?.querySelector("header");
+    header?.querySelector<HTMLAnchorElement>("nav a")?.focus();
+    const closeOutside = (event: Event) => {
+      if (!header?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    engine.current?.update(patch);
+    setDownload((prev) => (prev === "rendering" ? prev : "idle"));
+  }, [patch]);
+
+  function change(delta: Partial<Patch>) {
+    setSounds((prev) => prev.map((sound, i) => (i === selected ? { ...sound, ...delta } : sound)));
+  }
+
+  async function toggle() {
+    setAudioError(false);
+    if (playing) {
+      trigger().stop();
+      setStep(-1);
+      setPlaying(false);
+      return;
+    }
+    setPlaying(true);
+    try {
+      await trigger().start(patch, setStep);
+    } catch {
+      setAudioError(true);
+      setPlaying(false);
+    }
+  }
+
+  async function note(index: number) {
+    setAudioError(false);
+    setPressed(index);
+    clearTimeout(pressTimer.current);
+    pressTimer.current = setTimeout(() => setPressed(-1), 200);
+    try {
+      await trigger().preview(index, patch);
+    } catch {
+      setAudioError(true);
+    }
+  }
+
+  function edit(index: number, pitch: number) {
+    const steps = patch.steps.slice();
+    steps[index] = steps[index] === pitch ? -1 : pitch;
+    if (!playing && steps[index] !== -1) void note(pitch);
+    change({ steps });
+    setCell([index, pitch]);
+  }
+
+  function move(event: KeyboardEvent<HTMLButtonElement>, index: number, pitch: number) {
+    if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    const x = (index + (event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0) + 16) % 16;
+    const y = (pitch + (event.key === "ArrowUp" ? 1 : event.key === "ArrowDown" ? -1 : 0) + 8) % 8;
+    setCell([x, y]);
+    scope.current?.querySelector<HTMLButtonElement>("#step-" + x + "-" + y)?.focus();
+  }
+
+  async function save() {
+    setDownload("rendering");
+    try {
+      const blob = await renderLoop(patch);
+      const url = URL.createObjectURL(blob);
+      const file = document.createElement("a");
+      file.href = url;
+      file.download = "Phase-" + patch.name + "-" + patch.bpm + "bpm.wav";
+      document.body.appendChild(file);
+      file.click();
+      file.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      setDownload("done");
+    } catch {
+      setDownload("error");
+    }
+  }
+
+  const playIcon = playing ? (
+    <Square size={15} fill="currentColor" />
+  ) : (
+    <Play size={16} fill="currentColor" />
+  );
+  const playLabel = playing ? "Stop" : "Play loop";
+  const nav = [
+    ["Sounds", "#sounds"],
+    ["Studio", "#keys"],
+    ["Export", "#export"],
+    ["Guide", "#guide"],
+  ];
+
+  return (
+    <div
+      className={s.phase}
+      ref={scope}
+      style={
+        { "--accent": colors[selected], "--hue": ["0deg", "-42deg", "42deg"][selected] } as CSSProperties
+      }
+    >
+      <header
+        className={s.header}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && open) {
+            setOpen(false);
+            menu.current?.focus();
+          }
+        }}
+      >
+        <div className={s.bar}>
+          <a className={s.brand} href="#intro" onClick={() => setOpen(false)}>
+            <Mark />
+            Phase
+          </a>
+          <nav aria-label="Phase" id="phase-nav" className={open ? s.shown : undefined}>
+            {nav.map(([name, href]) => (
+              <a href={href} key={href} onClick={() => setOpen(false)}>
+                {name}
+              </a>
+            ))}
+          </nav>
+          <div className={s.headerEnd}>
+            {playing && (
+              <button type="button" className={s.stop} onClick={toggle}>
+                {playIcon}Stop
+              </button>
+            )}
+            <Link className={s.home} href="/">
+              All sites <ArrowUpRight size={16} />
+            </Link>
+            <button
+              className={s.menu}
+              type="button"
+              aria-controls="phase-nav"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              ref={menu}
+              onClick={() => setOpen(!open)}
+            >
+              {open ? <X /> : <Menu />}
+            </button>
+          </div>
+        </div>
+        {audioError && (
+          <p role="alert" className={s.error}>
+            Audio couldn’t start. Check that Web Audio is enabled, then try again.
+          </p>
+        )}
+      </header>
+
+      <main>
+        <section id="intro" className={s.hero}>
+          <div className={s.sky}>
+            <Orbit />
+          </div>
+          <div className={s.heroBox}>
+            <div className={s.heroContent}>
+              <div className={s.pitch}>
+                <p className={s.kicker} data-title="">
+                  <i>
+                    <b />
+                    <b />
+                    <b />
+                    <b />
+                    <b />
+                  </i>{" "}
+                  Browser synthesizer
+                </p>
+                <h1 data-title="">
+                  Sound in
+                  <br />
+                  <span>motion.</span>
+                </h1>
+                <p data-title="" className={s.summary}>
+                  Play a melody, shape its sound, and export a loop without leaving your browser.
+                </p>
+                <div className={s.actions}>
+                  <button
+                    type="button"
+                    className={s.primary}
+                    onClick={toggle}
+                    disabled={!playing && silent}
+                  >
+                    {playIcon}
+                    {playing
+                      ? "Stop"
+                      : silent
+                        ? "Loop empty"
+                        : sounds[selected] === patches[selected]
+                          ? "Play demo"
+                          : "Play loop"}
+                  </button>
+                  <a href="#keys" className={s.secondary}>
+                    Open studio <ArrowDown size={17} />
+                  </a>
+                </div>
+              </div>
+              <div className={s.stage}>
+                <div className={s.art} data-metal="">
+                  <div
+                    className={s.ring}
+                    style={{
+                      transform: "scale(" + (step < 0 ? 1 : 1 + 0.003 * (patch.steps[step] + 1)) + ")",
+                    }}
+                  >
+                    <Sculpture variant={selected} />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className={s.player}>
+              <div className={s.now}>
+                <span className={s.small}>{playing ? "Now playing" : "Selected sound"}</span>
+                <strong>
+                  {patch.name}
+                  <small>0{selected + 1} / 03</small>
+                </strong>
+              </div>
+              <div className={s.tape}>
+                <Tape steps={patch.steps} index={step} />
+              </div>
+              <span className={s.bpm}>{patch.bpm} BPM</span>
+              <div className={s.cycle}>
+                <button
+                  type="button"
+                  aria-label="Previous preset"
+                  onClick={() => setSelected((selected + 2) % 3)}
+                >
+                  <ArrowLeft size={20} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next preset"
+                  onClick={() => setSelected((selected + 1) % 3)}
+                >
+                  <ArrowRight size={20} />
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className={s.container}>
+          <section id="sounds" className={s.bank}>
+            <div className={s.sectionTop}>
+              <div>
+                <span className={s.kicker}>01 / Sounds</span>
+                <h2>Pick a starting point.</h2>
+              </div>
+              <button type="button" className={s.secondary} onClick={toggle} disabled={!playing && silent}>
+                {playIcon}
+                {playLabel}
+              </button>
+            </div>
+            <div className={s.presets}>
+              {sounds.map((sound, i) => (
+                <div
+                  className={s.preset}
+                  key={sound.name}
+                  style={{ "--ink": colors[i] } as CSSProperties}
+                  data-selected={i === selected}
+                >
+                  <div className={s.spectrum} data-spectrum="">
+                    <Spectrum variant={i} />
+                  </div>
+                  <button type="button" aria-pressed={i === selected} onClick={() => setSelected(i)}>
+                    <span>
+                      {sound.name}
+                      <small>
+                        {descriptions[i]} · {sound.bpm} BPM
+                      </small>
+                    </span>
+                    {i === selected ? <Check /> : <ArrowUpRight />}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="keys" className={s.instrument}>
+            <div className={s.sectionTop}>
+              <div>
+                <span className={s.kicker}>02 / Keyboard</span>
+                <h2>Find your notes.</h2>
+              </div>
+              <p>Tap the keys to play. With a key in focus, use A through K on your keyboard.</p>
+            </div>
+            <div
+              className={s.keys}
+              data-keyboard=""
+              onKeyDown={(e) => {
+                if (e.altKey || e.ctrlKey || e.metaKey || e.repeat || e.key.length !== 1) return;
+                const i = shortcuts.indexOf(e.key.toUpperCase());
+                if (i >= 0) {
+                  e.preventDefault();
+                  void note(i);
+                }
+              }}
+            >
+              {notes.map((name, i) => (
+                <button
+                  data-key=""
+                  data-active={pressed === i || patch.steps[step] === i}
+                  type="button"
+                  key={name}
+                  aria-keyshortcuts={shortcuts[i]}
+                  onClick={() => note(i)}
+                >
+                  <span>{shortcuts[i]}</span>
+                  {name}
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section id="steps" className={s.sequence}>
+            <div className={s.sectionTop}>
+              <div>
+                <span className={s.kicker}>03 / Sequencer</span>
+                <h2>Build a loop.</h2>
+              </div>
+              <p>Choose one note per column. Tap a lit note again to leave a rest.</p>
+            </div>
+            <div
+              data-editor=""
+              className={s.editor}
+              role="group"
+              aria-label="Sixteen-step sequencer. Arrow keys move, Space toggles."
+            >
+              {[0, 8].map((offset) => (
+                <div className={s.block} key={offset}>
+                  <div className={s.labels}>
+                    {notes.map((n) => (
+                      <span key={n}>{n}</span>
+                    ))}
+                    <span />
+                  </div>
+                  {patch.steps.slice(offset, offset + 8).map((val, id) => {
+                    const index = id + offset;
+                    return (
+                      <div key={index} className={s.column} data-current={step === index} data-beat="">
+                        {notes.map((name, i) => (
+                          <button
+                            type="button"
+                            id={"step-" + index + "-" + i}
+                            aria-label={"Step " + (index + 1) + " " + name}
+                            aria-pressed={val === i}
+                            key={name}
+                            tabIndex={cell[0] === index && cell[1] === i ? 0 : -1}
+                            onClick={() => edit(index, i)}
+                            onKeyDown={(e) => move(e, index, i)}
+                          />
+                        ))}
+                        <span>{String(index + 1).padStart(2, "0")}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+            <div className={s.tools}>
+              <button type="button" className={s.primary} onClick={toggle} disabled={!playing && silent}>
+                {playIcon}
+                {playLabel}
+              </button>
+              <button
+                type="button"
+                className={s.clear}
+                onClick={() => change({ steps: Array(16).fill(-1) })}
+                disabled={silent}
+              >
+                Clear notes
+              </button>
+              <button type="button" className={s.clear} onClick={() => change(patches[selected])}>
+                <RotateCcw size={15} />
+                Reset preset
+              </button>
+            </div>
+          </section>
+
+          <div className={s.mixer}>
+            <section id="tone">
+              <span className={s.kicker}>04 / Tone</span>
+              <h2>Shape the sound.</h2>
+              <div className={s.diagram}>
+                <Oscillator wave={patch.wave} />
+              </div>
+              <label className={s.wave}>
+                Waveform
+                <select
+                  value={patch.wave}
+                  onChange={(e) => change({ wave: e.currentTarget.value as OscillatorType })}
+                >
+                  {["sine", "triangle", "sawtooth", "square"].map((x) => (
+                    <option value={x} key={x}>
+                      {x[0].toUpperCase() + x.slice(1)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <Range
+                name="Filter cutoff"
+                min={200}
+                max={8000}
+                step={50}
+                value={patch.cutoff}
+                unit=" Hz"
+                update={(cutoff) => change({ cutoff })}
+              />
+              <Range
+                name="Decay"
+                min={0.1}
+                max={1.5}
+                step={0.05}
+                value={patch.decay}
+                unit=" s"
+                update={(decay) => change({ decay })}
+              />
+            </section>
+            <section id="time">
+              <span className={s.kicker}>05 / Timing</span>
+              <h2>Set the pace.</h2>
+              <div className={s.diagram}>
+                <Clock swing={patch.swing} />
+              </div>
+              <Range
+                name="Tempo"
+                min={60}
+                max={160}
+                step={1}
+                value={patch.bpm}
+                unit=" BPM"
+                update={(bpm) => change({ bpm })}
+              />
+              <Range
+                name="Swing"
+                min={0}
+                max={50}
+                step={1}
+                value={Math.round(patch.swing * 100)}
+                unit="%"
+                update={(v) => change({ swing: v / 100 })}
+              />
+              <Range
+                name="Echo"
+                min={0}
+                max={70}
+                step={1}
+                value={Math.round(patch.echo * 100)}
+                unit="%"
+                update={(v) => change({ echo: v / 100 })}
+              />
+            </section>
+          </div>
+
+          <section id="export" className={s.save}>
+            <div data-rule="" className={s.rule} />
+            <div className={s.sectionTop}>
+              <div>
+                <span className={s.kicker}>06 / Export</span>
+                <h2>Keep your loop.</h2>
+                <p>
+                  {patch.name} · {(480 / patch.bpm).toFixed(2)} s · 44.1 kHz · 16-bit stereo
+                </p>
+              </div>
+              <div className={s.actions}>
+                <button
+                  type="button"
+                  className={s.secondary}
+                  onClick={toggle}
+                  disabled={!playing && silent}
+                >
+                  {playIcon}
+                  {playLabel}
+                </button>
+                <button
+                  type="button"
+                  className={s.primary}
+                  onClick={save}
+                  disabled={download === "rendering" || silent}
+                >
+                  <Download size={18} />
+                  {download === "rendering" ? "Rendering…" : "Download WAV"}
+                </button>
+              </div>
+            </div>
+            <p role="status" className={s.status}>
+              {silent
+                ? "Add a note in the sequencer to export a loop."
+                : download === "error"
+                  ? "Export failed. Try a browser with offline Web Audio support."
+                  : download === "done"
+                    ? "Your WAV file is ready. Check your browser downloads."
+                    : ""}
+            </p>
+          </section>
+
+          <section id="guide" className={s.guide}>
+            <div>
+              <span className={s.kicker}>07 / Guide</span>
+              <h2>Quick notes.</h2>
+            </div>
+            <div>
+              {faq.map(([q, a]) => (
+                <div key={q} className={s.question}>
+                  <div className={s.rule} data-line="" />
+                  <details>
+                    <summary>
+                      {q}
+                      <Plus size={21} />
+                    </summary>
+                    <p>{a}</p>
+                  </details>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer className={s.footer}>
+        <div className={s.bar}>
+          <a className={s.brand} href="#intro">
+            <Mark />
+            Phase
+          </a>
+          <p>Interactive concept by Mohd Zaheer Uddin</p>
+          <a className={s.contact} href={linkedin} target="_blank" rel="noopener noreferrer">
+            Message on LinkedIn <ArrowUpRight size={16} />
+          </a>
+          <a className={s.back} href="#intro" aria-label="Back to top">
+            <ArrowUp size={18} />
+          </a>
+        </div>
+      </footer>
+    </div>
+  );
+}

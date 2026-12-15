@@ -1,0 +1,711 @@
+{
+  "schema_version": 1,
+  "framework": "nextjs",
+  "status": "implemented",
+  "routes": [
+    {
+      "path": "/",
+      "kind": "marketing",
+      "sections": [
+        {
+          "id": "intro",
+          "purpose": "Describe the offer and availability",
+          "selector": "#intro",
+          "engine": "gsap",
+          "recipe": "M049",
+          "family": "typography",
+          "trigger": "On mount, 1s",
+          "start_state": "Copy 14px lower, ink undrawn",
+          "end_state": "Settled copy, ink visible",
+          "scroll_linked": false,
+          "animation_source": "app/Portfolio.tsx",
+          "mobile": "Stacked layout, vertical timeline and reduced entrance travel",
+          "reduced_motion": "Complete static layout",
+          "runtime_evidence": [
+            "verification.md"
+          ]
+        },
+        {
+          "id": "work",
+          "purpose": "Open one of three concept sites",
+          "selector": "#work",
+          "engine": "gsap",
+          "recipe": "M010",
+          "family": "assembly",
+          "trigger": "On mount, 1s",
+          "start_state": "Posters lowered at 97%",
+          "end_state": "Aligned at full scale",
+          "scroll_linked": false,
+          "animation_source": "app/Portfolio.tsx",
+          "mobile": "Stacked layout, vertical timeline and reduced entrance travel",
+          "reduced_motion": "Complete static layout",
+          "runtime_evidence": [
+            "verification.md"
+          ]
+        },
+        {
+          "id": "services",
+          "purpose": "Identify deliverables in each build",
+          "selector": "#services",
+          "engine": "gsap",
+          "recipe": "M050",
+          "family": "symbol",
+          "trigger": "Top reaches 88%",
+          "start_state": "Symbols tilted and 65% size",
+          "end_state": "Symbols upright",
+          "scroll_linked": false,
+          "animation_source": "app/Portfolio.tsx",
+          "mobile": "Stacked layout, vertical timeline and reduced entrance travel",
+          "reduced_motion": "Complete static layout",
+          "runtime_evidence": [
+            "verification.md"
+          ]
+        },
+        {
+          "id": "process",
+          "purpose": "Explain collaboration by text",
+          "selector": "#process",
+          "engine": "gsap",
+          "recipe": "M006",
+          "family": "timeline",
+          "trigger": "Top at 90% through 32%",
+          "start_state": "Short connecting line",
+          "end_state": "Connected steps",
+          "scroll_linked": true,
+          "animation_source": "app/Portfolio.tsx",
+          "mobile": "Stacked layout, vertical timeline and reduced entrance travel",
+          "reduced_motion": "Complete static layout",
+          "runtime_evidence": [
+            "verification.md"
+          ]
+        },
+        {
+          "id": "pricing",
+          "purpose": "Compare the three scopes and starting prices",
+          "selector": "#pricing",
+          "engine": "gsap",
+          "recipe": "M036",
+          "family": "comparison",
+          "trigger": "Top reaches 88%",
+          "start_state": "Separators collapsed",
+          "end_state": "Full width rules",
+          "scroll_linked": false,
+          "animation_source": "app/Portfolio.tsx",
+          "mobile": "Stacked layout, vertical timeline and reduced entrance travel",
+          "reduced_motion": "Complete static layout",
+          "runtime_evidence": [
+            "verification.md"
+          ]
+        },
+        {
+          "id": "brief",
+          "purpose": "Compose a message to send on LinkedIn",
+          "selector": "#brief",
+          "engine": "gsap",
+          "recipe": "M016",
+          "family": "line drawing",
+          "trigger": "Top at 90% through 52%",
+          "start_state": "Line under recipient starts at zero",
+          "end_state": "Full width line",
+          "scroll_linked": true,
+          "animation_source": "app/Portfolio.tsx",
+          "mobile": "Stacked layout, vertical timeline and reduced entrance travel",
+          "reduced_motion": "Complete static layout",
+          "runtime_evidence": [
+            "verification.md"
+          ]
+        },
+        {
+          "id": "faq",
+          "purpose": "Understand ownership, timing and exclusions",
+          "selector": "#faq",
+          "engine": "gsap",
+          "recipe": "M082",
+          "family": "stagger",
+          "trigger": "Top reaches 88%",
+          "start_state": "Pluses turned a quarter turn",
+          "end_state": "Upright pluses",
+          "scroll_linked": false,
+          "animation_source": "app/Portfolio.tsx",
+          "mobile": "Stacked layout, vertical timeline and reduced entrance travel",
+          "reduced_motion": "Complete static layout",
+          "runtime_evidence": [
+            "verification.md"
+          ]
+        },
+        {
+          "id": "contact",
+          "purpose": "Explain how to message the designer",
+          "selector": "#contact",
+          "engine": "gsap",
+          "recipe": "M048",
+          "family": "signature",
+          "trigger": "Top reaches 88%",
+          "start_state": "No ink",
+          "end_state": "Completed ink stroke",
+          "scroll_linked": false,
+          "animation_source": "app/Portfolio.tsx",
+          "mobile": "Stacked layout, vertical timeline and reduced entrance travel",
+          "reduced_motion": "Complete static layout",
+          "runtime_evidence": [
+            "verification.md"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/daybreak",
+      "kind": "marketing",
+      "sections": [
+        {
+          "id": "morning",
+          "purpose": "Introduce the café and offer menu navigation",
+          "selector": "#morning",
+          "engine": "gsap",
+          "recipe": "M049 • hero entrance",
+          "family": "character",
+          "trigger": "On mount, 0.9 s",
+          "start_state": "Cup at -6 degrees, marks faint",
+          "end_state": "Walking pose with speed marks",
+          "scroll_linked": false,
+          "animation_source": "app/daybreak/Choreography.tsx",
+          "mobile": "Reduce travel to 12 px",
+          "reduced_motion": "Use the complete final layout with no animated transforms",
+          "runtime_evidence": [
+            "app/daybreak/checks.md"
+          ]
+        },
+        {
+          "id": "menu",
+          "purpose": "Compare the drinks and filter by temperature",
+          "selector": "#menu",
+          "engine": "gsap",
+          "recipe": "M081 • divider",
+          "family": "rule",
+          "trigger": "When the menu enters at 84% of viewport height, 0.65 s",
+          "start_state": "Rule at 10% width",
+          "end_state": "Full rule above drinks",
+          "scroll_linked": false,
+          "animation_source": "app/daybreak/Choreography.tsx",
+          "mobile": "Single-column menu and same rule",
+          "reduced_motion": "Use the complete final layout with no animated transforms",
+          "runtime_evidence": [
+            "app/daybreak/checks.md"
+          ]
+        },
+        {
+          "id": "match",
+          "purpose": "Find a drink by flavor and temperature",
+          "selector": "#match",
+          "engine": "gsap",
+          "recipe": "M050 • geometric stamp",
+          "family": "stamp",
+          "trigger": "Entry at 84%, 0.8 s",
+          "start_state": "Sun at 60% scale and -55 degrees",
+          "end_state": "Stamp is full size over ticket",
+          "scroll_linked": false,
+          "animation_source": "app/daybreak/Choreography.tsx",
+          "mobile": "30 degree rotation on stacked ticket",
+          "reduced_motion": "Use the complete final layout with no animated transforms",
+          "runtime_evidence": [
+            "app/daybreak/checks.md"
+          ]
+        },
+        {
+          "id": "special",
+          "purpose": "Layer the house spritz at home",
+          "selector": "#special",
+          "engine": "gsap",
+          "recipe": "M010 • assembly",
+          "family": "assembly",
+          "trigger": "Glass top at 92% to its center at 50%",
+          "start_state": "Orange soda, coffee and garnish separated vertically",
+          "end_state": "Three layers align in the glass",
+          "scroll_linked": true,
+          "animation_source": "app/daybreak/Choreography.tsx",
+          "mobile": "14 px displacement above recipe",
+          "reduced_motion": "Use the complete final layout with no animated transforms",
+          "runtime_evidence": [
+            "app/daybreak/checks.md"
+          ]
+        },
+        {
+          "id": "bakery",
+          "purpose": "Pair pastries and drinks",
+          "selector": "#bakery",
+          "engine": "gsap",
+          "recipe": "M082 • staggered set",
+          "family": "stagger",
+          "trigger": "Entry at 84%, 0.86 s",
+          "start_state": "Illustrations alternate slight tilts above shadows",
+          "end_state": "Pastry drawings settle above pairings",
+          "scroll_linked": false,
+          "animation_source": "app/daybreak/Choreography.tsx",
+          "mobile": "9 px travel and stacked pairings",
+          "reduced_motion": "Use the complete final layout with no animated transforms",
+          "runtime_evidence": [
+            "app/daybreak/checks.md"
+          ]
+        },
+        {
+          "id": "roast",
+          "purpose": "Understand the house blend",
+          "selector": "#roast",
+          "engine": "gsap",
+          "recipe": "M025 • quarter orbit",
+          "family": "orbit",
+          "trigger": "Coffee bag top at 92% to its center at 50%",
+          "start_state": "Two beans turn away from the bag",
+          "end_state": "Beans turn in to frame the finished blend",
+          "scroll_linked": true,
+          "animation_source": "app/daybreak/Choreography.tsx",
+          "mobile": "Art narrows to 19 rem below description",
+          "reduced_motion": "Use the complete final layout with no animated transforms",
+          "runtime_evidence": [
+            "app/daybreak/checks.md"
+          ]
+        },
+        {
+          "id": "brew",
+          "purpose": "Scale a pour-over for one to four servings",
+          "selector": "#brew",
+          "engine": "gsap",
+          "recipe": "M006 • sequential milestones",
+          "family": "sequence",
+          "trigger": "First step at 84%, 0.9 s",
+          "start_state": "Step markers begin at 35%",
+          "end_state": "Step markers grow in order",
+          "scroll_linked": false,
+          "animation_source": "app/daybreak/Choreography.tsx",
+          "mobile": "Smaller angle beside step text",
+          "reduced_motion": "Use the complete final layout with no animated transforms",
+          "runtime_evidence": [
+            "app/daybreak/checks.md"
+          ]
+        },
+        {
+          "id": "questions",
+          "purpose": "Adapt drinks and troubleshoot brewing",
+          "selector": "#questions",
+          "engine": "gsap",
+          "recipe": "M081 • staggered rules",
+          "family": "rule",
+          "trigger": "Entry at 84%, 0.82 s",
+          "start_state": "Disclosure rules shortened on the left",
+          "end_state": "Each rule extends across a question",
+          "scroll_linked": false,
+          "animation_source": "app/daybreak/Choreography.tsx",
+          "mobile": "Single-column disclosures",
+          "reduced_motion": "Use the complete final layout with no animated transforms",
+          "runtime_evidence": [
+            "app/daybreak/checks.md"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/meridian",
+      "kind": "marketing",
+      "sections": [
+        {
+          "id": "solstice",
+          "purpose": "Introduce the watch and dial options",
+          "selector": "#solstice",
+          "recipe": "M049",
+          "engine": "gsap",
+          "family": "product-entrance",
+          "trigger": "Mount over 1.25 s",
+          "start_state": "Scale 1.07, lines offset 20px",
+          "end_state": "Scale 1 and aligned text",
+          "scroll_linked": false,
+          "animation_source": "app/meridian/motion.ts",
+          "mobile": "Scale 1.03, 9px offset",
+          "reduced_motion": "Scale 1 and aligned text shown without animation.",
+          "runtime_evidence": [
+            "app/meridian/checks.md"
+          ]
+        },
+        {
+          "id": "design",
+          "purpose": "Show how case diameter differs from lug span",
+          "selector": "#design",
+          "recipe": "M016",
+          "engine": "gsap",
+          "family": "line-drawing",
+          "trigger": "Top 90% through center 57%",
+          "start_state": "Dimension lines offset by their path length",
+          "end_state": "Complete dimension lines",
+          "scroll_linked": true,
+          "animation_source": "app/meridian/motion.ts",
+          "mobile": "One stacked sketch with the same trace",
+          "reduced_motion": "Complete dimension lines shown without animation.",
+          "runtime_evidence": [
+            "app/meridian/checks.md"
+          ]
+        },
+        {
+          "id": "dial",
+          "purpose": "Compare dial, crown and bracelet up close",
+          "selector": "#dial",
+          "recipe": "M026",
+          "engine": "gsap",
+          "family": "macro-zoom",
+          "trigger": "Top enters to bottom 10%",
+          "start_state": "1.11x close-up",
+          "end_state": "1x inspection crop",
+          "scroll_linked": true,
+          "animation_source": "app/meridian/motion.ts",
+          "mobile": "1.04x to 1x",
+          "reduced_motion": "1x inspection crop shown without animation.",
+          "runtime_evidence": [
+            "app/meridian/checks.md"
+          ]
+        },
+        {
+          "id": "movement",
+          "purpose": "Show the speed ratio of coupled gears",
+          "selector": "#movement",
+          "recipe": "M018",
+          "engine": "gsap",
+          "family": "gear-drive",
+          "trigger": "Top 85% through bottom 25%",
+          "start_state": "Gear pair at rest",
+          "end_state": "Large wheel advances 60 degrees, small wheel reverses 90 degrees",
+          "scroll_linked": true,
+          "animation_source": "app/meridian/motion.ts",
+          "mobile": "Half the angular travel",
+          "reduced_motion": "Fixed gear pair, with adjacent text describing the ratio.",
+          "runtime_evidence": [
+            "app/meridian/checks.md"
+          ]
+        },
+        {
+          "id": "finishes",
+          "purpose": "Choose one of the three color combinations",
+          "selector": "#finishes",
+          "recipe": "M081",
+          "engine": "gsap",
+          "family": "rule-drawing",
+          "trigger": "Top 85%, staggered for 0.8s",
+          "start_state": "Rules at 5% width",
+          "end_state": "Rules at full width",
+          "scroll_linked": false,
+          "animation_source": "app/meridian/motion.ts",
+          "mobile": "0.62s total",
+          "reduced_motion": "Rules at full width shown without animation.",
+          "runtime_evidence": [
+            "app/meridian/checks.md"
+          ]
+        },
+        {
+          "id": "fit",
+          "purpose": "Visualize the chosen wrist width with the case for scale",
+          "selector": "#fit",
+          "recipe": "M083",
+          "engine": "gsap",
+          "family": "scale-settlement",
+          "trigger": "Top 85%, 0.85s",
+          "start_state": "Ticks offset left 12px at quarter opacity",
+          "end_state": "Ticks on the measuring edge",
+          "scroll_linked": false,
+          "animation_source": "app/meridian/motion.ts",
+          "mobile": "Ticks offset 5px",
+          "reduced_motion": "Ticks on the measuring edge shown without animation.",
+          "runtime_evidence": [
+            "app/meridian/checks.md"
+          ]
+        },
+        {
+          "id": "specifications",
+          "purpose": "Read six proposed technical details",
+          "selector": "#specifications",
+          "recipe": "M082",
+          "engine": "gsap",
+          "family": "row-stagger",
+          "trigger": "Top 86%, 0.95s",
+          "start_state": "Rows shifted 12px right",
+          "end_state": "Aligned rows",
+          "scroll_linked": false,
+          "animation_source": "app/meridian/motion.ts",
+          "mobile": "6px offset",
+          "reduced_motion": "Aligned rows shown without animation.",
+          "runtime_evidence": [
+            "app/meridian/checks.md"
+          ]
+        },
+        {
+          "id": "selection",
+          "purpose": "Share a link preserving the selected finish",
+          "selector": "#selection",
+          "recipe": "M048",
+          "engine": "gsap",
+          "family": "framing",
+          "trigger": "Top 91%, 0.85s",
+          "start_state": "Rule centered at 5%",
+          "end_state": "Full width rule",
+          "scroll_linked": false,
+          "animation_source": "app/meridian/motion.ts",
+          "mobile": "0.55s",
+          "reduced_motion": "Full width rule shown without animation.",
+          "runtime_evidence": [
+            "app/meridian/checks.md"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/phase",
+      "kind": "application",
+      "sections": [
+        {
+          "id": "intro",
+          "purpose": "Hear an editable piece of music",
+          "selector": "#intro",
+          "recipe": "M049",
+          "engine": "gsap",
+          "family": "editorial-entrance",
+          "trigger": "On arrival over 1.3s",
+          "start_state": "Title lowered by 20px, ring turned −11° at 91%",
+          "end_state": "Aligned title and full-size chrome ring",
+          "scroll_linked": false,
+          "animation_source": "app/phase/Motion.ts",
+          "mobile": "10px title offset and −4° ring tilt",
+          "reduced_motion": "Aligned title and full-size chrome ring rendered immediately.",
+          "runtime_evidence": [
+            "app/phase/checks.md"
+          ]
+        },
+        {
+          "id": "sounds",
+          "purpose": "Select a preset melody",
+          "selector": "#sounds",
+          "recipe": "M063",
+          "engine": "gsap",
+          "family": "waveform",
+          "trigger": "Section top from 95% to 40% of viewport",
+          "start_state": "Waves at 18% height",
+          "end_state": "Full-height wave profiles",
+          "scroll_linked": true,
+          "animation_source": "app/phase/Motion.ts",
+          "mobile": "One compact waveform to the left of each sound",
+          "reduced_motion": "Full-height wave profiles rendered immediately.",
+          "runtime_evidence": [
+            "app/phase/checks.md"
+          ]
+        },
+        {
+          "id": "keys",
+          "purpose": "Audition eight pitches",
+          "selector": "#keys",
+          "recipe": "M010",
+          "engine": "gsap",
+          "family": "assembly",
+          "trigger": "Keyboard top at 90%, .7s",
+          "start_state": "Keys lowered by 9px at 70% opacity",
+          "end_state": "Eight aligned keys",
+          "scroll_linked": false,
+          "animation_source": "app/phase/Motion.ts",
+          "mobile": "Reduce key travel to 5px",
+          "reduced_motion": "Eight aligned keys rendered immediately.",
+          "runtime_evidence": [
+            "app/phase/checks.md"
+          ]
+        },
+        {
+          "id": "steps",
+          "purpose": "Write a two-bar sequence",
+          "selector": "#steps",
+          "recipe": "M031",
+          "engine": "gsap",
+          "family": "lattice",
+          "trigger": "Editor top at 90%, .56s",
+          "start_state": "Columns at 86% height",
+          "end_state": "Ordered grid of 16 steps",
+          "scroll_linked": false,
+          "animation_source": "app/phase/Motion.ts",
+          "mobile": "Stack two 8-column groups",
+          "reduced_motion": "Ordered grid of 16 steps rendered immediately.",
+          "runtime_evidence": [
+            "app/phase/checks.md"
+          ]
+        },
+        {
+          "id": "tone",
+          "purpose": "Choose waveform, decay, and filter",
+          "selector": "#tone",
+          "recipe": "M016",
+          "engine": "gsap",
+          "family": "line-drawing",
+          "trigger": "Tone top from 95% to 45% of viewport",
+          "start_state": "Normalized dash offset 1",
+          "end_state": "Complete oscillator trace",
+          "scroll_linked": true,
+          "animation_source": "app/phase/Motion.ts",
+          "mobile": "Trace spans the full-width mixer",
+          "reduced_motion": "Complete oscillator trace rendered immediately.",
+          "runtime_evidence": [
+            "app/phase/checks.md"
+          ]
+        },
+        {
+          "id": "time",
+          "purpose": "Adjust pace and swing",
+          "selector": "#time",
+          "recipe": "M017",
+          "engine": "gsap",
+          "family": "measured-bars",
+          "trigger": "Time top at 90%, .62s",
+          "start_state": "Tick marks at 10% height",
+          "end_state": "Full alternating accent marks",
+          "scroll_linked": false,
+          "animation_source": "app/phase/Motion.ts",
+          "mobile": "Timing scale under tone controls",
+          "reduced_motion": "Full alternating accent marks rendered immediately.",
+          "runtime_evidence": [
+            "app/phase/checks.md"
+          ]
+        },
+        {
+          "id": "export",
+          "purpose": "Render a stereo WAV loop",
+          "selector": "#export",
+          "recipe": "M081",
+          "engine": "gsap",
+          "family": "rule-drawing",
+          "trigger": "Export top at 90%, .8s",
+          "start_state": "Horizontal line collapsed on the left",
+          "end_state": "Full-width divider above file details",
+          "scroll_linked": false,
+          "animation_source": "app/phase/Motion.ts",
+          "mobile": "Controls stack under file details",
+          "reduced_motion": "Full-width divider above file details rendered immediately.",
+          "runtime_evidence": [
+            "app/phase/checks.md"
+          ]
+        },
+        {
+          "id": "guide",
+          "purpose": "Locate help about playing, editing and audio",
+          "selector": "#guide",
+          "recipe": "M002",
+          "engine": "gsap",
+          "family": "staggered-rules",
+          "trigger": "Guide top at 90%, .8s",
+          "start_state": "Row rules compressed to zero",
+          "end_state": "Four fully delineated disclosure rows",
+          "scroll_linked": false,
+          "animation_source": "app/phase/Motion.ts",
+          "mobile": "Question list under guide title",
+          "reduced_motion": "Four fully delineated disclosure rows rendered immediately.",
+          "runtime_evidence": [
+            "app/phase/checks.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "daybreak-cup",
+      "source": "app/daybreak/Cup.tsx",
+      "description": "A cup strides into place with a smile and a peace sign.",
+      "controls": false,
+      "mode": "finite",
+      "reduced_motion": "Final composed illustration",
+      "duration_seconds": 0.9
+    },
+    {
+      "id": "daybreak-soda",
+      "source": "app/daybreak/Art.tsx",
+      "description": "Three layers of an espresso spritz settle into a glass.",
+      "controls": false,
+      "mode": "scroll",
+      "reduced_motion": "Final composed illustration"
+    },
+    {
+      "id": "daybreak-bag",
+      "source": "app/daybreak/Art.tsx",
+      "description": "Two coffee beans turn toward their finished blend.",
+      "controls": false,
+      "mode": "scroll",
+      "reduced_motion": "Final composed illustration"
+    },
+    {
+      "id": "daybreak-pastry",
+      "source": "app/daybreak/Art.tsx",
+      "description": "Three bakes settle in sequence over drink suggestions.",
+      "controls": false,
+      "mode": "finite",
+      "reduced_motion": "Final composed illustration",
+      "duration_seconds": 0.86
+    },
+    {
+      "id": "daybreak-ticket",
+      "source": "app/daybreak/Art.tsx",
+      "description": "The smiling sun stamps a drink suggestion.",
+      "controls": false,
+      "mode": "finite",
+      "reduced_motion": "Final composed illustration",
+      "duration_seconds": 0.8
+    },
+    {
+      "id": "meridian-solstice",
+      "source": "app/meridian/Watch.tsx",
+      "description": "Gold case, links and dial settle into view",
+      "controls": false,
+      "mode": "finite",
+      "reduced_motion": "Complete static rendering with explanatory copy.",
+      "duration_seconds": 1.25
+    },
+    {
+      "id": "meridian-blueprint",
+      "source": "app/meridian/Drawings.tsx",
+      "description": "Dimension lines mark diameter and total lug span",
+      "controls": false,
+      "mode": "scroll",
+      "reduced_motion": "Complete static rendering with explanatory copy."
+    },
+    {
+      "id": "meridian-detail",
+      "source": "app/meridian/Drawings.tsx",
+      "description": "A macro view settles on the selected component",
+      "controls": false,
+      "mode": "scroll",
+      "reduced_motion": "Complete static rendering with explanatory copy."
+    },
+    {
+      "id": "meridian-gears",
+      "source": "app/meridian/Drawings.tsx",
+      "description": "Synchronized gears show the ratio of the two wheels",
+      "controls": false,
+      "mode": "scroll",
+      "reduced_motion": "Complete static rendering with explanatory copy."
+    },
+    {
+      "id": "meridian-fit",
+      "source": "app/meridian/Drawings.tsx",
+      "description": "A short measuring scale settles beside the wrist-width preview",
+      "controls": false,
+      "mode": "finite",
+      "reduced_motion": "Complete static rendering with explanatory copy.",
+      "duration_seconds": 0.85
+    },
+    {
+      "id": "phase-metal",
+      "source": "app/phase/Sculpture.tsx",
+      "description": "A bent ring catches virtual light to show a repeating wave. Its appearance reflects the selected preset.",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 1.3,
+      "reduced_motion": "Resting pose with no playback scaling."
+    },
+    {
+      "id": "phase-signals",
+      "source": "app/phase/Signals.tsx",
+      "description": "Preset spectra expand and the oscillator plot reveals the selected wave shape.",
+      "controls": false,
+      "mode": "scroll",
+      "reduced_motion": "Full-size waves and a complete plot."
+    }
+  ]
+}
